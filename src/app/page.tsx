@@ -1555,16 +1555,16 @@ export default function Dashboard() {
     } as SourceItem));
     if (fromHealth.length) return fromHealth;
     return [
-      { id: 'flights', name: 'Flight surveillance', kind: 'OpenSky · ADS-B regional', count: Array.isArray(data.flights) ? data.flights.length : undefined, health: backendStatus === 'connected' ? 'green' : 'amber' },
-      { id: 'weather', name: 'Weather warnings', kind: 'CAP · EONET · Open-Meteo', count: Array.isArray(data.weather) ? data.weather.length : undefined, health: 'green' },
+      { id: 'flights', name: 'Flight surveillance', kind: 'OpenSky · ADS-B regional', count: ((data.commercial_flights?.length ?? 0) + (data.private_flights?.length ?? 0) + (data.private_jets?.length ?? 0) + (data.military_flights?.length ?? 0)) || undefined, health: backendStatus === 'connected' ? 'green' : 'amber' },
+      { id: 'weather', name: 'Weather warnings', kind: 'CAP · EONET · Open-Meteo', count: Array.isArray(data.weather_events) ? data.weather_events.length : undefined, health: 'green' },
       { id: 'sentiment', name: 'Social sentiment', kind: 'Mastodon · Bluesky', count: Array.isArray(data.sentiment_posts) ? data.sentiment_posts.length : undefined, health: data.sentiment_summary ? 'green' : 'amber' },
       { id: 'africa', name: 'Africa operations catalogue', kind: '54 countries · 5 subregions', count: africaOverview?.coverage?.hubs, health: africaOverview ? 'green' : 'amber' },
     ];
   }, [intelHealth, africaOverview, backendStatus, dataVersion]);
   const analystWatchlist: WatchlistItem[] = useMemo(() => [
     { id: 'africa', label: 'Africa operations', detail: africaOverview ? `${africaOverview.coverage?.countries ?? 54} countries · ${africaOverview.coverage?.hubs ?? 0} hubs` : 'Loading regional catalogue', tone: africaOverview ? 'green' : 'amber', active: true },
-    { id: 'airspace', label: 'Global airspace', detail: `${Array.isArray(data.flights) ? data.flights.length.toLocaleString() : '—'} observed aircraft`, tone: 'ice' },
-    { id: 'weather', label: 'Severe weather', detail: `${Array.isArray(data.weather) ? data.weather.length.toLocaleString() : '—'} warnings`, tone: 'amber' },
+    { id: 'airspace', label: 'Global airspace', detail: `${((data.commercial_flights?.length ?? 0) + (data.private_flights?.length ?? 0) + (data.private_jets?.length ?? 0) + (data.military_flights?.length ?? 0)).toLocaleString()} observed aircraft`, tone: 'ice' },
+    { id: 'weather', label: 'Severe weather', detail: `${Array.isArray(data.weather_events) ? data.weather_events.length.toLocaleString() : '—'} warnings`, tone: 'amber' },
   ], [africaOverview, dataVersion]);
   const analystTimeline: TimelineEvent[] = useMemo(() => {
     const events = Array.isArray(data.news) ? data.news.slice(0, 6) : [];

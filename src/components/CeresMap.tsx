@@ -580,7 +580,25 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
        backup instead: Dark Matter over OpenFreeMap's tiles
        (lib/basemap/dark-matter-backup.json). */
     const origin = window.location.origin;
-    const styleUrl = `${origin}/api/basemap/style`;
+    // The forwarded preview can serve the application while a vector source
+    // refuses tile requests. Keep a self-contained raster map available so
+    // the operational workspace never degrades to an empty black canvas.
+    const fallbackStyle = {
+      version: 8 as const,
+      name: 'Vesper operational fallback',
+      sources: {
+        vesperRaster: {
+          type: 'raster' as const,
+          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+          tileSize: 256,
+          attribution: '© OpenStreetMap contributors',
+        },
+      },
+      layers: [
+        { id: 'background', type: 'background' as const, paint: { 'background-color': '#101619' } },
+        { id: 'day-night-fill', type: 'raster' as const, source: 'vesperRaster', paint: { 'raster-opacity': 0.82 } },
+      ],
+    };
 
     const container = containerRef.current;
     maplibregl.setWorkerUrl(`/vendor/maplibre/${maplibregl.getVersion()}/maplibre-gl-worker.mjs`);
@@ -592,7 +610,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
     const facingLng = Math.max(-180, Math.min(180, -new Date().getTimezoneOffset() / 4));
     const baseOptions = {
       container,
-      style: styleUrl,
+      style: fallbackStyle,
       center: [facingLng, 20] as [number, number], zoom: 1.8, minZoom: 1.5, maxZoom: 18,
       /* The basemap is drawn from OpenStreetMap, and the places on it
          are searched and named through OpenStreetMap too. Both have to be
