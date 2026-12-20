@@ -1,5 +1,5 @@
 /**
- * OSIRIS OI Assist: the conversation protocol.
+ * CERES OI Assist: the conversation protocol.
  *
  * OI Assist is a model on the reader's own key that can act on the map. Every
  * provider OI supports can return JSON, so the protocol is plain JSON rather
@@ -77,7 +77,7 @@ scan {layers?: string[]}
   Count and summarise everything live in the part of the map in view now, layer by layer, with the biggest few of each. Use it for "what am I looking at", "what is happening here". Results come back to you.
 
 camera {id?: string, ids?: string[], near?: string | {lat, lng}, count?: 1-8, radius_km?: number, watch_seconds?: 0-60}
-  Look through live public cameras with OSIRIS's built-in image analysis. It opens each camera for the reader and counts what is in view (people, cars, trucks, buses, motorbikes, bicycles, boats, trains, aircraft) and how light it is; with watch_seconds it follows the feeds that long and reports how the counts and the movement changed, and on live streams how many vehicles passed. Give a camera's id from find (layer cameras), ids for up to 8 cameras, or near: a place, for the nearest camera that can be analysed (radius default 30 km), with count for the nearest few (up to 8). Several cameras open side by side on the reader's camera wall and are looked through at the same time, all in one call: you get what they add up to, the busiest, and each camera in brief. Use several to compare places, cover a junction or a route from more than one angle, or say how busy a city is. Results come back to you; when your model can read images, the frames are attached too (up to 4). Use it for "how busy is…", "is there traffic, a crowd, snow or flooding at…", "what does it look like at… right now". For several cameras make one call with ids or count, not one call each (calls run one after another); a watch of 20 to 30 seconds shows whether traffic is moving.
+  Look through live public cameras with CERES's built-in image analysis. It opens each camera for the reader and counts what is in view (people, cars, trucks, buses, motorbikes, bicycles, boats, trains, aircraft) and how light it is; with watch_seconds it follows the feeds that long and reports how the counts and the movement changed, and on live streams how many vehicles passed. Give a camera's id from find (layer cameras), ids for up to 8 cameras, or near: a place, for the nearest camera that can be analysed (radius default 30 km), with count for the nearest few (up to 8). Several cameras open side by side on the reader's camera wall and are looked through at the same time, all in one call: you get what they add up to, the busiest, and each camera in brief. Use several to compare places, cover a junction or a route from more than one angle, or say how busy a city is. Results come back to you; when your model can read images, the frames are attached too (up to 4). Use it for "how busy is…", "is there traffic, a crowd, snow or flooding at…", "what does it look like at… right now". For several cameras make one call with ids or count, not one call each (calls run one after another); a watch of 20 to 30 seconds shows whether traffic is moving.
 
 highlight {points: [{lat, lng, label}], area?: {lat, lng, radius_km, label}, frame?: boolean}
   Mark places on the map with labels, and optionally a circle around an area. frame (default true) moves the camera to them.
@@ -122,7 +122,7 @@ clear {}
 }
 
 /** How the system prompt begins: the demo provider knows an assist step by it. */
-export const ASSIST_SYSTEM_START = 'You are OI, the AI built into OSIRIS';
+export const ASSIST_SYSTEM_START = 'You are OI, the AI built into CERES';
 
 export function systemPrompt(): string {
   return `${ASSIST_SYSTEM_START}, a live global intelligence map: flights, ships, satellites, earthquakes, fires, weather, news, cameras, markets and more, on a 3D globe. You talk with the reader and operate the map for them: you take them to places, switch layers, find live things, mark them on the map and put what they ask for on screen. You can also start OI forecasts.

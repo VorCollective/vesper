@@ -2,13 +2,13 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — City of Calgary traffic cameras, from the city's open-data portal:
+ * CERES — City of Calgary traffic cameras, from the city's open-data portal:
  * the "Traffic Cameras" dataset, data.calgary.ca/resource/k7p9-kppz, keyless
  * and Access-Control-Allow-Origin: *. About 220 cameras, each an 840×630 still
  * on trafficcam.calgary.ca that refreshes every minute or two.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const DATASET = 'https://data.calgary.ca/resource/k7p9-kppz.json?$limit=1000';
 /** The only place a picture link may point. */
 const IMAGE_ORIGIN = 'https://trafficcam.calgary.ca/';
@@ -58,6 +58,6 @@ export const fetchCalgaryCameras = cachedSource('calgary', async (): Promise<Cct
   const cams = (rows as CalgaryCameraRow[])
     .map(mapCalgaryCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[OSIRIS] Calgary cameras — City of Calgary: ${cams.length}`);
+  console.log(`[CERES] Calgary cameras — City of Calgary: ${cams.length}`);
   return cams;
 });

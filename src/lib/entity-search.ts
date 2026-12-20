@@ -1,10 +1,10 @@
 /**
- * OSIRIS — find an aircraft or satellite on the map
+ * CERES — find an aircraft or satellite on the map
  *
  * The aircraft and satellite cards carry a small search box. It looks through
  * what the map is showing: every aircraft of the flight layers that are on
  * (all of them, not only the sample of airliners the map draws) and the
- * satellites of the satellite layers that are on. OsirisMap publishes those
+ * satellites of the satellite layers that are on. CeresMap publishes those
  * lists as they change; the search keys are built the first time someone
  * searches after that, so a refresh costs nothing while nobody is looking.
  */
@@ -154,7 +154,7 @@ export function heightText(hit: EntityHit): string {
   return `FL${String(Math.max(0, Math.round(m / 0.3048 / 100))).padStart(3, '0')}`;
 }
 
-// ── What the map is showing, as OsirisMap last published it ────────────────
+// ── What the map is showing, as CeresMap last published it ────────────────
 
 let flightSets: readonly FlightSet[] = [];
 let satelliteRows: readonly SatelliteRecord[] = [];
@@ -162,7 +162,7 @@ let index: Entry[] | null = null;
 const listeners = new Set<() => void>();
 let counts = { aircraft: 0, satellites: 0 };
 
-/** OsirisMap: the flights and satellites now on the map (either may be left out to keep what it was). */
+/** CeresMap: the flights and satellites now on the map (either may be left out to keep what it was). */
 export function publishSearchable(next: { flights?: readonly FlightSet[]; satellites?: readonly SatelliteRecord[] }): void {
   if (next.flights) flightSets = next.flights;
   if (next.satellites) satelliteRows = next.satellites;

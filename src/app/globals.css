@@ -2,58 +2,62 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════
-   OSIRIS — Global Intelligence Platform Design System
-   Egyptian Mythology × Dark Ops × Glassmorphism
+   CERES — Global Intelligence Platform Design System
+   Dwarf-Planet Ceres × Occator Salt Glow × Regolith Dark × Glassmorphism
+
+   Palette notes: wheat ochre is Ceres, Roman goddess of grain; dawn-ice is
+   the bright sodium-carbonate salt of Occator crater seen by NASA's Dawn;
+   the near-black grounds are the regolith surface of the dwarf planet.
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --gold-rgb: 212, 175, 55;
-  --cyan-rgb: 0, 229, 255;
-  /* ── Core Palette ── */
-  --bg-void: #04040A;
-  --bg-primary: #06060C;
-  --bg-secondary: #0C0E1A;
-  --bg-tertiary: #121628;
-  --bg-panel: rgba(8, 10, 20, 0.88);
-  --bg-panel-solid: #0C0E1A;
+  --gold-rgb: 224, 164, 58;
+  --cyan-rgb: 159, 216, 255;
+  /* ── Core Palette (regolith black-brown) ── */
+  --bg-void: #070504;
+  --bg-primary: #0A0807;
+  --bg-secondary: #14110E;
+  --bg-tertiary: #1D1915;
+  --bg-panel: rgba(14, 12, 10, 0.88);
+  --bg-panel-solid: #14110E;
 
-  /* ── Gold Accent (Eye of Horus) ── */
-  --gold-primary: #D4AF37;
-  --gold-light: #F0D060;
-  --gold-dim: #8B7325;
+  /* ── Wheat Ochre Accent (Ceres, goddess of grain) ── */
+  --gold-primary: #E0A43A;
+  --gold-light: #F5CE7A;
+  --gold-dim: #8A6420;
   --gold-glow: rgba(var(--gold-rgb), 0.3);
 
-  /* ── Cyan Intel Stream ── */
-  --cyan-primary: #00E5FF;
-  --cyan-dim: #006B7A;
+  /* ── Dawn Salt Ice (Occator crater bright spots) ── */
+  --cyan-primary: #9FD8FF;
+  --cyan-dim: #3E6C8C;
   --cyan-glow: rgba(var(--cyan-rgb), 0.15);
 
   /* ── Alert Colors ── */
   --alert-red: #FF3D3D;
   --alert-orange: #FF9500;
-  --alert-green: #00E676;
+  --alert-green: #5FD98E;
   --alert-blue: #448AFF;
 
   /* ── Accent Colors (layer-specific) ── */
-  --accent-weather: #E040FB;
+  --accent-weather: #B48CFF;
   --accent-nuclear: #76FF03;
 
   /* ── Map Layers ──
      What the map itself draws with. Mirrored in src/lib/map-palette.ts, which
      reads these back; the two copies are pinned together by its tests. */
-  --map-cctv: #00e676;
-  --map-sat-comms: #00e676;
+  --map-cctv: #f5ce7a;
+  --map-sat-comms: #5fd98e;
   --map-sat-military: #ff3d3d;
   --map-sat-navigation: #448aff;
   --map-sat-earth: #90ee90;
   --map-sat-science: #ffd700;
-  --map-sat-other: #00e5ff;
-  --map-flight-civil: #00e5ff;
-  --map-flight-private: #ffd700;
+  --map-sat-other: #9fd8ff;
+  --map-flight-civil: #9fd8ff;
+  --map-flight-private: #f5ce7a;
   --map-flight-gov: #ff9500;
   --map-flight-military: #ff0000;
-  --map-flight-unknown: #546e7a;
-  --map-oi-support: #b388ff;
+  --map-flight-unknown: #6e675e;
+  --map-oi-support: #ecf6fc;
   --map-oi-oppose: #ff5ccb;
   --map-oi-neutral: #8c7cff;
   --map-net-intel: #000000;
@@ -65,12 +69,12 @@
   --border-cyan: rgba(var(--cyan-rgb), 0.2);
 
   /* ── Text ── */
-  --text-primary: #E8E6E0;
-  --text-secondary: #9B978E;
-  --text-muted: #5C5A54;
-  --text-heading: #F5F0E0;
-  --text-gold: #D4AF37;
-  --text-cyan: #00E5FF;
+  --text-primary: #E8E2D8;
+  --text-secondary: #A39A8C;
+  --text-muted: #5E574D;
+  --text-heading: #F6EFE2;
+  --text-gold: #E0A43A;
+  --text-cyan: #9FD8FF;
 
   /* ── Scrollbar ── */
   --scrollbar-thumb: rgba(var(--gold-rgb), 0.2);
@@ -99,51 +103,51 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   THEME: GHOST PROTOCOL (DEEP VIOLET / PHANTOM OPS)
+   THEME: OCCATOR PROTOCOL (SALT-WHITE / ICE-BLUE, after the bright spots of Occator crater)
    ═══════════════════════════════════════════════════════════════ */
 body.theme-ghost {
-  --gold-rgb: 179, 136, 255;
-  --cyan-rgb: 124, 77, 255;
-  --bg-void: #05000F;
-  --bg-primary: #08001A;
-  --bg-secondary: #0D0025;
-  --bg-tertiary: #140033;
-  --bg-panel: rgba(8, 0, 26, 0.92);
-  --bg-panel-solid: #0D0025;
+  --gold-rgb: 236, 246, 252;
+  --cyan-rgb: 127, 184, 230;
+  --bg-void: #030507;
+  --bg-primary: #060A0F;
+  --bg-secondary: #0B131B;
+  --bg-tertiary: #12202C;
+  --bg-panel: rgba(6, 12, 18, 0.92);
+  --bg-panel-solid: #0B131B;
 
-  --gold-primary: #B388FF;
-  --gold-light: #D1C4E9;
-  --gold-dim: #6A1B9A;
-  --gold-glow: rgba(179, 136, 255, 0.3);
+  --gold-primary: #ECF6FC;
+  --gold-light: #FFFFFF;
+  --gold-dim: #6F8797;
+  --gold-glow: rgba(236, 246, 252, 0.3);
 
-  --cyan-primary: #7C4DFF;
-  --cyan-dim: #4A148C;
-  --cyan-glow: rgba(124, 77, 255, 0.2);
+  --cyan-primary: #7FB8E6;
+  --cyan-dim: #2C4E68;
+  --cyan-glow: rgba(127, 184, 230, 0.2);
 
-  --border-primary: rgba(179, 136, 255, 0.2);
-  --border-secondary: rgba(179, 136, 255, 0.08);
-  --border-active: rgba(179, 136, 255, 0.45);
-  --border-cyan: rgba(124, 77, 255, 0.25);
+  --border-primary: rgba(236, 246, 252, 0.2);
+  --border-secondary: rgba(236, 246, 252, 0.08);
+  --border-active: rgba(236, 246, 252, 0.45);
+  --border-cyan: rgba(127, 184, 230, 0.25);
 
-  --text-primary: #E1BEE7;
-  --text-secondary: #9575CD;
-  --text-muted: #4A148C;
-  --text-heading: #B388FF;
-  --text-gold: #B388FF;
-  --text-cyan: #7C4DFF;
+  --text-primary: #DCE8F2;
+  --text-secondary: #8FA6B8;
+  --text-muted: #3F5466;
+  --text-heading: #F2FAFF;
+  --text-gold: #ECF6FC;
+  --text-cyan: #7FB8E6;
 
-  --scrollbar-thumb: rgba(179, 136, 255, 0.25);
-  --scrollbar-thumb-hover: rgba(179, 136, 255, 0.5);
-  --hover-accent: rgba(179, 136, 255, 0.1);
+  --scrollbar-thumb: rgba(236, 246, 252, 0.25);
+  --scrollbar-thumb-hover: rgba(236, 246, 252, 0.5);
+  --hover-accent: rgba(236, 246, 252, 0.1);
 
-  /* Phantom pulls the map's own layers into the violet range too. The
+  /* Occator pulls the map's own layers into the salt-white range too. The
      satellite entries are deliberately left alone: they are the signal that
      nobody has overridden that category, so the feed's mission colours show. */
-  --map-cctv: #b388ff;
-  --map-flight-civil: #b388ff;
-  --map-flight-private: #ce93d8;
-  --map-flight-gov: #d500f9;
-  --map-flight-unknown: #b388ff;
+  --map-cctv: #ecf6fc;
+  --map-flight-civil: #ecf6fc;
+  --map-flight-private: #b9d9ee;
+  --map-flight-gov: #7fb8e6;
+  --map-flight-unknown: #8fa6b8;
 }
 
 @theme inline {
@@ -190,7 +194,7 @@ html:has(.docs-root) body {
 .docs-code .tok-key { color: var(--gold-primary); }
 .docs-code .tok-str { color: #A5D6A7; }
 .docs-code .tok-num { color: #F0D060; }
-.docs-code .tok-lit { color: #B388FF; }
+.docs-code .tok-lit { color: #ECF6FC; }
 .docs-code .tok-kw  { color: #FF7B9C; }
 .docs-code .tok-fn  { color: var(--cyan-primary); }
 .docs-code .tok-com { color: #5C5A54; font-style: italic; }
@@ -230,15 +234,15 @@ html:has(.docs-root) body {
   border-radius: 10px;
 }
 
-/* ── Osiris Gold Glow ── */
-.osiris-glow {
+/* ── Ceres Gold Glow ── */
+.ceres-glow {
   box-shadow:
     0 0 20px rgba(var(--gold-rgb), 0.12),
     0 0 60px rgba(var(--gold-rgb), 0.06),
     0 4px 30px rgba(0, 0, 0, 0.5);
 }
 
-.osiris-glow-cyan {
+.ceres-glow-cyan {
   box-shadow:
     0 0 20px rgba(var(--cyan-rgb), 0.1),
     0 0 60px rgba(var(--cyan-rgb), 0.05);
@@ -272,17 +276,17 @@ html:has(.docs-root) body {
 /* ═══════════════════════════════════════════════════════════════
    ANIMATIONS
    ═══════════════════════════════════════════════════════════════ */
-@keyframes osiris-pulse {
+@keyframes ceres-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
 }
 
-@keyframes osiris-scan {
+@keyframes ceres-scan {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100vh); }
 }
 
-@keyframes osiris-rotate {
+@keyframes ceres-rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
@@ -302,7 +306,7 @@ html:has(.docs-root) body {
   50% { opacity: 0.6; }
 }
 
-.animate-osiris-pulse { animation: osiris-pulse 2s ease-in-out infinite; }
+.animate-ceres-pulse { animation: ceres-pulse 2s ease-in-out infinite; }
 .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
 .animate-data-pulse { animation: data-pulse 2s ease-in-out infinite; }
 .animate-threat-flash { animation: threat-flash 1.5s ease-in-out infinite; }
@@ -595,7 +599,7 @@ html:has(.docs-root) body {
 /* ── Risk Badges ── */
 .risk-critical { color: #FF3D3D; text-shadow: 0 0 8px rgba(255, 61, 61, 0.5); }
 .risk-high { color: #FF9500; text-shadow: 0 0 8px rgba(255, 149, 0, 0.3); }
-.risk-medium { color: #D4AF37; }
+.risk-medium { color: #E0A43A; }
 .risk-low { color: #00E676; }
 
 /* ── CRT Scanlines ── */
@@ -646,11 +650,16 @@ html:has(.docs-root) body {
 
 .mobile-nav-inner {
   display: flex;
-  justify-content: space-around;
+  justify-content: flex-start;
   align-items: center;
   padding: 6px 2px 4px;
   gap: 0;
+  /* Ten tabs no longer fit a phone's width: scroll them, keep 40 px targets. */
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.mobile-nav-inner::-webkit-scrollbar { display: none; }
+.mobile-nav-btn { flex: 0 0 40px; }
 
 .mobile-nav-btn {
   display: flex; flex-direction: column; align-items: center; gap: 1px;
@@ -1751,7 +1760,7 @@ html:has(.docs-root) body {
 }
 .gotham-tag--critical { background: rgba(255,61,61,0.12); color: #FF3D3D; border-color: rgba(255,61,61,0.3); }
 .gotham-tag--high { background: rgba(255,149,0,0.12); color: #FF9500; border-color: rgba(255,149,0,0.3); }
-.gotham-tag--medium { background: rgba(var(--gold-rgb),0.12); color: #D4AF37; border-color: rgba(var(--gold-rgb),0.3); }
+.gotham-tag--medium { background: rgba(var(--gold-rgb),0.12); color: #E0A43A; border-color: rgba(var(--gold-rgb),0.3); }
 .gotham-tag--low { background: rgba(0,230,118,0.12); color: #00E676; border-color: rgba(0,230,118,0.3); }
 .gotham-tag--info { background: rgba(var(--cyan-rgb),0.08); color: var(--cyan-primary); border-color: rgba(var(--cyan-rgb),0.2); }
 .gotham-tag--classified { background: rgba(var(--gold-rgb),0.08); color: var(--gold-primary); border-color: rgba(var(--gold-rgb),0.25); letter-spacing: 0.2em; }
@@ -2626,12 +2635,12 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 50%;
   background: var(--gold-primary);
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(212,175,55,0.4);
+  box-shadow: 0 0 8px rgba(224,164,58,0.4);
   border: 2px solid rgba(0,0,0,0.3);
   transition: box-shadow 0.15s;
 }
 input[type="range"]::-webkit-slider-thumb:hover {
-  box-shadow: 0 0 14px rgba(212,175,55,0.6);
+  box-shadow: 0 0 14px rgba(224,164,58,0.6);
 }
 input[type="range"]::-moz-range-thumb {
   width: 14px;
@@ -2639,7 +2648,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: var(--gold-primary);
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(212,175,55,0.4);
+  box-shadow: 0 0 8px rgba(224,164,58,0.4);
   border: 2px solid rgba(0,0,0,0.3);
 }
 
@@ -2749,7 +2758,7 @@ html[data-oi-theater] [data-map-controls] {
   transition: opacity 0.3s ease;
 }
 
-/* ── OSIRIS OI: gold and black ──
+/* ── CERES OI: gold and black ──
    The OI panel and workspace keep to two tones: gold leads (what is selected,
    what is live, the prediction), champagne is its quiet second where the
    platform would use cyan, and the surfaces are black rather than navy. In

@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
 
 /**
- * OSIRIS — Wisconsin DOT cameras (511wi.gov)
+ * CERES — Wisconsin DOT cameras (511wi.gov)
  * Source: https://511wi.gov — the same IBI 511 stack Arizona and Idaho run
  * ~495 cameras statewide — NO API KEY NEEDED.
  *

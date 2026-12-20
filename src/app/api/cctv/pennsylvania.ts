@@ -3,7 +3,7 @@ import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — PennDOT's 511PA, on the IBI stack Florida and Georgia use (see
+ * CERES — PennDOT's 511PA, on the IBI stack Florida and Georgia use (see
  * ./ibi511). About 1,570 highway cameras, no key. Every stream is gated behind
  * the site's own player session, so the cameras show their public stills
  * (320×240); the few the site marks blocked are left out.

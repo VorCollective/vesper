@@ -15,7 +15,7 @@ vi.mock('@/lib/stealthFetch', () => ({ stealthFetch: vi.fn(), stealthHeaders: vi
    never answer here: asking for every region would otherwise reach dozens of
    agencies over the network, and the cases would wait on their replies. */
 beforeEach(() => {
-  process.env.OSIRIS_CCTV_SNAPSHOT = 'off'; vi.useFakeTimers(); vi.resetAllMocks(); clearSourceCache(); clearCctvRefreshes();
+  process.env.CERES_CCTV_SNAPSHOT = 'off'; vi.useFakeTimers(); vi.resetAllMocks(); clearSourceCache(); clearCctvRefreshes();
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
 });
 /* Drain first: a mock that never settles is holding a pool slot, and the pool

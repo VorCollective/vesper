@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — New Jersey Turnpike and Garden State Parkway cameras, from the
+ * CERES — New Jersey Turnpike and Garden State Parkway cameras, from the
  * NJ Turnpike Authority's own camera page.
  *
  * www.njta.gov/travel-resources/camera-list/ carries its whole list in the map
@@ -21,7 +21,7 @@ import type { CctvCamera } from './types';
  * is about 140 small requests, so the list is refreshed every six hours.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const PAGE_URL = 'https://www.njta.gov/travel-resources/camera-list/';
 const REFRESH_MS = 6 * 60 * 60_000;
 const PROBES_AT_ONCE = 8;
@@ -109,6 +109,6 @@ export const fetchNewJerseyCameras = cachedSource('new-jersey', async (): Promis
     for (let cam = queue.shift(); cam; cam = queue.shift()) if (await plays(cam)) ok.add(cam.id);
   }));
   const cams = listed.filter(c => ok.has(c.id));
-  console.log(`[OSIRIS] NJ Turnpike Authority cameras: ${cams.length} (${listed.length - cams.length} not playing)`);
+  console.log(`[CERES] NJ Turnpike Authority cameras: ${cams.length} (${listed.length - cams.length} not playing)`);
   return cams;
 }, REFRESH_MS);

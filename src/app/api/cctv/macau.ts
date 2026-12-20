@@ -3,7 +3,7 @@ import { onePerSite } from './norway';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Macau's traffic cameras (DSAT, Direcção dos Serviços para os
+ * CERES — Macau's traffic cameras (DSAT, Direcção dos Serviços para os
  * Assuntos de Tráfego).
  *
  * Macau's transport bureau shows the live video of its traffic cameras on its
@@ -21,7 +21,7 @@ import type { CctvCamera } from './types';
  * out.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const LIST_URL = 'https://www.dsat.gov.mo/dsat/realtime.aspx?lang=tc';
 const STREAMS = 'https://streaming1.dsatmacau.com/traffic';
 /** Below this latitude the camera is on Taipa or Cotai. */
@@ -131,6 +131,6 @@ export const fetchMacauCameras = cachedSource('macau', async (): Promise<CctvCam
   const listed = listedCameras(await res.text());
   if (!listed.size) throw new Error('DSAT cameras: no list');
   const cams = macauCameras(listed);
-  console.log(`[OSIRIS] Macau cameras — DSAT: ${cams.length} sites from ${listed.size} listed`);
+  console.log(`[CERES] Macau cameras — DSAT: ${cams.length} sites from ${listed.size} listed`);
   return cams;
 });

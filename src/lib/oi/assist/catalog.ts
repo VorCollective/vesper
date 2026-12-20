@@ -1,5 +1,5 @@
 /**
- * OSIRIS OI Assist: what the assistant can see and switch on.
+ * CERES OI Assist: what the assistant can see and switch on.
  *
  * The page keeps its live data in one bag (flights, ships, quakes, news and
  * the rest, each under its own key). This module names the parts the
@@ -307,6 +307,7 @@ export const LAYERS: Record<string, string> = {
   cf_outages: 'internet outages (Cloudflare Radar)',
   malware: 'malware command-and-control servers',
   balloons: 'high-altitude balloons',
+  sentiment: 'social media sentiment by region (public Mastodon and Bluesky posts, scored −1 … +1)',
 };
 
 /** Panels the assistant may open. */
@@ -319,4 +320,6 @@ export const PANELS: Record<string, string> = {
   forecast: 'the OI forecast panel (the prediction engine)',
   workspace: 'the full-screen OI workspace for the current forecast',
   terrain: 'the ArcGIS panel on its terrain tab: lidar relief, elevation profile, field drainage and cut/fill',
+  sentiment: 'the social sentiment panel: mood of public posts by region, topics and momentum',
+  radio: 'the AI Radio Scanner: Bluetooth LE devices near the visitor, classified and risk-scored (needs a browser with Web Bluetooth and the visitor granting access)',
 };

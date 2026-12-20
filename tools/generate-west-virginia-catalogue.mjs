@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const BASE = 'https://www.wv511.org';
 const OUT = fileURLToPath(new URL('../src/app/api/cctv/west-virginia.generated.ts', import.meta.url));
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const TIMEOUT_MS = 20_000;
 const CONCURRENCY = 4;
 /** West Virginia, padded; a camera outside it is mis-geocoded. */
@@ -119,7 +119,7 @@ async function main() {
   writeFileSync(OUT, `import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — West Virginia DOT (WV511) cameras (GENERATED).
+ * CERES — West Virginia DOT (WV511) cameras (GENERATED).
  *
  * Written by tools/generate-west-virginia-catalogue.mjs from wv511.org — do not
  * edit by hand. Each stream_url leads to that camera's live HLS stream, on

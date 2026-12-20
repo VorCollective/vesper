@@ -4,7 +4,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — the USGS Hawaiian Volcano Observatory's webcams (Kīlauea, Mauna
+ * CERES — the USGS Hawaiian Volcano Observatory's webcams (Kīlauea, Mauna
  * Loa and the views from Mauna Kea and South Point).
  *
  * HVO publishes each webcam's latest frame at a fixed address, most of them
@@ -59,6 +59,6 @@ export function hvoCameras(): CctvCamera[] {
 export const fetchHvoCameras = cachedSource('hvo', async (): Promise<CctvCamera[]> => {
   const listed = hvoCameras();
   const cams = onePerSite(await currentOnly(listed, Date.now(), CHECK_BUDGET_MS, { staleMs: STALE_MS }));
-  console.log(`[OSIRIS] Hawaiian Volcano Observatory webcams: ${cams.length} current of ${listed.length}`);
+  console.log(`[CERES] Hawaiian Volcano Observatory webcams: ${cams.length} current of ${listed.length}`);
   return cams;
 });

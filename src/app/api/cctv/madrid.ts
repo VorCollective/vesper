@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Madrid's city traffic cameras. The DGT feed behind ./spain covers
+ * CERES — Madrid's city traffic cameras. The DGT feed behind ./spain covers
  * the national roads; these are the city's own network.
  *
  * The Ayuntamiento's traffic-management centre (Informo) publishes its cameras
@@ -14,7 +14,7 @@ import type { CctvCamera } from './types';
  * date is checked at refresh and a stopped camera is left off (`currentOnly`).
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 
 export const MADRID_KML = 'https://informo.madrid.es/informo/tmadrid/CCTV.kml';
 const MADRID_IMAGE = (n: string) => `https://informo.madrid.es/cameras/Camara${n}.jpg`;
@@ -66,6 +66,6 @@ export const fetchMadridCameras = cachedSource('madrid', async (): Promise<CctvC
   if (!res.ok) throw new Error(`Madrid cameras HTTP ${res.status}`);
   const listed = parseMadridKml((await res.text()).replace(/^﻿/, ''));
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS);
-  console.log(`[OSIRIS] Madrid cameras — Informo: ${cams.length} current of ${listed.length}`);
+  console.log(`[CERES] Madrid cameras — Informo: ${cams.length} current of ${listed.length}`);
   return cams;
 });

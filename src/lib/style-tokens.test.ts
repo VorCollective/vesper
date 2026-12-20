@@ -58,7 +58,7 @@ describe('sanitize', () => {
 
   it('normalises the hex spellings a browser hands back', () => {
     // getComputedStyle returns `rgba(var(--x), .2)` as 8-digit hex.
-    expect(sanitize({ accent: '#B388FF33' }, DEFAULTS).accent).toBe('#b388ff');
+    expect(sanitize({ accent: '#ECF6FC33' }, DEFAULTS).accent).toBe('#ecf6fc');
     expect(sanitize({ accent: '#ABC' }, DEFAULTS).accent).toBe('#aabbcc');
   });
 
@@ -131,13 +131,13 @@ describe('buildVars', () => {
 
   it('keeps the active border stronger than the resting one', () => {
     const v = buildVars(settings({ borderAlpha: 0.2 }));
-    expect(v['--border-active']).toBe('rgba(212, 175, 55, 0.48)');
-    expect(v['--border-secondary']).toBe('rgba(212, 175, 55, 0.09)');
+    expect(v['--border-active']).toBe('rgba(224, 164, 58, 0.48)');
+    expect(v['--border-secondary']).toBe('rgba(224, 164, 58, 0.09)');
   });
 
   it('never lets a derived alpha exceed 1', () => {
     const v = buildVars(settings({ borderAlpha: 0.6 }));
-    expect(v['--border-active']).toBe('rgba(212, 175, 55, 1)');
+    expect(v['--border-active']).toBe('rgba(224, 164, 58, 1)');
   });
 
   it('uses the stored surface ramp rather than re-deriving it', () => {

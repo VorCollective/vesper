@@ -3,7 +3,7 @@ import { currentFrameUrl } from '../estonia';
 export const dynamic = 'force-dynamic';
 
 /**
- * OSIRIS — an Estonian road camera's current picture.
+ * CERES — an Estonian road camera's current picture.
  *
  * GET /api/cctv/estonia?id=<camera number>
  *   302 to the picture on www.tarktee.ee, or 404 when the camera has none

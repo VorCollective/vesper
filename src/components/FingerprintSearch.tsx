@@ -43,7 +43,7 @@ const STATUS_META: Record<RowStatus, { label: string; color: string; rank: numbe
 const CATEGORY_COLOR: Record<Category, string> = {
   Social: '#3B82F6', Developer: '#87CEEB', Gaming: '#00E676', Video: '#FF3D3D', Music: '#E040FB',
   Creative: '#FF9500', Writing: '#FFD700', Lifestyle: '#00BCD4', Commerce: '#F7931A',
-  Forums: '#B388FF', Other: '#8A8A85',
+  Forums: '#ECF6FC', Other: '#8A8A85',
 };
 
 const MODES: { id: SearchType; label: string; icon: typeof AtSign; placeholder: string; covers: string }[] = [

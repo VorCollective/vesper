@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { geocoderStats } from '@/lib/geocoder';
 
 /**
- * OSIRIS — process liveness.
+ * CERES — process liveness.
  *
  * This endpoint used to answer `status: 'operational'` unconditionally. It
  * checked nothing, so it reported the platform healthy while every upstream
@@ -23,14 +23,14 @@ export async function GET() {
     checks_performed: 'none',
     detail:
       'The application process is up and answering requests. Upstream feed availability is not checked by this endpoint — query the individual routes for that.',
-    platform: 'OSIRIS',
+    platform: 'CERES',
     version: '1.0.0',
     uptime_seconds: process.uptime ? Math.round(process.uptime()) : null,
     /*
      * What this process has asked of the deployment's own geocoder since it
      * started: `sent` is requests that left the building, `served` is how many
      * times a search wanted an answer, and the gap between them is the cache
-     * doing its job. `configured` is false when OSIRIS_GEOCODER_URL is unset;
+     * doing its job. `configured` is false when CERES_GEOCODER_URL is unset;
      * `shared` is then the shared search asked instead (null when it is off,
      * and search runs in the browser) — see lib/geocoder.ts.
      */

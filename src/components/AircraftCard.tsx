@@ -12,7 +12,7 @@ import type { EntityHit } from '@/lib/entity-search';
 import EntitySearch from '@/components/EntitySearch';
 
 /**
- * OSIRIS — selected aircraft readout
+ * CERES — selected aircraft readout
  *
  * Clicking an aircraft opens this card in place of the old popup, which was
  * pinned to a position up to several minutes old. The card follows the
@@ -325,7 +325,7 @@ export default function AircraftCard({ ac, onClose, onMap, onPick }: {
       )}
 
       <button
-        onClick={() => (window as unknown as { osirisWatchFlight?: (f: { icao24: string; callsign: string }) => void }).osirisWatchFlight?.({ icao24: ac.icao24, callsign: ac.callsign })}
+        onClick={() => (window as unknown as { ceresWatchFlight?: (f: { icao24: string; callsign: string }) => void }).ceresWatchFlight?.({ icao24: ac.icao24, callsign: ac.callsign })}
         className="block w-full border-t px-2.5 py-2 text-[9px] font-mono font-bold tracking-[0.15em] transition-colors hover:brightness-125"
         style={{ borderColor: 'var(--border-secondary)', color: accent, background: `${accent}0f` }}
       >

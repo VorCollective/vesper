@@ -1,5 +1,5 @@
 /**
- * OSIRIS OI Assist: carrying out what the model asks.
+ * CERES OI Assist: carrying out what the model asks.
  *
  * The model's actions run in the page, against a small bridge the page
  * provides (Site): fly the camera, switch layers, mark places, open panels,
@@ -252,7 +252,7 @@ async function lookThroughSeveral(site: Site, picked: { cam: CameraRecord; km?: 
         } } : {}),
       } : { error: s.error }),
     })),
-    detector: 'OSIRIS built-in detector (YOLOX-nano), on each camera. Counts what is clearly visible; small, distant, dark or hidden objects are missed, so treat counts as a floor.',
+    detector: 'CERES built-in detector (YOLOX-nano), on each camera. Counts what is clearly visible; small, distant, dark or hidden objects are missed, so treat counts as a floor.',
   }, {
     kind: 'camera', title: `${looked.length} cameras${near}`,
     subtitle: `${plural(vehicles, 'vehicle', 'vehicles')} · ${plural(people, 'person', 'people')} in view in all${passed ? ` · ${passed.vehicles} counted passing` : ''}`,

@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Danish cameras: the Øresund Bridge, harbours, coast and an airfield
+ * CERES — Danish cameras: the Øresund Bridge, harbours, coast and an airfield
  *
  * The Danish Road Directorate removed its public road cameras, citing IT
  * security, so there is no national feed. These are the cameras that
@@ -78,6 +78,6 @@ const isDated = (c: CctvCamera) => c.source === 'Juelsminde Havn & Marina';
 export const fetchDenmarkCameras = cachedSource('denmark', async (): Promise<CctvCamera[]> => {
   const dated = await currentOnly(DENMARK_STILLS.filter(isDated));
   const cams = [...DENMARK_LIVE, ...DENMARK_STILLS.filter(c => !isDated(c)), ...dated];
-  console.log(`[OSIRIS] Denmark cameras: ${cams.length} of ${DENMARK_LIVE.length + DENMARK_STILLS.length}`);
+  console.log(`[CERES] Denmark cameras: ${cams.length} of ${DENMARK_LIVE.length + DENMARK_STILLS.length}`);
   return cams;
 });

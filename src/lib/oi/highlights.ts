@@ -1,5 +1,5 @@
 /**
- * OSIRIS OI Assist: what the assistant marks on the map.
+ * CERES OI Assist: what the assistant marks on the map.
  *
  * Labelled points (what it found, or places it named) and, optionally, the
  * circle of the area it searched, drawn above every other layer in the
@@ -63,7 +63,7 @@ export function attachHighlights(map: MlMap): Highlighter {
 
   const ensure = () => {
     // Assist's colour: cyan in Core, the theme's accent in Ghost.
-    const accent = themeColor('--cyan-primary', '#00E5FF');
+    const accent = themeColor('--cyan-primary', '#9FD8FF');
     if (!map.getSource(AREA)) map.addSource(AREA, { type: 'geojson', data: EMPTY });
     if (!map.getSource(POINTS)) map.addSource(POINTS, { type: 'geojson', data: EMPTY });
     if (!map.getLayer('oi-hl-area-fill')) {

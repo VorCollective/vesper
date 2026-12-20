@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Daegu traffic cameras (Daegu Metropolitan City, car.daegu.go.kr)
+ * CERES — Daegu traffic cameras (Daegu Metropolitan City, car.daegu.go.kr)
  *
  * The list the city's traffic map reads, keyless: about 180 cameras at its
  * main crossings, each a live HLS stream on carcctv.daegu.go.kr
@@ -17,7 +17,7 @@ import type { CctvCamera } from './types';
  * a check can wait, so checking hid more cameras that work than ones that don't.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const LIST_URL = 'https://car.daegu.go.kr/map/ajax/getCCTVList/';
 const CAMERA = '04';
 
@@ -76,6 +76,6 @@ export const fetchDaeguCameras = cachedSource('daegu', async (): Promise<CctvCam
   const cams = rows
     .map(mapDaeguCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[OSIRIS] Daegu cameras: ${cams.length}`);
+  console.log(`[CERES] Daegu cameras: ${cams.length}`);
   return cams;
 });

@@ -1,7 +1,7 @@
 import type * as ThreeNS from 'three';
 
 /**
- * OSIRIS — what a satellite looks like
+ * CERES — what a satellite looks like
  *
  * Nineteen thousand satellites have no published 3D model each, but they come
  * in a handful of recognisable shapes: a Starlink is a flat panel with its
@@ -9,7 +9,7 @@ import type * as ThreeNS from 'three';
  * array, a geostationary bird a big bus with long wings and dish reflectors.
  * Each kind here is built from simple shapes at roughly its real size, in
  * metres, so the card can show what the selected satellite looks like. They
- * are illustrations of the kind, made for OSIRIS, not scans of one satellite.
+ * are illustrations of the kind, made for CERES, not scans of one satellite.
  *
  * Frame: −Y faces the Earth, wings run along X, array cells face ±Z.
  * three.js is passed in, so this file adds nothing to the page until the

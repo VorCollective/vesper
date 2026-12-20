@@ -3,7 +3,7 @@ import { currentLoopUrl, LOOP_MS } from '../andorra';
 export const dynamic = 'force-dynamic';
 
 /**
- * OSIRIS — an Andorran road camera's current loop.
+ * CERES — an Andorran road camera's current loop.
  *
  * GET /api/cctv/andorra?img=<file>.gif
  *   302 to the GIF on imgs.mobilitat.ad, with a time stamp that changes every

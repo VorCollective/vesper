@@ -1,5 +1,5 @@
 /**
- * OSIRIS — Transport for London JamCams (~900).
+ * CERES — Transport for London JamCams (~900).
  *
  * TfL publishes two files per camera, replaced together every few minutes: a
  * still JPEG and a ~10 second H.264 clip of the same moment. The clip is what
@@ -23,7 +23,7 @@ interface TflJamCam {
 
 const prop = (cam: TflJamCam, key: string) => cam.additionalProperties?.find(p => p.key === key)?.value || undefined;
 
-/** TfL's /Place/Type/JamCam response as OSIRIS camera records. */
+/** TfL's /Place/Type/JamCam response as CERES camera records. */
 export function mapTflJamCams(data: unknown) {
   if (!Array.isArray(data)) return [];
   return (data as (TflJamCam | null)[]).flatMap(cam => {

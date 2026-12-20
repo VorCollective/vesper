@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Horizons Regional Council cameras (Manawatū-Whanganui, New Zealand)
+ * CERES — Horizons Regional Council cameras (Manawatū-Whanganui, New Zealand)
  *
  * The council's own webcams, from its public ArcGIS layer (keyless): about 35
  * at rivers, floodgates, drains and beaches from Taumaranui to Foxton. The
@@ -15,7 +15,7 @@ import type { CctvCamera } from './types';
  * stopped keeps its last picture, so the pictures' dates are checked.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const CAMERAS_URL = 'https://services1.arcgis.com/VuN78wcRdq1Oj69W/arcgis/rest/services/Webcams_Feed/FeatureServer/0/query'
   + '?where=Published%3D1&outFields=WebcamID,Name,Link&outSR=4326&f=json';
 /** The only place a picture may come from. About half the links have three slashes after the scheme. */
@@ -60,6 +60,6 @@ export const fetchHorizonsCameras = cachedSource('horizons', async (): Promise<C
     .map(mapHorizonsCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
   const cams = await currentOnly(listed);
-  console.log(`[OSIRIS] Horizons cameras: ${cams.length} current of ${listed.length}`);
+  console.log(`[CERES] Horizons cameras: ${cams.length} current of ${listed.length}`);
   return cams;
 });

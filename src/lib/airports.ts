@@ -1,5 +1,5 @@
 /**
- * OSIRIS — Airport Database with Dynamic Fallback
+ * CERES — Airport Database with Dynamic Fallback
  * ~350 hardcoded airports + dynamic lookup cache for unknowns.
  * Uses ADSBDB airport API as fallback for codes not in our local DB.
  */
@@ -350,6 +350,76 @@ const RAW: [string, string, string, string, string, number, number][] = [
   ['WDH','FYWH','Hosea Kutako','Windhoek','NA',-22.4799,17.4709],
   ['TNR','FMMI','Ivato','Antananarivo','MG',-18.7969,47.4789],
   ['MRU','FIMP','Sir Seewoosagur Ramgoolam','Mauritius','MU',-20.4302,57.6836],
+  /* CERES — Africa coverage expansion. The flights route's Africa pass sweeps
+     around these hubs, so an aircraft leaving any of them resolves to its
+     origin and destination the way a European one does. */
+  // West Africa
+  ['ABJ','DIAP','Félix-Houphouët-Boigny','Abidjan','CI',5.2614,-3.9263],
+  ['DKR','GOOY','Léopold Sédar Senghor','Dakar','SN',14.7397,-17.4902],
+  ['KAN','DNKN','Mallam Aminu Kano','Kano','NG',12.0476,8.5246],
+  ['PHC','DNPO','Port Harcourt','Port Harcourt','NG',5.0155,6.9496],
+  ['ENU','DNEN','Akanu Ibiam','Enugu','NG',6.4743,7.5620],
+  ['KMS','DGSI','Kumasi','Kumasi','GH',6.7146,-1.5905],
+  ['OUA','DFFD','Thomas Sankara','Ouagadougou','BF',12.3532,-1.5124],
+  ['NIM','DRRN','Diori Hamani','Niamey','NE',13.4815,2.1836],
+  ['BKO','GABS','Modibo Keita','Bamako','ML',12.5335,-7.9499],
+  ['CKY','GUCY','Conakry','Conakry','GN',9.5769,-13.6121],
+  ['FNA','GFLL','Lungi','Freetown','SL',8.6164,-13.1955],
+  ['ROB','GLRB','Roberts','Monrovia','LR',6.2338,-10.3623],
+  ['LFW','DXXX','Lomé–Tokoin','Lomé','TG',6.1659,1.2545],
+  ['COO','DBBB','Cadjehoun','Cotonou','BJ',6.3572,2.3844],
+  ['SID','GVAC','Amílcar Cabral','Sal','CV',16.7414,-22.9494],
+  ['RAI','GVNP','Nelson Mandela','Praia','CV',14.9245,-23.4935],
+  ['BZV','FCBB','Maya-Maya','Brazzaville','CG',-4.2517,15.2530],
+  ['LBV','FOOL','Léon-Mba','Libreville','GA',0.4586,9.4123],
+  ['SSG','FGSL','Malabo','Malabo','GQ',3.7553,8.7087],
+  ['DLA','FKKD','Douala','Douala','CM',4.0061,9.7195],
+  ['NSI','FKYS','Nsimalen','Yaoundé','CM',3.7226,11.5533],
+  ['TMS','FPST','São Tomé','São Tomé','ST',0.3781,6.7121],
+  // Central Africa
+  ['FIH','FZAA','N\'djili','Kinshasa','CD',-4.3857,15.4446],
+  ['FBM','FZQA','Lubumbashi','Lubumbashi','CD',-11.5913,27.5309],
+  ['GOM','FZNA','Goma','Goma','CD',-1.6708,29.2385],
+  ['LAD','FNLU','Quatro de Fevereiro','Luanda','AO',-8.8584,13.2312],
+  ['PNR','FCPP','Pointe-Noire','Pointe-Noire','CG',-4.8160,11.8866],
+  ['NDJ','FTTJ','Hassan Djamous','N\'Djamena','TD',12.1337,15.0340],
+  ['BGF','FEFF','M\'Poko','Bangui','CF',4.3985,18.5188],
+  // East Africa & the Horn
+  ['JUB','HSSJ','Juba','Juba','SS',4.8720,31.6011],
+  ['KRT','HSSS','Khartoum','Khartoum','SD',15.5895,32.5532],
+  ['PZU','HSPA','Port Sudan New Intl','Port Sudan','SD',19.4336,37.2341],
+  ['HGA','HCMH','Egal','Hargeisa','SO',9.5182,44.0888],
+  ['MGQ','HCMM','Aden Adde','Mogadishu','SO',2.0144,45.3047],
+  ['ASM','HHAS','Asmara','Asmara','ER',15.2919,38.9107],
+  ['JRO','HTKJ','Kilimanjaro','Arusha','TZ',-3.4294,37.0745],
+  ['RUN','FMEE','Roland Garros','Réunion','RE',-20.8871,55.5154],
+  ['SEZ','FSIA','Seychelles Intl','Mahé','SC',-4.4482,55.2819],
+  ['HAH','FMCH','Prince Said Ibrahim','Moroni','KM',-11.5337,43.2719],
+  ['BJM','HBBA','Melchior Ndadaye','Bujumbura','BI',-3.3240,29.3185],
+  // Southern Africa
+  ['HRE','FVRG','Robert Gabriel Mugabe','Harare','ZW',-17.9318,31.0928],
+  ['BUQ','FVBU','Joshua Mqabuko Nkomo','Bulawayo','ZW',-20.0174,28.6179],
+  ['VFA','FVFA','Victoria Falls','Victoria Falls','ZW',-18.0959,25.8390],
+  ['LUN','FLKK','Kenneth Kaunda','Lusaka','ZM',-15.3308,28.4526],
+  ['LVI','FLLI','Harry Mwanga Nkumbula','Livingstone','ZM',-17.8218,25.8227],
+  ['NLA','FLND','Simon Mwansa Kapwepwe','Ndola','ZM',-12.9981,28.6649],
+  ['GBE','FBSK','Sir Seretse Khama','Gaborone','BW',-24.5552,25.9182],
+  ['WVB','FYWB','Walvis Bay','Walvis Bay','NA',-22.9799,14.6453],
+  ['VNX','FQVL','Vilankulo','Vilankulo','MZ',-22.0184,35.3130],
+  // North Africa & Egypt
+  ['MJI','HLLM','Mitiga','Tripoli','LY',32.8941,13.2760],
+  ['BEN','HLLB','Benina','Benghazi','LY',32.0968,20.2695],
+  ['HBE','HEBA','Borg el Arab','Alexandria','EG',30.9177,29.6961],
+  ['LXR','HELX','Luxor','Luxor','EG',25.6710,32.7066],
+  ['ASW','HESN','Aswan','Aswan','EG',23.9644,32.8200],
+  ['ORN','DAOO','Ahmed Ben Bella','Oran','DZ',35.6239,-0.6212],
+  ['CZL','DABC','Mohamed Boudiaf','Constantine','DZ',36.2760,6.6204],
+  ['AAO','DAOL','Zenata','Tlemcen','DZ',35.0167,-1.4500],
+  ['FEZ','GMFF','Saïss','Fès','MA',33.9273,-5.0100],
+  ['AGA','GMAD','Al Massira','Agadir','MA',30.3251,-9.4131],
+  ['NDR','GMMW','Arwi','Nador','MA',34.9888,-3.0282],
+  ['SFA','DTTX','Sfax–Thyna','Sfax','TN',34.7179,10.6910],
+  ['DJE','DTTJ','Djerba–Zarzis','Djerba','TN',33.8750,10.7755],
   // South America
   ['GRU','SBGR','Guarulhos','São Paulo','BR',-23.4356,-46.4731],
   ['GIG','SBGL','Galeão','Rio de Janeiro','BR',-22.8100,-43.2506],

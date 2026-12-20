@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 15;
 
 /**
- * OSIRIS — where a camera's live stream is right now.
+ * CERES — where a camera's live stream is right now.
  *
  * Mississippi DOT and West Virginia DOT name each camera's stream server only
  * on that camera's own page, and they move cameras between servers. Overnight
@@ -28,7 +28,7 @@ export const maxDuration = 15;
  * and its map asks for a camera's stream when the camera is opened.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const FOUND_TTL_MS = 30 * 60_000;
 const FAILED_TTL_MS = 60_000;
 const MAX_ENTRIES = 2000;

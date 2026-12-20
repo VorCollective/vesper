@@ -1,11 +1,11 @@
 {
-  "name": "OSIRIS — Global Intelligence Platform",
-  "short_name": "OSIRIS",
+  "name": "CERES — Global Intelligence Platform",
+  "short_name": "CERES",
   "description": "Real-time global OSINT intelligence dashboard. Track 10K+ aircraft, 2K satellites, worldwide CCTV, earthquakes, wildfires, nuclear facilities, and more.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#06060C",
-  "theme_color": "#D4AF37",
+  "background_color": "#0A0807",
+  "theme_color": "#E0A43A",
   "orientation": "landscape-primary",
   "categories": ["security", "intelligence", "analytics", "news"],
   "icons": [
@@ -16,7 +16,7 @@
       "purpose": "any"
     },
     {
-      "src": "/osiris-icon.png",
+      "src": "/ceres-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

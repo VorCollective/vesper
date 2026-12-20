@@ -1,7 +1,7 @@
 import type { SatState } from './orbit';
 
 /**
- * OSIRIS — following the selected satellite in the page
+ * CERES — following the selected satellite in the page
  *
  * The orbit route samples where the satellite will be every few seconds for
  * the next stretch of time, and the page glides between those samples once a

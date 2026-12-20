@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Norway's road cameras (Statens vegvesen, the Norwegian Public Roads
+ * CERES — Norway's road cameras (Statens vegvesen, the Norwegian Public Roads
  * Administration).
  *
  * About 920 cameras on mountain passes, ferry quays and the busier roads,
@@ -18,7 +18,7 @@ import type { CctvCamera } from './types';
  * 30 at a time) is left out.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const LIST_URL =
   'https://ogckart-sn1.atlas.vegvesen.no/wfs?service=wfs&version=2.0.0&request=GetFeature' +
   '&typeNames=datex_3_1:CctvSimple_v2&outputFormat=application/json&srsName=EPSG:4326';
@@ -90,6 +90,6 @@ export const fetchNorwayCameras = cachedSource('norway', async (): Promise<CctvC
   if (!Array.isArray(data?.features)) throw new Error('Statens vegvesen cameras: no features');
   const listed = (data.features as NorwayCameraFeature[]).map(mapNorwayCamera).filter((c): c is CctvCamera => !!c);
   const cams = onePerSite(listed);
-  console.log(`[OSIRIS] Norway cameras — Statens vegvesen: ${cams.length} sites from ${listed.length} working cameras`);
+  console.log(`[CERES] Norway cameras — Statens vegvesen: ${cams.length} sites from ${listed.length} working cameras`);
   return cams;
 });

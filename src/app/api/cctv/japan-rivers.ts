@@ -1,7 +1,7 @@
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Japan's river cameras (川の防災情報, MLIT)
+ * CERES — Japan's river cameras (川の防災情報, MLIT)
  *
  * The national river-disaster site, river.go.jp, maps every river camera run by
  * MLIT's regional bureaus and by the prefectures: about 11,300, from Hokkaido
@@ -18,7 +18,7 @@ import type { CctvCamera } from './types';
  * directly.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const BASE = 'https://www.river.go.jp/kawabou/file/files';
 const AT_ONCE = 8;
 /** Japan, Okinawa and the outlying islands included; a row outside it is mis-geocoded. */
@@ -108,12 +108,12 @@ export async function fetchJapanRiverCameras(): Promise<CctvCamera[]> {
         if (file) for (const cam of camerasInArea(file, townNames)) byId.set(cam.id, cam);
       } catch (e) {
         failed++;
-        console.warn('[OSIRIS] Japan river cameras:', e instanceof Error ? e.message : e);
+        console.warn('[CERES] Japan river cameras:', e instanceof Error ? e.message : e);
       }
     }
   };
   await Promise.all(Array.from({ length: AT_ONCE }, worker));
   if (!byId.size) throw new Error('river.go.jp returned no cameras');
-  console.log(`[OSIRIS] Japan river cameras — river.go.jp: ${byId.size} from ${areas.length} areas${failed ? `, ${failed} failed` : ''}`);
+  console.log(`[CERES] Japan river cameras — river.go.jp: ${byId.size} from ${areas.length} areas${failed ? `, ${failed} failed` : ''}`);
   return [...byId.values()];
 }

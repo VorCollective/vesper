@@ -69,7 +69,7 @@ describe('Estonian road cameras', () => {
       { features: [feature('94/94_202611190326.jpg')] },
       { features: [feature('94/94_202611190336.jpg', NOW + LOOKUP_MS)] },
     );
-    const first = await GET(new Request('https://osirisai.live/api/cctv/estonia?id=94'));
+    const first = await GET(new Request('https://ceres.vorcollective.dev/api/cctv/estonia?id=94'));
     expect(first.status).toBe(302);
     expect(first.headers.get('location')).toBe('https://www.tarktee.ee/images/94/94_202611190326.jpg');
     await currentFrameUrl('94');
@@ -82,7 +82,7 @@ describe('Estonian road cameras', () => {
 
   it('answers 404 for a camera with no current picture', async () => {
     serve({ features: [] });
-    expect((await GET(new Request('https://osirisai.live/api/cctv/estonia?id=7'))).status).toBe(404);
-    expect((await GET(new Request('https://osirisai.live/api/cctv/estonia?id=x'))).status).toBe(404);
+    expect((await GET(new Request('https://ceres.vorcollective.dev/api/cctv/estonia?id=7'))).status).toBe(404);
+    expect((await GET(new Request('https://ceres.vorcollective.dev/api/cctv/estonia?id=x'))).status).toBe(404);
   });
 });

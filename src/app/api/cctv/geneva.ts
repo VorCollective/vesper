@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Geneva's motorway cameras (République et canton de Genève).
+ * CERES — Geneva's motorway cameras (République et canton de Genève).
  *
  * The canton publishes its traffic surveillance cameras as open data
  * ("Infomobilité - Caméras de surveillance du trafic", SITG, opendata.swiss
@@ -13,7 +13,7 @@ import type { CctvCamera } from './types';
  * ./queensland).
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const LAYER_URL = 'https://vector.sitg.ge.ch/arcgis/rest/services/INFOMOB_CAMERA/FeatureServer/0/query'
   + '?where=1%3D1&outFields=OBJECTID%2CNOM%2CIMAGE_ALLER&outSR=4326&f=json';
 /** Pictures come every minute or so; an hour without one means the camera has stopped. */
@@ -55,6 +55,6 @@ export const fetchGenevaCameras = cachedSource('geneva', async (): Promise<CctvC
   if (!Array.isArray(data?.features)) throw new Error('Geneva cameras: no features');
   const listed = (data.features as GenevaFeature[]).map(mapGenevaCamera).filter((c): c is CctvCamera => !!c);
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS, { staleMs: STALE_MS });
-  console.log(`[OSIRIS] Geneva cameras: ${cams.length} current of ${listed.length}`);
+  console.log(`[CERES] Geneva cameras: ${cams.length} current of ${listed.length}`);
   return cams;
 });

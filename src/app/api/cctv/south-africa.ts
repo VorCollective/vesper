@@ -3,7 +3,7 @@ import { SANRAL_CAMERA_LABELS } from './south-africa.generated';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — SANRAL cameras: about 1,240 on South Africa's national roads around
+ * CERES — SANRAL cameras: about 1,240 on South Africa's national roads around
  * Johannesburg and Pretoria, Durban, Cape Town and Gqeberha, from i-traffic.co.za,
  * the South African National Roads Agency's traffic site.
  *
@@ -28,7 +28,7 @@ import type { CctvCamera } from './types';
  */
 
 const BASE = 'https://www.i-traffic.co.za';
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const LIST_TTL_MS = 6 * 60 * 60 * 1000;
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 const FIRST_RECHECK_MS = 15 * 60 * 1000;
@@ -152,7 +152,7 @@ async function checkPictures(cams: CctvCamera[]): Promise<void> {
   lastSizes = sizes;
   hidden = new Set([...cards, ...frozen]);
   nextCheckAt = Date.now() + (first ? FIRST_RECHECK_MS : CHECK_EVERY_MS);
-  console.log(`[OSIRIS] SANRAL cameras: ${cams.length - hidden.size} showing a picture, ${cards.size} a stand-in card, ${frozen.size} a frozen frame`);
+  console.log(`[CERES] SANRAL cameras: ${cams.length - hidden.size} showing a picture, ${cards.size} a stand-in card, ${frozen.size} a frozen frame`);
 }
 
 /** Resolves when the running picture check (if any) ends. For tests. */

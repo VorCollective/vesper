@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const BASE = 'https://www.i-traffic.co.za';
 const OUT = fileURLToPath(new URL('../src/app/api/cctv/south-africa.generated.ts', import.meta.url));
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const TIMEOUT_MS = 20_000;
 /** Between requests, and after a 429 when the answer gives no Retry-After. */
 const PAUSE_MS = 400;
@@ -83,7 +83,7 @@ async function main() {
   const sorted = Object.keys(names).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   const body = sorted.map(id => `  ${JSON.stringify(id)}: ${JSON.stringify(names[id])},`).join('\n');
   writeFileSync(OUT, `/**
- * OSIRIS — SANRAL i-traffic camera names (GENERATED).
+ * CERES — SANRAL i-traffic camera names (GENERATED).
  *
  * Written by tools/generate-south-africa-catalogue.mjs from i-traffic.co.za —
  * do not edit by hand. Keyed by the camera's id in map/mapIcons/Cameras; each

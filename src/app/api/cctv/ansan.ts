@@ -3,7 +3,7 @@ import { playingOnly } from './playing';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Ansan traffic cameras (Ansan City Traffic Information Center,
+ * CERES — Ansan traffic cameras (Ansan City Traffic Information Center,
  * its.ansan.go.kr)
  *
  * Two calls the city's traffic map makes, keyless. selectCCTVListAll lists
@@ -18,7 +18,7 @@ import type { CctvCamera } from './types';
  * ./playing) and the cameras that answer are kept, every REFRESH_MS.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const LIST_URL = 'https://its.ansan.go.kr/traffic/selectCCTVListAll.do';
 export const DETAIL_URL = 'https://its.ansan.go.kr/traffic/selectCCTVDetail.do';
 const REFRESH_MS = 2 * 60 * 60_000;
@@ -109,6 +109,6 @@ export const fetchAnsanCameras = cachedSource('ansan', async (): Promise<CctvCam
     .sort((a, b) => (a.id < b.id ? -1 : 1));
   if (!listed.length) throw new Error('Ansan cameras: no camera details');
   const cams = await playingOnly(listed, 4);
-  console.log(`[OSIRIS] Ansan cameras: ${cams.length} of ${ids.length} (${listed.length - cams.length} not playing)`);
+  console.log(`[CERES] Ansan cameras: ${cams.length} of ${ids.length} (${listed.length - cams.length} not playing)`);
   return cams;
 }, REFRESH_MS);

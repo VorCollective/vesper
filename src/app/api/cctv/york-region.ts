@@ -3,7 +3,7 @@ import { withoutCamerasNear, type CctvCamera } from './types';
 import { fetchOntarioCameras } from './ontario';
 
 /**
- * OSIRIS — York Region (Ontario) traffic cameras, at the Region's own
+ * CERES — York Region (Ontario) traffic cameras, at the Region's own
  * intersections north of Toronto. Ontario 511 (./ontario) has the provincial
  * highways there, and republishes fifteen of the Region's cameras on Highways
  * 7, 9 and 48; those are left to Ontario 511.
@@ -15,7 +15,7 @@ import { fetchOntarioCameras } from './ontario';
  * 352×240 up to 1920×1080, served with Access-Control-Allow-Origin: *.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const CAMERAS_URL = 'https://ww8.yorkmaps.ca/arcgis/rest/services/OpenData/Traffic/MapServer/0/query'
   + '?where=1%3D1&outFields=FACILITYID,photo,url,cameralocation&returnGeometry=true&outSR=4326&f=json';
 /** The only place a picture may come from: the Region's camera image folder. */
@@ -70,6 +70,6 @@ export const fetchYorkRegionCameras = cachedSource('york-region', async (): Prom
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
   // Ontario 511's list is cached for the route anyway; if it is down, show them all.
   const cams = withoutCamerasNear(own, await fetchOntarioCameras().catch(() => []), 30);
-  console.log(`[OSIRIS] York Region cameras: ${cams.length} (${own.length - cams.length} left to Ontario 511)`);
+  console.log(`[CERES] York Region cameras: ${cams.length} (${own.length - cams.length} left to Ontario 511)`);
   return cams;
 });

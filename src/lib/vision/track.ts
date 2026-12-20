@@ -1,5 +1,5 @@
 /**
- * OSIRIS vision: following what the detector finds from one frame to the
+ * CERES vision: following what the detector finds from one frame to the
  * next, so a watch of a live camera can say how many vehicles it saw in all,
  * not only how many were in view at once.
  *

@@ -9,7 +9,7 @@ import { CameraCard, type CameraCardProps } from './CameraViewer';
 import { WallReport } from './CameraVision';
 
 /**
- * OSIRIS camera wall: every camera the reader has open, up to eight, side by
+ * CERES camera wall: every camera the reader has open, up to eight, side by
  * side. One camera is the familiar viewer; a second click on the map makes it
  * a wall, each camera a numbered tile (its marker on the map carries the same
  * number) with its own Analyze and Watch. Analyze All and Watch All look

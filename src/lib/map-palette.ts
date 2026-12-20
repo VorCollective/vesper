@@ -1,5 +1,5 @@
 /**
- * OSIRIS — map layer palette.
+ * CERES — map layer palette.
  *
  * The colours the *map* draws with, as opposed to the chrome around it: camera
  * dots, satellites, aircraft. They live as `--map-*` custom properties beside
@@ -61,19 +61,19 @@ export const MAP_VARS: Record<MapPaletteKey, string> = {
  * suite pins the two copies together.
  */
 export const MAP_DEFAULTS: MapPalette = {
-  cctv: '#00e676',
-  satComms: '#00e676',
+  cctv: '#f5ce7a',
+  satComms: '#5fd98e',
   satMilitary: '#ff3d3d',
   satNavigation: '#448aff',
   satEarth: '#90ee90',
   satScience: '#ffd700',
-  satOther: '#00e5ff',
-  flightCivil: '#00e5ff',
-  flightPrivate: '#ffd700',
+  satOther: '#9fd8ff',
+  flightCivil: '#9fd8ff',
+  flightPrivate: '#f5ce7a',
   flightGov: '#ff9500',
   flightMilitary: '#ff0000',
-  flightUnknown: '#546e7a',
-  oiSupport: '#b388ff',
+  flightUnknown: '#6e675e',
+  oiSupport: '#ecf6fc',
   oiOppose: '#ff5ccb',
   oiNeutral: '#8c7cff',
   netIntel: '#000000',

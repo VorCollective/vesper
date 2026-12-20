@@ -139,7 +139,7 @@ export function packArcs(arcs: ArcSpec[], segments = ARC_SEGMENTS): { vertices: 
   return { vertices, indices };
 }
 
-/** "#B388FF" → [0.70, 0.53, 1]. */
+/** "#ECF6FC" → [0.70, 0.53, 1]. */
 export function rgb(hex: string): [number, number, number] {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex);
   const n = m ? parseInt(m[1], 16) : 0xb388ff;

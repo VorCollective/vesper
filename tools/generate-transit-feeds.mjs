@@ -35,7 +35,7 @@ import { modeForRouteType } from '../src/lib/transit.ts';
 const CATALOGUE = 'https://storage.googleapis.com/storage/v1/b/mdb-csv/o/sources.csv?alt=media';
 const OUT_FEEDS = fileURLToPath(new URL('../src/lib/transit-feeds.generated.ts', import.meta.url));
 const OUT_ROUTES = fileURLToPath(new URL('../src/lib/transit-routes.generated.ts', import.meta.url));
-const UA = 'OSIRIS-Transit/1.0 (+https://osirisai.live)';
+const UA = 'CERES-Transit/1.0 (+https://ceres.vorcollective.dev)';
 const TIMEOUT_MS = 20_000;
 const CONCURRENCY = 16;
 /** Positions older than this at probe time mean the feed has stopped updating. */
@@ -54,7 +54,7 @@ const MOVEUSKADI_LICENSE = 'https://opendata.euskadi.eus/general/-/informacion-l
  * (international coaches), and either would misplace it.
  */
 const EXTRA = [
-  { provider: 'Entur (all of Norway)', country: 'NO', area: [4.5, 57.9, 31.2, 71.2], url: 'https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions', headers: { 'ET-Client-Name': 'osiris-transit' }, license: 'https://developer.entur.org/pages-intro-authentication', static: ['https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip'] },
+  { provider: 'Entur (all of Norway)', country: 'NO', area: [4.5, 57.9, 31.2, 71.2], url: 'https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions', headers: { 'ET-Client-Name': 'ceres-transit' }, license: 'https://developer.entur.org/pages-intro-authentication', static: ['https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip'] },
   { provider: 'HSL (Helsinki region)', country: 'FI', url: 'https://realtime.hsl.fi/realtime/vehicle-positions/v2/hsl', license: 'https://www.hsl.fi/en/hsl/open-data', static: ['https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip'] },
   { provider: 'OVapi (all of the Netherlands)', country: 'NL', area: [3.2, 50.7, 7.3, 53.7], url: 'https://gtfs.ovapi.nl/nl/vehiclePositions.pb', license: 'https://gtfs.ovapi.nl/README', static: ['https://gtfs.ovapi.nl/nl/gtfs-nl.zip'] },
   { provider: 'TransLink (South East Queensland)', country: 'AU', url: 'https://gtfsrt.api.translink.com.au/api/realtime/seq/VehiclePositions', license: 'https://translink.com.au/about-translink/open-data', static: ['https://gtfsrt.api.translink.com.au/GTFS/SEQ_GTFS.zip'] },
@@ -226,7 +226,7 @@ async function rangeSource(url) {
 async function fileSource(url, max) {
   const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(20 * 60_000) });
   if (!res.ok || !res.body) return null;
-  const dir = mkdtempSync(join(tmpdir(), 'osiris-gtfs-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ceres-gtfs-'));
   const path = join(dir, 'gtfs.zip');
   const fd = openSync(path, 'w+');
   let size = 0;
@@ -376,7 +376,7 @@ console.log(Object.entries(reasons).sort((a, b) => b[1] - a[1]).slice(0, 12));
 writeFileSync(OUT_FEEDS, `import type { TransitFeed } from './transit';
 
 /**
- * OSIRIS — live, keyless GTFS-Realtime vehicle-position feeds (GENERATED).
+ * CERES — live, keyless GTFS-Realtime vehicle-position feeds (GENERATED).
  *
  * Built by tools/generate-transit-feeds.mjs on ${new Date().toISOString().slice(0, 10)} from the Mobility
  * Database catalogue (https://mobilitydatabase.org) plus a few feeds it lacks.
@@ -420,7 +420,7 @@ if (WITH_ROUTES) {
   });
   const json = JSON.stringify(table);
   writeFileSync(OUT_ROUTES, `/**
- * OSIRIS — route names and modes for the live-transit feeds (GENERATED).
+ * CERES — route names and modes for the live-transit feeds (GENERATED).
  *
  * From each feed's GTFS timetable (routes.txt), read by
  * tools/generate-transit-feeds.mjs --routes on ${new Date().toISOString().slice(0, 10)}. Keyed by feed URL

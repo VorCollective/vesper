@@ -5,7 +5,7 @@ import { buildAircraftModel, type AircraftSpec } from './aircraft-models';
 import { MODEL_SCALE, publishContactsOnScreen, yawForHeading, type AircraftPose, type Contact, type ContactOnScreen } from './aircraft-view';
 
 /**
- * OSIRIS — the selected aircraft as a 3D model on the map
+ * CERES — the selected aircraft as a 3D model on the map
  *
  * A MapLibre custom layer that draws one aircraft with three.js, in the map's
  * own WebGL context so the terrain and buildings hide it where they should.
@@ -114,7 +114,7 @@ export function createAircraftLayer(id: string): AircraftLayer {
         scene.add(sun);
         rebuild();
         map.triggerRepaint();
-      }).catch(err => console.error('[OSIRIS] aircraft 3D layer:', err instanceof Error ? err.message : err));
+      }).catch(err => console.error('[CERES] aircraft 3D layer:', err instanceof Error ? err.message : err));
     },
 
     onRemove() {

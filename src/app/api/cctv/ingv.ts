@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — INGV's live volcano channels (Istituto Nazionale di Geofisica e
+ * CERES — INGV's live volcano channels (Istituto Nazionale di Geofisica e
  * Vulcanologia, Osservatorio Etneo).
  *
  * INGV streams two 24-hour channels from its monitoring cameras: Etna (views
@@ -16,7 +16,7 @@ import type { CctvCamera } from './types';
  * main town (Lipari).
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const PAGES = 'https://www.ct.ingv.it/sezioniesterne';
 
 export const CHANNELS = [
@@ -52,6 +52,6 @@ export const fetchIngvCameras = cachedSource('ingv', async (): Promise<CctvCamer
   const found = await Promise.allSettled(CHANNELS.map(channel));
   const cams = found.flatMap(r => (r.status === 'fulfilled' && r.value ? [r.value] : []));
   if (!cams.length) throw new Error('INGV channels: no video found');
-  console.log(`[OSIRIS] INGV volcano channels: ${cams.length}`);
+  console.log(`[CERES] INGV volcano channels: ${cams.length}`);
   return cams;
 });

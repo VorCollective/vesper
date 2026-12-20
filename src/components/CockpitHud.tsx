@@ -12,7 +12,7 @@ import { getVision, nextVision, setVision, subscribeVision, visionLabel } from '
 import CockpitVision from '@/components/CockpitVision';
 
 /**
- * OSIRIS — flight HUD for the 3D and cockpit views
+ * CERES — flight HUD for the 3D and cockpit views
  *
  * A heading tape, speed and altitude readouts and the controls to look
  * around, switch vision and leave. In the cockpit it also draws a horizon
@@ -31,9 +31,9 @@ import CockpitVision from '@/components/CockpitVision';
  * distance, with an arrow when they are above or below.
  */
 
-const HUD = 'var(--cyan-primary, #00E5FF)';
-const EDGE = 'rgba(0,229,255,0.4)';
-const GLOW = { textShadow: '0 0 6px rgba(0,229,255,0.55)' } as const;
+const HUD = 'var(--cyan-primary, #9FD8FF)';
+const EDGE = 'rgba(159, 216, 255,0.4)';
+const GLOW = { textShadow: '0 0 6px rgba(159, 216, 255,0.55)' } as const;
 /** The map camera's vertical field of view, degrees. */
 const FOV_DEG = 36.87;
 const TAPE_PX = 6;
@@ -122,7 +122,7 @@ function Attitude({ w, h, snap }: { w: number; h: number; snap: Snap }) {
       })}
       <path d={`M${cx - 7} ${cy} H${cx - 2} M${cx + 2} ${cy} H${cx + 7} M${cx} ${cy - 7} V${cy - 2} M${cx} ${cy + 2} V${cy + 7}`} strokeOpacity={0.8} />
       {fpvX > 14 && fpvX < w - 14 && fpvY > (w >= 768 ? 200 : 252) && fpvY < h - 14 && (
-        <g strokeWidth={1.4} style={{ filter: 'drop-shadow(0 0 3px rgba(0,229,255,0.7))' }}>
+        <g strokeWidth={1.4} style={{ filter: 'drop-shadow(0 0 3px rgba(159, 216, 255,0.7))' }}>
           <circle cx={fpvX} cy={fpvY} r={7} />
           <path d={`M${fpvX - 17} ${fpvY} H${fpvX - 7} M${fpvX + 7} ${fpvY} H${fpvX + 17} M${fpvX} ${fpvY - 7} V${fpvY - 13}`} />
         </g>

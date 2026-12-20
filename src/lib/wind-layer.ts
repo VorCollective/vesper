@@ -1,7 +1,7 @@
 import type { WindField } from './wind-field';
 
 /**
- * OSIRIS — the wind data the Wind layer draws: the grid it reads from, and
+ * CERES — the wind data the Wind layer draws: the grid it reads from, and
  * how to read it. It is drawn as streamlines (wind-gl-layer, whose curves are
  * made in wind-streamlines) or, with the layer's Particles option, as
  * particles (wind-particles).
@@ -24,7 +24,7 @@ export const WIND_BANDS: { from: number; name: string; rgb: [number, number, num
   { from: 5.5, name: 'Moderate breeze', rgb: [242, 232, 205], alpha: 0.72 },
   { from: 8, name: 'Fresh breeze', rgb: [230, 211, 163], alpha: 0.82 },
   { from: 10.8, name: 'Strong breeze', rgb: [224, 192, 100], alpha: 0.9 },
-  { from: 13.9, name: 'Near gale', rgb: [212, 175, 55], alpha: 0.95 },
+  { from: 13.9, name: 'Near gale', rgb: [212, 164, 58], alpha: 0.95 },
   { from: 17.2, name: 'Gale', rgb: [235, 135, 45], alpha: 1 },
   { from: 24.5, name: 'Storm', rgb: [228, 80, 50], alpha: 1 },
 ];

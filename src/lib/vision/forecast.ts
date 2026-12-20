@@ -1,5 +1,5 @@
 /**
- * OSIRIS vision for a forecast: looking through the cameras its plan asked for.
+ * CERES vision for a forecast: looking through the cameras its plan asked for.
  *
  * When a question turns on something a street camera can show (traffic, a
  * crowd, a queue, floodwater, snow), the research plan names the places to
@@ -59,7 +59,7 @@ export function cameraItem(camera: CatalogueCamera & { km: number }, a: FrameAna
     source: camera.source || 'Public camera',
     published: a.at,
     ...(camera.page ? { url: camera.page } : {}),
-    excerpt: `At ${when} this camera, ${camera.km} km from ${place}, ${saw}. Counted by OSIRIS's built-in detector, which misses small, distant or hidden objects, so the counts are a floor.`,
+    excerpt: `At ${when} this camera, ${camera.km} km from ${place}, ${saw}. Counted by CERES's built-in detector, which misses small, distant or hidden objects, so the counts are a floor.`,
     place: [camera.city, camera.country].filter(Boolean).join(', ') || place,
     lat: camera.lat,
     lng: camera.lng,

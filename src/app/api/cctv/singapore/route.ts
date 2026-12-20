@@ -3,7 +3,7 @@ import { currentFrameUrl } from '../singapore';
 export const dynamic = 'force-dynamic';
 
 /**
- * OSIRIS — a Singapore traffic camera's current picture.
+ * CERES — a Singapore traffic camera's current picture.
  *
  * GET /api/cctv/singapore?id=<camera number>
  *   302 to the picture on images.data.gov.sg, or 404 when the camera has none

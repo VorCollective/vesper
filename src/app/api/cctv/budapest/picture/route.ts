@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 15;
 
 /**
- * OSIRIS — a Budapest Közút camera's current picture.
+ * CERES — a Budapest Közút camera's current picture.
  *
  * Budapest Közút's API answers a camera's picture as base64 inside JSON (see
  * ../../budapest). This asks for it and answers with the JPEG. Each one is kept

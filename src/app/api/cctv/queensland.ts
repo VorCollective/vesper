@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Queensland cameras (Transport and Main Roads, QLDTraffic)
+ * CERES — Queensland cameras (Transport and Main Roads, QLDTraffic)
  *
  * Two GeoJSON files, the ones qldtraffic.qld.gov.au's own camera page loads,
  * published without a key:
@@ -23,7 +23,7 @@ import type { CctvCamera } from './types';
  * posted for STALE_MS is left off the map rather than shown as if current.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const TRAFFIC = 'https://data.qldtraffic.qld.gov.au/webcameras.geojson';
 const FLOOD = 'https://data.qldtraffic.qld.gov.au/floodcameras.geojson';
 
@@ -123,9 +123,9 @@ export const fetchQueenslandCameras = cachedSource('queensland', async (): Promi
   /* Either file can fail on its own; the other still loads. */
   const [traffic, flood] = await Promise.allSettled([load(TRAFFIC, 'traffic'), load(FLOOD, 'flood')]);
   const listed = [traffic, flood].flatMap(r => (r.status === 'fulfilled' ? r.value : []));
-  for (const r of [traffic, flood]) if (r.status === 'rejected') console.warn('[OSIRIS]', r.reason instanceof Error ? r.reason.message : r.reason);
+  for (const r of [traffic, flood]) if (r.status === 'rejected') console.warn('[CERES]', r.reason instanceof Error ? r.reason.message : r.reason);
   if (!listed.length && traffic.status === 'rejected') throw traffic.reason;
   const cams = await currentOnly(listed);
-  console.log(`[OSIRIS] Queensland cameras — QLDTraffic: ${cams.length} current of ${listed.length}`);
+  console.log(`[CERES] Queensland cameras — QLDTraffic: ${cams.length} current of ${listed.length}`);
   return cams;
 });

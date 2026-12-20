@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ceres alien mark">
+  <defs>
+    <linearGradient id="reg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B3A99E"/>
+      <stop offset="1" stop-color="#8A8078"/>
+    </linearGradient>
+    <radialGradient id="salt" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D8EEFF"/>
+    </radialGradient>
+    <linearGradient id="wheat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0B84A"/>
+      <stop offset="1" stop-color="#C9852A"/>
+    </linearGradient>
+  </defs>
+  <!-- orbit ring (back half) -->
+  <g transform="rotate(-14 100 108)">
+    <ellipse cx="100" cy="108" rx="92" ry="30" fill="none" stroke="#C2622F" stroke-width="8"/>
+  </g>
+  <!-- head -->
+  <g stroke="#1A1410" stroke-width="3.5" stroke-linejoin="round">
+    <path fill="url(#reg)" d="M28 94 C28 38 172 38 172 94 C172 114 164 128 150 142 C136 158 124 170 100 170 C76 170 64 158 50 142 C36 128 28 114 28 94 Z"/>
+    <path fill="#857B72" d="M28 94 C32 78 40 66 50 58 C46 80 48 100 56 118 C44 112 32 104 28 94 Z"/>
+    <path fill="#857B72" d="M172 94 C168 78 160 66 150 58 C154 80 152 100 144 118 C156 112 168 104 172 94 Z"/>
+  </g>
+  <!-- eyes: the salt glow of Occator crater -->
+  <g fill="url(#salt)" stroke="#1A1410" stroke-width="3.5">
+    <path d="M38 122 C46 96 80 88 98 98 C96 126 66 140 38 122 Z"/>
+    <path d="M162 122 C154 96 120 88 102 98 C104 126 134 140 162 122 Z"/>
+  </g>
+  <!-- wheat cranium -->
+  <g stroke="#1A1410" stroke-width="3" fill="url(#wheat)" stroke-linejoin="round">
+    <path d="M100 6 L100 74" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <path d="M100 12 C92 20 90 30 100 36 C110 30 108 20 100 12 Z"/>
+    <path d="M100 38 L80 30 C78 44 86 54 100 58 Z"/>
+    <path d="M100 38 L120 30 C122 44 114 54 100 58 Z"/>
+    <path d="M100 62 L74 50 C70 66 82 78 100 80 Z"/>
+    <path d="M100 62 L126 50 C130 66 118 78 100 80 Z"/>
+    <path d="M100 84 L70 72 C64 88 78 100 100 98 Z"/>
+    <path d="M100 84 L130 72 C136 88 122 100 100 98 Z"/>
+  </g>
+  <!-- orbit ring (front arc over the face) -->
+  <g transform="rotate(-14 100 108)">
+    <path d="M18 122 A 92 30 0 0 0 182 122" fill="none" stroke="#C2622F" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

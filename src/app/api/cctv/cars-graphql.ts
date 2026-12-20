@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Nebraska, Kansas and Ireland cameras, from the CARS 511 GraphQL API
+ * CERES — Nebraska, Kansas and Ireland cameras, from the CARS 511 GraphQL API
  * that Iowa's and Indiana's sites also run on (see ./iowa). No key; one query
  * per state returns every camera at once.
  *
@@ -17,7 +17,7 @@ import type { CctvCamera } from './types';
  *             from irecam.carsprogram.org, 640×480 or 1920×1080.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 
 /** As in ./iowa: `url` and `sources` live on CameraView, so they come through a fragment. */
 const QUERY = `query MapFeatures($input: MapFeaturesArgs!) {
@@ -145,7 +145,7 @@ export async function loadCarsGraphqlCameras(cfg: CarsGraphqlState): Promise<Cct
     seen.add(cam.id);
     cams.push(cam);
   }
-  console.log(`[OSIRIS] ${cfg.state} cameras — ${cfg.source}: ${cams.length}`);
+  console.log(`[CERES] ${cfg.state} cameras — ${cfg.source}: ${cams.length}`);
   return cams;
 }
 

@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Bosnia and Herzegovina's road cameras (BIHAMK).
+ * CERES — Bosnia and Herzegovina's road cameras (BIHAMK).
  *
  * BIHAMK, the national automobile club, runs the country's road information
  * service and shows its cameras on one public page, bihamk.ba/spi/kamere:
@@ -51,6 +51,6 @@ export const bihamkCamera = (c: BihamkCamera): CctvCamera => ({
 export const fetchBosniaCameras = cachedSource('bosnia', async (): Promise<CctvCamera[]> => {
   const listed = BIHAMK_CAMERAS.map(bihamkCamera);
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS, { staleMs: STALE_MS });
-  console.log(`[OSIRIS] Bosnia cameras — BIHAMK: ${cams.length} current of ${listed.length}`);
+  console.log(`[CERES] Bosnia cameras — BIHAMK: ${cams.length} current of ${listed.length}`);
   return cams;
 });

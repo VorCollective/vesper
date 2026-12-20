@@ -1,7 +1,7 @@
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Japan's national road cameras (道路情報提供システム, MLIT)
+ * CERES — Japan's national road cameras (道路情報提供システム, MLIT)
  *
  * The road-information site of Japan's Ministry of Land, Infrastructure,
  * Transport and Tourism, www.road-info-prvs.mlit.go.jp, shows the cameras on
@@ -25,7 +25,7 @@ import type { CctvCamera } from './types';
  * refresh, as SANRAL's do (see ./south-africa).
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const BASE = 'https://www.road-info-prvs.mlit.go.jp/roadinfo';
 /** The regional bureaus: Hokkaido, Tohoku, Kanto, Hokuriku, Chubu, Kinki, Chugoku, Shikoku, Kyushu, Okinawa. */
 export const BUREAUS = ['81', '82', '83', '84', '85', '86', '87', '88', '89', '90'];
@@ -167,7 +167,7 @@ async function currentLinks(bureau: string): Promise<Map<string, string>> {
   const started = fetchBureau(bureau)
     .then(frames => remember(bureau, frames))
     .catch(err => {
-      console.warn('[OSIRIS] Japan road picture lookup failed:', err instanceof Error ? err.message : err);
+      console.warn('[CERES] Japan road picture lookup failed:', err instanceof Error ? err.message : err);
       const kept = last && Date.now() - last.at < STALE_MS ? last.links : new Map<string, string>();
       lookups.set(bureau, { at: last?.at ?? 0, next: Date.now() + 60_000, links: kept });
       return kept;
@@ -204,7 +204,7 @@ export async function checkCards(frames: RoadFrame[]): Promise<void> {
     }
   }));
   cards = found;
-  console.log(`[OSIRIS] Japan road cameras: ${found.size} of ${frames.length} show a stand-in card`);
+  console.log(`[CERES] Japan road cameras: ${found.size} of ${frames.length} show a stand-in card`);
 }
 
 /** The camera list for the map. A bureau whose page fails is left out of this refresh; throws when none answers. */
@@ -220,7 +220,7 @@ export async function fetchJapanRoadCameras(): Promise<CctvCamera[]> {
         for (const frame of frames) byId.set(frame.id, frame);
       } catch (e) {
         failed++;
-        console.warn('[OSIRIS]', e instanceof Error ? e.message : e);
+        console.warn('[CERES]', e instanceof Error ? e.message : e);
       }
     }
   }));
@@ -228,7 +228,7 @@ export async function fetchJapanRoadCameras(): Promise<CctvCamera[]> {
   const frames = [...byId.values()];
   if (Date.now() >= nextCheckAt) void checkCards(frames);
   const shown = frames.filter(f => !cards.has(f.id));
-  console.log(`[OSIRIS] Japan road cameras — MLIT: ${shown.length}${failed ? `, ${failed} bureaus failed` : ''}`);
+  console.log(`[CERES] Japan road cameras — MLIT: ${shown.length}${failed ? `, ${failed} bureaus failed` : ''}`);
   return shown.map(toCamera);
 }
 

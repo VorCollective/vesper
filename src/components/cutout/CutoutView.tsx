@@ -20,7 +20,7 @@ import WaterPanel, { depthText } from './WaterPanel';
  * the map uses; a host shows what the feeds say about it.
  */
 
-const GOLD = '#D4AF37';
+const GOLD = '#E0A43A';
 const MAX_PINS = 600;
 
 type Load<T> = { status: 'loading' } | { status: 'ready'; value: T } | { status: 'error'; error: string };
@@ -158,9 +158,9 @@ export default function CutoutView({ box, problem, initialWater = null }: { box:
     return (
       <Shell>
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-          <AlertTriangle className="h-6 w-6 text-[#D4AF37]" />
+          <AlertTriangle className="h-6 w-6 text-[#E0A43A]" />
           <p className="max-w-md text-[12px] font-mono leading-relaxed text-white/80">{problem}</p>
-          <Link href="/" className="rounded-md border border-[#D4AF37]/50 px-4 py-2 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#D4AF37] hover:bg-[#D4AF37]/10">Open the map</Link>
+          <Link href="/" className="rounded-md border border-[#E0A43A]/50 px-4 py-2 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#E0A43A] hover:bg-[#E0A43A]/10">Open the map</Link>
         </div>
       </Shell>
     );
@@ -177,15 +177,15 @@ export default function CutoutView({ box, problem, initialWater = null }: { box:
 
       {/* Top left: where this came from */}
       <div className="absolute left-4 top-4 flex items-center gap-3">
-        <Link href="/" className="rounded-md border border-white/15 bg-black/80 px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-[0.3em] text-[#D4AF37] backdrop-blur hover:border-[#D4AF37]/60">OSIRIS</Link>
-        <button onClick={copyLink} className="flex items-center gap-1.5 rounded-md border border-white/15 bg-black/80 px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-widest text-white/75 backdrop-blur hover:border-[#D4AF37]/50 hover:text-[#D4AF37]" title="Copy this cut-out's link">
+        <Link href="/" className="rounded-md border border-white/15 bg-black/80 px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-[0.3em] text-[#E0A43A] backdrop-blur hover:border-[#E0A43A]/60">CERES</Link>
+        <button onClick={copyLink} className="flex items-center gap-1.5 rounded-md border border-white/15 bg-black/80 px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-widest text-white/75 backdrop-blur hover:border-[#E0A43A]/50 hover:text-[#E0A43A]" title="Copy this cut-out's link">
           {copied ? <Check className="h-3.5 w-3.5 text-[var(--alert-green,#00E676)]" /> : <Link2 className="h-3.5 w-3.5" />}{copied ? 'Copied' : 'Copy link'}
         </button>
       </div>
 
       {/* Title */}
       <div className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 text-center">
-        <div className="text-[11px] font-mono font-bold uppercase tracking-[0.4em] text-[#D4AF37]">Cut-out · {describeBox(box)}</div>
+        <div className="text-[11px] font-mono font-bold uppercase tracking-[0.4em] text-[#E0A43A]">Cut-out · {describeBox(box)}</div>
         <div className="mt-1 text-[10px] font-mono tabular-nums text-white/50">
           {coord(center[1], 'N', 'S')}, {coord(center[0], 'E', 'W')}
           {t && <> · {Math.round(t.minZ * M_TO_FT).toLocaleString()}–{Math.round(t.maxZ * M_TO_FT).toLocaleString()} ft · {stretch}× height</>}
@@ -239,7 +239,7 @@ export default function CutoutView({ box, problem, initialWater = null }: { box:
         />
       )}
       <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-black/85 px-3 py-2 backdrop-blur">
-        <Mountain className="h-4 w-4 text-[#D4AF37]" />
+        <Mountain className="h-4 w-4 text-[#E0A43A]" />
         <label className="flex items-center gap-2">
           <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/50">Height</span>
           <input
@@ -277,7 +277,7 @@ export default function CutoutView({ box, problem, initialWater = null }: { box:
       <CameraViewer camera={selCam} onClose={() => setSelected(null)} onLocate={() => selected && sceneRef.current?.focus(selected)} />
 
       {busy && !sceneError && terrain.status !== 'error' && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-[11px] font-mono text-[#D4AF37]">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-[11px] font-mono text-[#E0A43A]">
           <Loader2 className="h-4 w-4 animate-spin" />Cutting the area out of the map…
         </div>
       )}
@@ -338,7 +338,7 @@ function Group({ title, load, count, shown, onToggle, empty, children }: {
 
 function Row({ title, detail, live, active, onClick }: { title: string; detail: string; live?: boolean; active: boolean; onClick: () => void }) {
   return (
-    <button onClick={onClick} className={`flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors ${active ? 'bg-[#D4AF37]/15' : 'hover:bg-white/[0.05]'}`}>
+    <button onClick={onClick} className={`flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors ${active ? 'bg-[#E0A43A]/15' : 'hover:bg-white/[0.05]'}`}>
       <span className="min-w-0 flex-1">
         <span className={`block truncate text-[10.5px] font-mono ${active ? 'text-[#F1D77A]' : 'text-white/85'}`}>{title}</span>
         {detail && <span className="block truncate text-[9px] font-mono text-white/40">{detail}</span>}
@@ -371,7 +371,7 @@ function HostCard({ h, onClose }: { h: NetHost; onClose: () => void }) {
         ))}
       </dl>
       {h.reference && /^https:\/\//.test(h.reference) && (
-        <a href={h.reference} target="_blank" rel="noopener noreferrer" className="mt-2.5 inline-flex items-center gap-1 text-[10px] uppercase tracking-widest text-[#D4AF37] hover:underline">
+        <a href={h.reference} target="_blank" rel="noopener noreferrer" className="mt-2.5 inline-flex items-center gap-1 text-[10px] uppercase tracking-widest text-[#E0A43A] hover:underline">
           Listing <ExternalLink className="h-3 w-3" />
         </a>
       )}

@@ -3,7 +3,7 @@ import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — the provinces and territories whose 511 sites run the IBI stack
+ * CERES — the provinces and territories whose 511 sites run the IBI stack
  * Ontario and Alberta already use: Manitoba, New Brunswick, Nova Scotia,
  * Newfoundland and Labrador, Yukon, Saskatchewan (its Highway Hotline) and
  * Prince Edward Island. No API key; stills only, and every one of them
@@ -88,7 +88,7 @@ export const fetchCanada511Cameras = cachedSource('canada-511', async (): Promis
   const cams: CctvCamera[] = [];
   results.forEach((r, i) => {
     if (r.status === 'fulfilled') cams.push(...r.value);
-    else console.warn(`[OSIRIS] ${CANADA_511[i].source} cameras failed:`, r.reason instanceof Error ? r.reason.message : r.reason);
+    else console.warn(`[CERES] ${CANADA_511[i].source} cameras failed:`, r.reason instanceof Error ? r.reason.message : r.reason);
   });
   if (!cams.length && results.every(r => r.status === 'rejected')) throw new Error('No Canadian 511 site answered');
   return cams;

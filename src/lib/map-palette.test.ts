@@ -33,8 +33,8 @@ describe('satColorFor', () => {
 
   it('files an unknown or missing category under other', () => {
     const p = palette({ satOther: '#123456' });
-    expect(satColorFor('debris', '#00e5ff', p)).toBe('#123456');
-    expect(satColorFor(undefined, '#00e5ff', p)).toBe('#123456');
+    expect(satColorFor('debris', '#9fd8ff', p)).toBe('#123456');
+    expect(satColorFor(undefined, '#9fd8ff', p)).toBe('#123456');
   });
 
   it('still returns a colour when the feed supplies none', () => {

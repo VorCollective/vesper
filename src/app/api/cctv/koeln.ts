@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Cologne's traffic cameras (Stadt Köln, Amt für Verkehrsmanagement).
+ * CERES — Cologne's traffic cameras (Stadt Köln, Amt für Verkehrsmanagement).
  *
  * The city's traffic control centre watches about two dozen junctions on the
  * Ring, the Nord-Süd-Fahrt, the Rhine bridges and the Deutz trade-fair roads,
@@ -15,7 +15,7 @@ import type { CctvCamera } from './types';
  * each picture the way koeln.de itself shows it.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const KML_URL = 'https://www.koeln.de/apps/verkehrscams/kml.php';
 const PICTURES = 'https://assets.koeln.de/stadtinfo/verkehr/webcams/live';
 /** Cologne, padded; a point outside it is misplaced. */
@@ -52,6 +52,6 @@ export const fetchKoelnCameras = cachedSource('koeln', async (): Promise<CctvCam
   if (!res.ok) throw new Error(`Köln traffic cameras HTTP ${res.status}`);
   const cams = koelnCameras(await res.text());
   if (!cams.length) throw new Error('Köln traffic cameras: no cameras');
-  console.log(`[OSIRIS] Köln traffic cameras: ${cams.length}`);
+  console.log(`[CERES] Köln traffic cameras: ${cams.length}`);
   return cams;
 });

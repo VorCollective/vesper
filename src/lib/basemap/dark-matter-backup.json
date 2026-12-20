@@ -1,8 +1,8 @@
 {
  "version": 8,
- "name": "OSIRIS Dark Matter (backup)",
+ "name": "CERES Dark Matter (backup)",
  "metadata": {
-  "osiris:about": "For when our own tile server cannot be reached. CARTO Dark Matter v1 for the OpenMapTiles schema (github.com/CartoDB/basemap-styles, BSD-3) over OpenFreeMap's OpenStreetMap tiles, fonts and icons. OpenFreeMap serves Noto Sans only, one font per label."
+  "ceres:about": "For when our own tile server cannot be reached. CARTO Dark Matter v1 for the OpenMapTiles schema (github.com/CartoDB/basemap-styles, BSD-3) over OpenFreeMap's OpenStreetMap tiles, fonts and icons. OpenFreeMap serves Noto Sans only, one font per label."
  },
  "sources": {
   "openfreemap": {

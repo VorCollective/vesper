@@ -33,7 +33,7 @@ export interface CutoutScene {
 /** What is under the pointer: the ground, and the water on it in the current water mode. */
 export interface Hover { lng: number; lat: number; z: number; water: number | null }
 
-const GOLD = '#D4AF37';
+const GOLD = '#E0A43A';
 const COLOR = { cctv: '#00E676', net: '#FF3B6B' } as const;
 
 const ICON = {

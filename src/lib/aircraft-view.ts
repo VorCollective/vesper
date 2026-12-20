@@ -1,7 +1,7 @@
 import { travel } from './aircraft-live';
 
 /**
- * OSIRIS — flying with the selected aircraft
+ * CERES — flying with the selected aircraft
  *
  * The selected-aircraft card knows where its aircraft is each second. The 3D
  * and cockpit views need that position, but the card and the map controller

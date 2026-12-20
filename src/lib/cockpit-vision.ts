@@ -1,5 +1,5 @@
 /**
- * OSIRIS — the vision cycle of the 3D and cockpit views
+ * CERES — the vision cycle of the 3D and cockpit views
  *
  * NORMAL, night vision, thermal. The looks themselves are CockpitVision's;
  * this is the switch the flight HUD presses, and it goes back to NORMAL when

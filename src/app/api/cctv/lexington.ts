@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Lexington, Kentucky traffic cameras (Lexington-Fayette Urban County
+ * CERES — Lexington, Kentucky traffic cameras (Lexington-Fayette Urban County
  * Government), from the layer the state's GoKY map reads:
  * services1.arcgis.com/Mg7DLdfYcSWIaDnu, Traffic_Camera_Locations_Public_view,
  * keyless. About 110 cameras at the city's intersections.
@@ -14,7 +14,7 @@ import type { CctvCamera } from './types';
  * frames.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const CAMERAS_URL = 'https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/ArcGIS/rest/services/Traffic_Camera_Locations_Public_view/FeatureServer/0/query'
   + '?where=1%3D1&outFields=location,still_url&returnGeometry=true&outSR=4326&f=json';
 /** The only place a picture link may point: the city's Wowza thumbnail service. */
@@ -63,6 +63,6 @@ export const fetchLexingtonCameras = cachedSource('lexington', async (): Promise
   const cams = features
     .map(mapLexingtonCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[OSIRIS] Lexington cameras — LFUCG: ${cams.length}`);
+  console.log(`[CERES] Lexington cameras — LFUCG: ${cams.length}`);
   return cams;
 });

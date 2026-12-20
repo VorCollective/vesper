@@ -1,41 +1,18 @@
 import { NextResponse } from 'next/server';
 import { stealthFetch } from '@/lib/stealthFetch';
 import { cachedSource } from '@/lib/sourceCache';
+import { collectGlobalAlerts, WEATHER_EVENT_CAP, type WeatherEvent, type WeatherSource } from '@/lib/weather-alerts';
 
 /**
- * OSIRIS — Severe Weather & Anomalies API
+ * CERES — Severe Weather & Anomalies API
  * Fetches active natural events from NASA EONET (global storms/volcanoes/sea ice),
  * NOAA/NWS active alerts (U.S. only), and GDACS (global cyclones/floods/droughts).
  * NWS alone only covers the U.S.; GDACS fills the rest of the world with the same
  * severity/coordinate shape so the map layer shows weather events everywhere.
  */
 
-type Severity = 'low' | 'medium' | 'high';
-
-type WeatherEvent = {
-  id: string;
-  title: string;
-  category: string;
-  type: string;
-  icon: string;
-  severity: Severity;
-  lat: number;
-  lng: number;
-  date?: string;
-  expires?: string;
-  area?: string;
-  source: string;
-  provider: 'NASA EONET' | 'NOAA/NWS' | 'GDACS';
-  /** The provider's own words, for the map card. NWS: severity, urgency,
-      certainty and the issuing office. GDACS: alert level, impact and the
-      people in reach. */
-  levelText?: string;
-  urgency?: string;
-  certainty?: string;
-  issuer?: string;
-  impact?: string;
-  population?: string;
-};
+type Severity = WeatherEvent['severity'];
+type WeatherResult = { events: WeatherEvent[]; sources: WeatherSource[] };
 
 type EonetEvent = {
   id: string;
@@ -169,14 +146,15 @@ function parseGdacsRss(xml: string): WeatherEvent[] {
  * more here than anywhere else in the app: an empty warnings panel reads as
  * "nothing is happening", and that is not the same as "we could not ask".
  */
-const loadEvents = cachedSource<WeatherEvent>('weather:events', collectEvents, 3 * 60_000);
+const loadEvents = cachedSource<WeatherResult>('weather:events', async () => [await collectEvents()], 3 * 60_000);
 
 export async function GET() {
   try {
-    const events = await loadEvents();
+    const { events, sources } = (await loadEvents())[0];
     return NextResponse.json({
       events,
       total: events.length,
+      sources,
       timestamp: new Date().toISOString(),
     }, {
       headers: { 'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=600' },
@@ -187,26 +165,31 @@ export async function GET() {
   }
 }
 
-async function collectEvents(): Promise<WeatherEvent[]> {
+async function collectEvents(): Promise<WeatherResult> {
   {
-    const [eonetRes, nwsRes, gdacsRes] = await Promise.allSettled([
+    const [eonetRes, nwsRes, gdacsRes, globalAlerts] = await Promise.allSettled([
       stealthFetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=100', {
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(8000),
       }),
       fetch('https://api.weather.gov/alerts/active?status=actual&message_type=alert', {
         headers: {
           Accept: 'application/geo+json',
-          'User-Agent': 'OSIRIS Severe Weather Layer',
+          'User-Agent': 'CERES Severe Weather Layer',
         },
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(8000),
       }),
       stealthFetch('https://www.gdacs.org/xml/rss.xml', {
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(8000),
       }),
+      collectGlobalAlerts(),
     ]);
 
     const events: WeatherEvent[] = [];
+    const sources: WeatherSource[] = globalAlerts.status === 'fulfilled' ? globalAlerts.value.sources : [];
     let providerSucceeded = false;
+    const recordSource = (provider: WeatherSource['provider'], label: string, count: number, ok: boolean) => {
+      sources.push({ provider, label, count, ok, ...(!ok ? { error: 'Weather feed unavailable' } : {}) });
+    };
 
     if (eonetRes.status === 'fulfilled' && eonetRes.value.ok) {
       try {
@@ -262,6 +245,8 @@ async function collectEvents(): Promise<WeatherEvent[]> {
         console.error('NASA EONET normalization error:', error);
       }
     }
+    recordSource('NASA EONET', 'NASA EONET / Global', events.length, providerSucceeded);
+    const nwsCount = events.length;
 
     if (nwsRes.status === 'fulfilled' && nwsRes.value.ok) {
       try {
@@ -297,6 +282,8 @@ async function collectEvents(): Promise<WeatherEvent[]> {
         console.error('NOAA/NWS normalization error:', error);
       }
     }
+    recordSource('NOAA/NWS', 'NOAA/NWS / United States', events.length - nwsCount, providerSucceeded);
+    const gdacsCount = events.length;
 
     if (gdacsRes.status === 'fulfilled' && gdacsRes.value.ok) {
       try {
@@ -307,12 +294,23 @@ async function collectEvents(): Promise<WeatherEvent[]> {
         console.error('GDACS normalization error:', error);
       }
     }
+    recordSource('GDACS', 'GDACS / Global', events.length - gdacsCount, providerSucceeded);
+
+    if (globalAlerts.status === 'fulfilled') {
+      events.push(...globalAlerts.value.events);
+      if (globalAlerts.value.sources.some(source => source.ok)) providerSucceeded = true;
+    } else {
+      console.error('Global CAP providers unavailable:', globalAlerts.reason);
+    }
 
     /* Every provider failed: throw rather than return nothing, so the cache
        serves the last good warnings instead of an empty panel. */
     if (!providerSucceeded) throw new Error('no weather provider answered');
 
-    return events;
+    const unique = Array.from(new Map(events.map(event => [`${event.provider}:${event.id}`, event])).values());
+    unique.sort((a, b) => ['high', 'medium', 'low'].indexOf(a.severity) - ['high', 'medium', 'low'].indexOf(b.severity)
+      || (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0));
+    return { events: unique.slice(0, WEATHER_EVENT_CAP), sources };
   }
 }
 

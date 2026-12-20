@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — U.S. Geological Survey river cameras (National Imagery Management System)
+ * CERES — U.S. Geological Survey river cameras (National Imagery Management System)
  *
  * The USGS keeps cameras at its stream gauges in almost every state: rivers,
  * dams, coasts and flood-prone bridges. Its NIMS API lists them without a key
@@ -18,7 +18,7 @@ import type { CctvCamera } from './types';
  * be opened, so each spot shows the first camera listed there.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const CAMERAS_URL = 'https://api.waterdata.usgs.gov/nims/v0/cameras?enabled=true';
 /** The only place a picture may come from: the NIMS picture bucket. */
 const IMAGE_BASE = 'https://usgs-nims-images.s3.amazonaws.com/overlay/';
@@ -69,6 +69,6 @@ export const fetchUsgsRiverCameras = cachedSource('usgs-rivers', async (): Promi
   const cams = rows
     .map(row => mapNimsCamera(row))
     .filter((c): c is CctvCamera => !!c && !seen.has(`${c.lat},${c.lng}`) && !!seen.add(`${c.lat},${c.lng}`));
-  console.log(`[OSIRIS] USGS river cameras — NIMS: ${cams.length} current of ${rows.length}`);
+  console.log(`[CERES] USGS river cameras — NIMS: ${cams.length} current of ${rows.length}`);
   return cams;
 });

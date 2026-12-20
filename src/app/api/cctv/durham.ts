@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Durham Region (Ontario) traffic cameras, at the Region's own
+ * CERES — Durham Region (Ontario) traffic cameras, at the Region's own
  * intersections in Pickering, Ajax, Whitby, Oshawa, Clarington and the north.
  *
  * The Region's Traffic Watch map reads everything it shows from one public
@@ -19,7 +19,7 @@ import type { CctvCamera } from './types';
  * map's own GeometryDecoder does.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const DATA_URL = 'https://apps.durham.ca/Applications/Traffic/TrafficWatch/TrafficWatchData/jsonData.txt';
 const SOURCE = 'Regional Municipality of Durham';
 const CAMERA = 3;
@@ -99,6 +99,6 @@ export const fetchDurhamCameras = cachedSource('durham', async (): Promise<CctvC
   if (!Array.isArray(data?.Entities) || typeof data.CoordsEncoded !== 'string') throw new Error('Durham Region cameras: no entities');
   const listed = durhamCameras(data);
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS, { staleMs: STALE_MS });
-  console.log(`[OSIRIS] Durham Region cameras: ${cams.length} current of ${listed.length}`);
+  console.log(`[CERES] Durham Region cameras: ${cams.length} current of ${listed.length}`);
   return cams;
 });

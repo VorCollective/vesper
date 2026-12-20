@@ -3,7 +3,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Traffic Scotland cameras: about 400 on Scotland's motorways and
+ * CERES — Traffic Scotland cameras: about 400 on Scotland's motorways and
  * trunk roads, from Transport Scotland's traffic.gov.scot.
  *
  * The site's map reads every camera from one keyless file, /tsis/cameras (site
@@ -18,7 +18,7 @@ import type { CctvCamera } from './types';
  */
 
 const BASE = 'https://www.traffic.gov.scot';
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const REFRESH_MS = 6 * 60 * 60 * 1000;
 const PROBES_AT_ONCE = 6;
 /** Scotland, padded; a camera outside it is mis-geocoded. */
@@ -97,6 +97,6 @@ export const fetchScotlandCameras = cachedSource('scotland', async (): Promise<C
     }
   }));
   const cams = listed.filter(c => showing.has(c.id));
-  console.log(`[OSIRIS] Traffic Scotland cameras: ${cams.length} (${listed.length - cams.length} currently unavailable)`);
+  console.log(`[CERES] Traffic Scotland cameras: ${cams.length} (${listed.length - cams.length} currently unavailable)`);
   return cams;
 }, REFRESH_MS);

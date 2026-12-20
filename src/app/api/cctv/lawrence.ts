@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — City of Lawrence, Kansas traffic cameras
+ * CERES — City of Lawrence, Kansas traffic cameras
  *
  * The city's public ArcGIS layer, keyless: about 75 cameras at its signalled
  * crossings, each with a point and a still on assets.lawrenceks.gov (800×450
@@ -15,7 +15,7 @@ import type { CctvCamera } from './types';
  * are checked.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const CAMERAS_URL = 'https://services.arcgis.com/8O9UlSTnqjKptoda/arcgis/rest/services/Traffic_Cameras/FeatureServer/4/query'
   + '?where=1%3D1&outFields=FacilityID,Hyperlink&outSR=4326&f=json';
 /** The only place a picture may come from. */
@@ -61,6 +61,6 @@ export const fetchLawrenceCameras = cachedSource('lawrence', async (): Promise<C
     .map(mapLawrenceCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
   const cams = await currentOnly(listed);
-  console.log(`[OSIRIS] Lawrence cameras: ${cams.length} current of ${listed.length}`);
+  console.log(`[CERES] Lawrence cameras: ${cams.length} current of ${listed.length}`);
   return cams;
 });

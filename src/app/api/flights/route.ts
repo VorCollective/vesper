@@ -39,13 +39,96 @@ const REGIONS = [
   // Australia
   { lat:-25.0,  lon: 133.0 }, // Central Australia
   { lat:-33.0,  lon: 151.0 }, // Eastern Australia (Sydney)
-  // Africa
-  { lat:  0.0,  lon:  20.0 }, // Central Africa
-  { lat:-26.0,  lon:  28.0 }, // South Africa
+  // Africa — CERES expanded this from two points to a grid over every major
+  // hub, because the continent was the emptiest part of the map.
+  { lat:  0.0,  lon:  20.0 }, // Central Africa (Congo basin)
+  { lat:-26.0,  lon:  28.0 }, // South Africa (JNB)
+  { lat:-33.9,  lon:  18.6 }, // Cape Town
+  { lat:  6.5,  lon:   3.4 }, // Lagos
+  { lat:  5.6,  lon:  -0.2 }, // Accra
+  { lat:  5.3,  lon:  -4.0 }, // Abidjan
+  { lat: 14.7,  lon: -17.5 }, // Dakar
+  { lat:  1.3,  lon:  36.9 }, // Nairobi
+  { lat:  8.98, lon:  38.8 }, // Addis Ababa
+  { lat: 15.6,  lon:  32.5 }, // Khartoum
+  { lat: 30.1,  lon:  31.4 }, // Cairo
+  { lat: 33.6,  lon:  -7.6 }, // Casablanca
+  { lat: 36.7,  lon:   3.2 }, // Algiers
+  { lat: 36.8,  lon:  10.2 }, // Tunis
+  { lat:-8.9,   lon:  13.2 }, // Luanda
+  { lat:-6.9,   lon:  39.2 }, // Dar es Salaam
+  { lat:-4.4,   lon:  15.4 }, // Kinshasa
+  { lat:  0.05, lon:  32.4 }, // Entebbe
   // South America
   { lat:-15.0,  lon: -60.0 }, // Brazil Central
   { lat:-23.0,  lon: -46.0 }, // São Paulo / Rio
 ];
+
+/* ── CERES — Africa coverage pass ──
+   OpenSky's community receivers are thin over most of the continent (live
+   check: ~217 of 11,241 global states were over Africa), while adsb.fi's
+   network had far more over Kenya alone. So on top of the global snapshot,
+   every cycle sweeps a few African hubs on adsb.fi's regional endpoint and
+   merges whatever it returns. The list rotates, so a full pass over every
+   hub completes every few cycles (~8 min at 6 hubs per 90 s cycle), and the
+   per-request meter is never hammered with the whole continent at once.
+   Duplicates against OpenSky are dropped by hex in ingestAc(). */
+const AFRICA_HUBS: { name: string; lat: number; lon: number }[] = [
+  { name: 'Lagos', lat: 6.58, lon: 3.32 },
+  { name: 'Accra', lat: 5.6, lon: -0.19 },
+  { name: 'Abidjan', lat: 5.26, lon: -3.93 },
+  { name: 'Dakar', lat: 14.74, lon: -17.49 },
+  { name: 'Casablanca', lat: 33.6, lon: -7.6 },
+  { name: 'Algiers', lat: 36.7, lon: 3.2 },
+  { name: 'Tunis', lat: 36.85, lon: 10.23 },
+  { name: 'Cairo', lat: 30.12, lon: 31.41 },
+  { name: 'Khartoum', lat: 15.59, lon: 32.55 },
+  { name: 'Addis Ababa', lat: 8.98, lon: 38.8 },
+  { name: 'Nairobi', lat: -1.32, lon: 36.93 },
+  { name: 'Mogadishu', lat: 2.01, lon: 45.3 },
+  { name: 'Kinshasa', lat: -4.39, lon: 15.44 },
+  { name: 'Libreville', lat: 0.46, lon: 9.41 },
+  { name: 'Douala', lat: 4.0, lon: 9.72 },
+  { name: 'Luanda', lat: -8.86, lon: 13.23 },
+  { name: 'Lusaka', lat: -15.33, lon: 28.45 },
+  { name: 'Harare', lat: -17.93, lon: 31.09 },
+  { name: 'Johannesburg', lat: -26.14, lon: 28.25 },
+  { name: 'Cape Town', lat: -33.96, lon: 18.6 },
+  { name: 'Antananarivo', lat: -18.8, lon: 47.48 },
+  { name: 'Kigali', lat: -1.97, lon: 30.14 },
+  { name: 'Dar es Salaam', lat: -6.88, lon: 39.2 },
+  { name: 'Mauritius', lat: -20.43, lon: 57.68 },
+];
+const AFRICA_HUBS_PER_CYCLE = 6;
+let africaCursor = 0;
+
+function nextAfricaHubs(): typeof AFRICA_HUBS {
+  const out = [];
+  for (let i = 0; i < AFRICA_HUBS_PER_CYCLE; i++) {
+    out.push(AFRICA_HUBS[(africaCursor + i) % AFRICA_HUBS.length]);
+  }
+  africaCursor = (africaCursor + AFRICA_HUBS_PER_CYCLE) % AFRICA_HUBS.length;
+  return out;
+}
+
+async function sweepAfrica(): Promise<{ raw: any[]; hubs: number }> {
+  const hubs = nextAfricaHubs();
+  const raw: any[] = [];
+  for (const h of hubs) {
+    // 8 s per hub keeps the worst case of a full pass (~54 s) inside the
+    // route's 60 s maxDuration.
+    const got = await fetchAdsbFiRegion(h.lat, h.lon, 8000);
+    raw.push(...got);
+    await new Promise(r => setTimeout(r, ADSBFI_GAP_MS));
+  }
+  return { raw, hubs: hubs.filter(() => true).length };
+}
+
+/** Rough African bounding box, used to count how much of the feed is over Africa. */
+function isOverAfrica(lat: unknown, lon: unknown): boolean {
+  return typeof lat === 'number' && typeof lon === 'number'
+    && lat > -35.5 && lat < 37.5 && lon > -18.5 && lon < 52.5;
+}
 
 const HELI_TYPES = new Set([
   'R22','R44','R66','B06','B06T','B204','B205','B206','B212','B222','B230',
@@ -129,10 +212,10 @@ const ADSBFI_GAP_MS = 1100;
 
 // adsb.fi serves /mil but returns 400 for /ladd, /pia and /squawk/{code},
 // so the global type feeds collapse to the military one.
-async function fetchAdsbFiRegion(lat: number, lon: number): Promise<any[]> {
+async function fetchAdsbFiRegion(lat: number, lon: number, timeoutMs = 12000): Promise<any[]> {
   try {
     const res = await stealthFetch(`${ADSBFI_BASE}/lat/${lat}/lon/${lon}/dist/${ADSB_MAX_DIST}`, {
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (res.ok) {
       const data = await res.json();
@@ -272,17 +355,17 @@ async function getOpenSkyToken(): Promise<string | null> {
         signal: AbortSignal.timeout(10000),
       }
     );
-    if (!res.ok) { console.warn('[OSIRIS] OpenSky token failed:', res.status); return null; }
+    if (!res.ok) { console.warn('[CERES] OpenSky token failed:', res.status); return null; }
     const data = await res.json();
     if (!data.access_token) {
-      console.warn('[OSIRIS] OpenSky token response missing access_token');
+      console.warn('[CERES] OpenSky token response missing access_token');
       return null;
     }
     osToken = data.access_token;
     osTokenExpiry = Date.now() + ((data.expires_in || 1800) - 60) * 1000;
     return osToken;
   } catch (e) {
-    console.warn('[OSIRIS] OpenSky token error:', e);
+    console.warn('[CERES] OpenSky token error:', e);
     return null;
   }
 }
@@ -334,8 +417,10 @@ export async function GET() {
       ? { signal: AbortSignal.timeout(30000), headers: { Authorization: `Bearer ${token}` } }
       : { signal: AbortSignal.timeout(30000) };
 
-    const [milRes, osRes] = await Promise.allSettled([
+    const [milRes, africaSweep, osRes] = await Promise.allSettled([
       stealthFetch(`${ADSBFI_BASE}/mil`, { signal: AbortSignal.timeout(15000) }),
+      // CERES: the Africa hub pass runs alongside the global sources.
+      sweepAfrica(),
       skipOpenSky
         ? Promise.reject(new Error('OpenSky in cooldown'))
         // extended=1 appends the ADS-B emitter category as an 18th field. Without
@@ -352,21 +437,29 @@ export async function GET() {
           const data = await milRes.value.json();
           ingestAc(data.ac || [], allRaw, seenHex);
         } catch (e) {
-          console.warn('[OSIRIS] adsb.fi mil parse error:', e);
+          console.warn('[CERES] adsb.fi mil parse error:', e);
         }
       } else {
-        console.warn('[OSIRIS] adsb.fi mil feed returned', milRes.value.status);
+        console.warn('[CERES] adsb.fi mil feed returned', milRes.value.status);
         await milRes.value.body?.cancel();
       }
     }
     const milCount = allRaw.length;
+
+    // CERES: merge the Africa hub pass. Aircraft already in the global
+    // snapshot or the military feed are skipped by hex.
+    const africaRaw = africaSweep.status === 'fulfilled' ? africaSweep.value.raw : [];
+    if (africaSweep.status === 'rejected') console.warn('[CERES] Africa sweep failed:', africaSweep.reason);
+    const africaBefore = allRaw.length;
+    ingestAc(africaRaw, allRaw, seenHex);
+    const africaCount = allRaw.length - africaBefore;
 
     // Refresh the OpenSky snapshot when one was due; otherwise the existing one
     // carries over untouched.
     if (osRes.status === 'fulfilled') {
       if (osRes.value.status === 429) {
         openSkyCooldownUntil = Date.now() + OPENSKY_COOLDOWN;
-        console.warn('[OSIRIS] OpenSky 429 — cooling down 15 min');
+        console.warn('[CERES] OpenSky 429 — cooling down 15 min');
         await osRes.value.body?.cancel();
       } else if (osRes.value.ok) {
         try {
@@ -387,11 +480,11 @@ export async function GET() {
             osSnapshotTime = Date.now();
           }
         } catch (e) {
-          console.warn('[OSIRIS] OpenSky parse error:', e);
+          console.warn('[CERES] OpenSky parse error:', e);
         }
       } else {
         // A rejected token surfaces here as a 401 — previously discarded silently.
-        console.warn('[OSIRIS] OpenSky returned', osRes.value.status);
+        console.warn('[CERES] OpenSky returned', osRes.value.status);
         await osRes.value.body?.cancel();
       }
     }
@@ -408,7 +501,7 @@ export async function GET() {
     // 60s maxDuration above.
     if (!openSkyWorked) {
       source = 'regional';
-      console.warn('[OSIRIS] no OpenSky snapshot — falling back to adsb.fi regional sweep');
+      console.warn('[CERES] no OpenSky snapshot — falling back to adsb.fi regional sweep');
 
       for (const r of REGIONS) {
         ingestAc(await fetchAdsbFiRegion(r.lat, r.lon), allRaw, seenHex);
@@ -417,7 +510,7 @@ export async function GET() {
 
       if (allRaw.length === 0) {
         console.error(
-          '[OSIRIS] every flight provider returned zero aircraft — ' +
+          '[CERES] every flight provider returned zero aircraft — ' +
           'set OPENSKY_CLIENT_ID/OPENSKY_CLIENT_SECRET (free at opensky-network.org); ' +
           'the anonymous 400 credits/day pool cannot sustain a live map'
         );
@@ -461,10 +554,17 @@ export async function GET() {
       // is visible in the payload rather than silently emptying the map.
       providers: {
         adsbfi_mil:      milCount,
-        adsbfi_regional: openSkyWorked ? 0 : allRaw.length - milCount,
+        adsbfi_regional: openSkyWorked ? 0 : allRaw.length - milCount - africaCount,
+        adsbfi_africa:   africaCount,
         opensky:         osSnapshot.length,
         opensky_auth:    hasOpenSkyCreds(),
         opensky_age_s:   osSnapshotTime ? Math.round((Date.now() - osSnapshotTime) / 1000) : null,
+      },
+      // How much of the feed sits over Africa: the number CERES's coverage
+      // work exists to move.
+      coverage: {
+        africa: allRaw.filter(a => isOverAfrica(a.lat, a.lon)).length,
+        total:  allRaw.length,
       },
       timestamp:          new Date().toISOString(),
     };
@@ -481,11 +581,11 @@ export async function GET() {
       },
     });
   } catch (error) {
-    console.error('[OSIRIS] Flight fetch error:', error);
+    console.error('[CERES] Flight fetch error:', error);
     fetchPromise = null;
     // Stale-cache fallback: return last known good data instead of blank map
     if (cachedData) {
-      console.warn('[OSIRIS] Returning stale flight cache as fallback');
+      console.warn('[CERES] Returning stale flight cache as fallback');
       return NextResponse.json({ ...cachedData, source: (cachedData.source || 'unknown') + '+stale' }, {
         headers: { 'Cache-Control': 'no-store, max-age=0' },
       });

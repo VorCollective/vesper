@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — South Dakota and Montana cameras, from their 511 maps (sd511.org,
+ * CERES — South Dakota and Montana cameras, from their 511 maps (sd511.org,
  * 511mt.net). Both are Iteris builds, like South Carolina's (see
  * ./southcarolina), and read their camera layers keyless from Iteris' CDN:
  *
@@ -20,7 +20,7 @@ import type { CctvCamera } from './types';
  * site whose newest picture is older than STALE_MS has stopped and is left off.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 /** Every few minutes to half an hour per picture; three hours without one means the camera has stopped. */
 export const STALE_MS = 3 * 60 * 60 * 1000;
 
@@ -130,7 +130,7 @@ async function layer(st: IterisState, file: 'cameras' | 'rwis'): Promise<IterisS
 export async function loadIterisCameras(st: IterisState): Promise<CctvCamera[]> {
   /* Either layer can fail on its own; the other still loads. */
   const results = await Promise.allSettled(st.layers.map(file => layer(st, file)));
-  for (const r of results) if (r.status === 'rejected') console.warn('[OSIRIS]', r.reason instanceof Error ? r.reason.message : r.reason);
+  for (const r of results) if (r.status === 'rejected') console.warn('[CERES]', r.reason instanceof Error ? r.reason.message : r.reason);
   if (results.every(r => r.status === 'rejected')) throw (results[0] as PromiseRejectedResult).reason;
 
   const now = Date.now();
@@ -139,7 +139,7 @@ export async function loadIterisCameras(st: IterisState): Promise<CctvCamera[]> 
     .flatMap(r => (r.status === 'fulfilled' ? r.value : []))
     .map(site => mapIterisSite(site, st, now))
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[OSIRIS] ${st.state} cameras — ${st.source}: ${cams.length}`);
+  console.log(`[CERES] ${st.state} cameras — ${st.source}: ${cams.length}`);
   return cams;
 }
 

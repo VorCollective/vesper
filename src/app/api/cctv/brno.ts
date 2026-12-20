@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — Brno's live traffic cameras (DIC Brno, the city's traffic
+ * CERES — Brno's live traffic cameras (DIC Brno, the city's traffic
  * information centre, run by the city-owned Brněnské komunikace).
  *
  * The centre's map at doprava-brno.cz streams its junction cameras live on
@@ -13,7 +13,7 @@ import type { CctvCamera } from './types';
  * that restarts gets a new video, so the video is read again with the list.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 const SITE = 'https://www.doprava-brno.cz';
 export const FEATURES_URL = `${SITE}/FeatureService/GetFeatures`;
 export const LAYER = 'Kamery point live';
@@ -129,6 +129,6 @@ export const fetchBrnoCameras = cachedSource('brno', async (): Promise<CctvCamer
   const listed = features.slice(0, MAX_CAMERAS);
   const tips = await Promise.all(listed.map(f => (f?.id ? maptip(f.id).catch(() => null) : Promise.resolve(null))));
   const cams = listed.map((f, i) => brnoCamera(f, tips[i])).filter((c): c is CctvCamera => !!c);
-  console.log(`[OSIRIS] DIC Brno cameras: ${cams.length} streaming of ${features.length}`);
+  console.log(`[CERES] DIC Brno cameras: ${cams.length} streaming of ${features.length}`);
   return cams;
 });

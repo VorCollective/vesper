@@ -2,7 +2,7 @@ import { WEST_VIRGINIA_CAMERAS } from './west-virginia.generated';
 import type { CctvCamera } from './types';
 
 /**
- * OSIRIS — West Virginia DOT cameras (WV511): about 110 on the interstates and
+ * CERES — West Virginia DOT cameras (WV511): about 110 on the interstates and
  * US routes, each playing its live HLS stream. WV511 has no still pictures.
  *
  * wv511.org names a camera's stream server only on that camera's own player

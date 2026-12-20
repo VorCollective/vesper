@@ -5,7 +5,7 @@ import type { Map as MlMap } from 'maplibre-gl';
 import type { Vision } from '@/lib/cockpit-vision';
 
 /**
- * OSIRIS — night-vision and thermal looks for the 3D and cockpit views.
+ * CERES — night-vision and thermal looks for the 3D and cockpit views.
  * A colour filter on the map canvas plus a tube overlay. They restyle the
  * picture only: "thermal" colours by brightness, not by real temperature.
  * Palettes follow God's Eye View (MIT).
@@ -29,7 +29,7 @@ export default function CockpitVision({ mapRef, vision }: { mapRef: React.RefObj
     const canvas = mapRef.current?.getCanvas();
     if (!canvas || !look) return;
     const before = canvas.style.filter;
-    canvas.style.filter = `url(#osiris-look-${look})`;
+    canvas.style.filter = `url(#ceres-look-${look})`;
     return () => { canvas.style.filter = before; };
   }, [mapRef, look]);
 
@@ -38,7 +38,7 @@ export default function CockpitVision({ mapRef, vision }: { mapRef: React.RefObj
     <>
       <svg width="0" height="0" aria-hidden="true" className="absolute">
         {(Object.keys(LOOKS) as Look[]).map(id => (
-          <filter key={id} id={`osiris-look-${id}`} colorInterpolationFilters="sRGB">
+          <filter key={id} id={`ceres-look-${id}`} colorInterpolationFilters="sRGB">
             <feColorMatrix type="matrix" values={GREY} />
             {/* Lift the shadows: the dark map would otherwise stay black. */}
             <feComponentTransfer>

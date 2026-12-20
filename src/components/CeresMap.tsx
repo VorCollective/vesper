@@ -94,7 +94,7 @@ function ensureAircraftLayers(map: maplibregl.Map) {
   if (!map.getSource('sel-ac-point')) map.addSource('sel-ac-point', { type: 'geojson', data: EMPTY_FC });
   if (!map.getLayer('sel-ac-ring')) {
     map.addLayer({ id: 'sel-ac-ring', type: 'circle', source: 'sel-ac-point',
-      paint: { 'circle-radius': 14, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-width': 1.5, 'circle-stroke-color': '#00e5ff' } });
+      paint: { 'circle-radius': 14, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-width': 1.5, 'circle-stroke-color': '#9fd8ff' } });
   }
   if (!map.getLayer('sel-ac-icon')) {
     map.addLayer({ id: 'sel-ac-icon', type: 'symbol', source: 'sel-ac-point', layout: {
@@ -115,8 +115,23 @@ const SAT_FLIGHT_MAX_ZOOM = 4.5;
 /** A first live fix later than this leaves the camera alone: the operator may have moved on. */
 const SAT_FLIGHT_REDIRECT_MS = 3000;
 
-interface OsirisMapProps {
+/** Minimal shape of what the AI Radio Scanner hands over. Kept structural so the
+ *  map does not depend on the scanner's module loading order. */
+export interface RadioPlotDevice {
+  id: string;
+  name: string;
+  rssi: number;
+  /** Advertised TX power at 1 m, when the device publishes it. */
+  txPower?: number | null;
+  class?: string;
+  confidence?: number;
+  ai?: { risk?: string; summary?: string; tags?: string[] };
+}
+
+interface CeresMapProps {
   data: any;
+  /** Devices the AI Radio Scanner heard, plotted as a ring around `userLocation`. */
+  radioDevices?: RadioPlotDevice[];
   activeLayers: Record<string, boolean>;
   onEntityClick?: (entity: any) => void;
   onMouseCoords?: (coords: { lat: number; lng: number }) => void;
@@ -269,7 +284,7 @@ interface AlertPinFeature {
   properties: AlertPinProps;
 }
 
-function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightClick, onViewStateChange, onReady, flyToLocation, alertPinIds = null, projection = 'globe', terrainEnabled = false, terrainRetry = 0, terrainFocus = 0, onTerrainStatusChange, onLayerOff, mapStyle = 'dark', sweepData, scanTargets = [], demoMode = false, theme = 'core', drawnPolygons = [], arcgisLayers = [], lidar = null, drawMode = null, onDrawComplete, onDrawProgress, onDrawCancel, drawCommand = null, onMapCenter, onTransitStatus, route = null, userLocation = null, followUser = false, onFollowInterrupt, navigating = false, aircraftAirports = {}, onOiGlobe, onOiSelect, onOiHover, onOiFollow, oiHighlight = null, pickedCameras = NO_CAMERAS }: OsirisMapProps) {
+function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightClick, onViewStateChange, onReady, flyToLocation, alertPinIds = null, projection = 'globe', terrainEnabled = false, terrainRetry = 0, terrainFocus = 0, onTerrainStatusChange, onLayerOff, mapStyle = 'dark', sweepData, scanTargets = [], demoMode = false, theme = 'core', drawnPolygons = [], arcgisLayers = [], lidar = null, drawMode = null, onDrawComplete, onDrawProgress, onDrawCancel, drawCommand = null, onMapCenter, onTransitStatus, route = null, userLocation = null, followUser = false, onFollowInterrupt, navigating = false, aircraftAirports = {}, onOiGlobe, onOiSelect, onOiHover, onOiFollow, oiHighlight = null, pickedCameras = NO_CAMERAS, radioDevices = [] }: CeresMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
@@ -560,7 +575,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     
     /* CARTO's Dark Matter over the OpenStreetMap world map, from our own tile
        server through /api/basemap. CARTO, the previous source, refuses
-       osirisai.live; its cached tiles stand in when our server can't deliver.
+       ceres.vorcollective.dev; its cached tiles stand in when our server can't deliver.
        With no tile server set up, or none answering, the style is the dark
        backup instead: Dark Matter over OpenFreeMap's tiles
        (lib/basemap/dark-matter-backup.json). */
@@ -617,7 +632,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         // A failed constructor leaves its canvas behind; the next attempt needs a clean container.
         container.innerHTML = '';
         if (canvasContextAttributes === attributeFallbacks[attributeFallbacks.length - 1]) throw e;
-        console.warn('[OSIRIS] WebGL context rejected, retrying with weaker attributes:', e instanceof Error ? e.message : e);
+        console.warn('[CERES] WebGL context rejected, retrying with weaker attributes:', e instanceof Error ? e.message : e);
       }
     }
     if (!map) return;
@@ -632,8 +647,8 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
 
       // Theme colors
       const isGhost = theme === 'ghost';
-      const phantomPurple = '#B388FF';
-      const phantomDark = '#1A0040';
+      const phantomPurple = '#EAF6FF';
+      const phantomDark = '#0B1A2B';
       /* The first paint reads the same `--map-*` properties the recolour
          effects below push in later. Deriving them from `theme` here as well
          is what let the two drift: the effect's ghost palette was four
@@ -646,20 +661,20 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
       const flightGov = boot.flightGov;
       const flightMil = boot.flightMilitary;
 
-      // Create icons — OSIRIS Unified Palette
+      // Create icons — CERES Unified Palette
       createIcon(map, 'plane-cyan', flightCom, 24);   
       createIcon(map, 'plane-green', flightPriv, 24);   
       createIcon(map, 'plane-pink', flightGov, 24);    
       createIcon(map, 'plane-red', flightMil, 24);     
       createIcon(map, 'plane-grey', boot.flightUnknown, 24);
-      createDot(map, 'dot-gold', isGhost ? phantomPurple : '#D4AF37', 8);
+      createDot(map, 'dot-gold', isGhost ? phantomPurple : '#E0A43A', 8);
       createDot(map, 'dot-red', isGhost ? phantomPurple : '#D32F2F', 10);
       createDot(map, 'dot-orange', isGhost ? phantomPurple : '#E65100', 10);
       createDot(map, 'dot-green', isGhost ? phantomPurple : '#26A69A', 10);
       createDot(map, 'dot-fire', isGhost ? phantomPurple : '#E65100', 10);
       createDot(map, 'dot-cctv', cameraColor, 10);
 
-      const sources = ['flights','military','jets','private-fl','satellites','earthquakes','gdelt','day-night','cctv','fires','weather','infrastructure','maritime','maritime-choke','maritime-ships','live-news','conflict-zones', 'war-alerts-targets', 'war-alerts-lines', 'balloons', 'radiation', 'ip-sweep-devices', 'ip-sweep-pulse', 'ip-sweep-connections', 'scan-targets', 'sdk-entities', 'sdk-links', 'malware-nodes', 'malware-new', 'cyber-heads', 'gdelt-events', 'cf-outages', 'cf-attacks', 'alert-pins', 'cctv-picked'];
+      const sources = ['flights','military','jets','private-fl','satellites','earthquakes','gdelt','day-night','cctv','fires','weather','infrastructure','maritime','maritime-choke','maritime-ships','live-news','conflict-zones', 'war-alerts-targets', 'war-alerts-lines', 'balloons', 'radiation', 'ip-sweep-devices', 'ip-sweep-pulse', 'ip-sweep-connections', 'scan-targets', 'sdk-entities', 'sdk-links', 'malware-nodes', 'malware-new', 'cyber-heads', 'gdelt-events', 'cf-outages', 'cf-attacks', 'alert-pins', 'cctv-picked', 'sentiment-regions', 'sentiment-posts', 'radio-devices'];
       sources.forEach(s => map.addSource(s, { type: 'geojson', data: EMPTY_FC }));
 
       // ── FLIGHT ROUTE VISUALIZATION SOURCES & LAYERS ──
@@ -738,7 +753,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         'text-offset': [0, 1.8], 'text-max-width': 12, 'text-allow-overlap': false,
       }, paint: { 'text-color': cameraColor, 'text-halo-color': '#000000', 'text-halo-width': 1.5, 'text-opacity': 0.8 }});
       // CCTV — the cameras open on the camera wall: a ring, and the number of their tile
-      const picked = bootStyle.getPropertyValue('--gold-primary').trim() || '#D4AF37';
+      const picked = bootStyle.getPropertyValue('--gold-primary').trim() || '#E0A43A';
       map.addLayer({ id: 'cctv-picked-ring', type: 'circle', source: 'cctv-picked', paint: {
         'circle-radius': ['interpolate',['linear'],['zoom'], 1,7, 5,9, 10,13, 14,17],
         'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-width': 2, 'circle-stroke-color': picked,
@@ -819,7 +834,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         'circle-radius': ['interpolate',['linear'],['get','articles'], 1,3, 10,5, 50,8, 200,12],
         'circle-color': ['match',['get','quad'],
           1,'#00E676',   // verbal cooperation
-          2,'#00E5FF',   // material cooperation
+          2,'#9FD8FF',   // material cooperation
           3,'#FF9500',   // verbal conflict
           4,'#FF3D3D',   // material conflict
           '#9B978E'],
@@ -828,6 +843,43 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         'circle-stroke-color': '#000000',
         'circle-stroke-opacity': 0.6,
       }});
+
+      /* ── CERES — Social sentiment by region. Size is the volume of posts,
+         colour the mood on a rose → salt-green scale. ── */
+      const SENT_COLOR: any = ['interpolate',['linear'],['get','score'], -1,'#FF4F6D', -0.1,'#FF8A65', 0,'#C9BFAF', 0.1,'#8FD99A', 1,'#5FE0B0'];
+      map.addLayer({ id: 'sentiment-halo', type: 'circle', source: 'sentiment-regions', paint: {
+        'circle-radius': ['interpolate',['linear'],['sqrt',['max',['get','posts'],1]], 1,10, 8,20, 30,34],
+        'circle-color': SENT_COLOR, 'circle-opacity': 0.14, 'circle-blur': 1,
+      }});
+      map.addLayer({ id: 'sentiment-dots', type: 'circle', source: 'sentiment-regions', paint: {
+        'circle-radius': ['interpolate',['linear'],['sqrt',['max',['get','posts'],1]], 1,3, 8,6, 30,10],
+        'circle-color': SENT_COLOR, 'circle-opacity': 0.9,
+        'circle-stroke-width': 1.5, 'circle-stroke-color': '#0A0807', 'circle-stroke-opacity': 0.85,
+      }});
+      map.addLayer({ id: 'sentiment-label', type: 'symbol', source: 'sentiment-regions', layout: {
+        'text-field': ['get','region'], 'text-size': 9, 'text-font': ['Noto Sans Regular'],
+        'text-offset': [0, 1.8], 'text-max-width': 13, 'text-allow-overlap': false,
+      }, paint: { 'text-color': SENT_COLOR, 'text-halo-color': '#000', 'text-halo-width': 1.2, 'text-opacity': 0.9 }});
+      map.addLayer({ id: 'sentiment-post-dots', type: 'circle', source: 'sentiment-posts', minzoom: 2, paint: {
+        'circle-radius': ['interpolate',['linear'],['zoom'], 2,1.6, 8,3.5],
+        'circle-color': SENT_COLOR, 'circle-opacity': 0.55,
+      }});
+
+      /* ── CERES — AI Radio Scanner: what the visitor's radio heard ── */
+      map.addLayer({ id: 'radio-glow', type: 'circle', source: 'radio-devices', paint: {
+        'circle-radius': ['interpolate',['linear'],['zoom'], 10,14, 16,30],
+        'circle-color': '#9FD8FF', 'circle-opacity': 0.10, 'circle-blur': 1,
+      }});
+      map.addLayer({ id: 'radio-dots', type: 'circle', source: 'radio-devices', paint: {
+        'circle-radius': ['interpolate',['linear'],['zoom'], 10,4, 16,7],
+        'circle-color': ['match',['get','risk'], 'high','#FF4F6D', 'medium','#FFB74D', '#9FD8FF'],
+        'circle-opacity': 0.95,
+        'circle-stroke-width': 1.5, 'circle-stroke-color': '#0A0807', 'circle-stroke-opacity': 0.9,
+      }});
+      map.addLayer({ id: 'radio-label', type: 'symbol', source: 'radio-devices', minzoom: 12, layout: {
+        'text-field': ['get','name'], 'text-size': 9, 'text-font': ['Noto Sans Regular'],
+        'text-offset': [0, 1.4], 'text-max-width': 10, 'text-allow-overlap': false,
+      }, paint: { 'text-color': '#9FD8FF', 'text-halo-color': '#000', 'text-halo-width': 1.2 }});
 
       /* ── Cloudflare Radar — internet outages (country-scoped) ── */
       map.addLayer({ id: 'cf-outage-halo', type: 'circle', source: 'cf-outages', paint: {
@@ -1101,7 +1153,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         'text-offset': [0, 1.5], 'text-allow-overlap': false,
       }, paint: { 'text-color': ['match', ['get','status'], 'DANGER','#D32F2F', 'WARNING','#E65100', '#7E57C2'], 'text-halo-color': '#000', 'text-halo-width': 1 }});
 
-      // ══ OSIRIS SDK — Lattice Intelligence Mesh ══
+      // ══ CERES SDK — Lattice Intelligence Mesh ══
       // Polybolos Style: Delicate, translucent, steel-blue splined mesh
 
       // ── SEA domain (Distinct Solid Lines) ──
@@ -1168,7 +1220,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
       map.once('idle', () => onReadyRef.current?.());
       // Dev-only handle. The map is otherwise unreachable from the console,
       // which makes interaction bugs guesswork rather than diagnosis.
-      if (process.env.NODE_ENV === 'development') (window as any).__osirisMap = map;
+      if (process.env.NODE_ENV === 'development') (window as any).__ceresMap = map;
     });
 
     // Events
@@ -1563,7 +1615,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
 
 
     // ── GDELT 2.0 Events ──
-    const QUAD_COLOR: Record<string, string> = { '1': '#00E676', '2': '#00E5FF', '3': '#FF9500', '4': '#FF3D3D' };
+    const QUAD_COLOR: Record<string, string> = { '1': '#00E676', '2': '#9FD8FF', '3': '#FF9500', '4': '#FF3D3D' };
     map.on('click', 'gdelt-events-dots', e => {
       if (!e.features?.length) return;
       const p = e.features[0].properties as any;
@@ -1595,6 +1647,76 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         source: 'GDELT 2.0',
         coords,
         actions: [{ label: 'Source article', href: p.url }],
+      }));
+    });
+
+    // ── CERES — Social sentiment region ──
+    map.on('click', 'sentiment-dots', e => {
+      if (!e.features?.length) return;
+      const p = e.features[0].properties as any;
+      const coords = (e.features[0].geometry as any).coordinates;
+      const score = num(p.score);
+      const color = score <= -0.35 ? '#FF4F6D' : score <= -0.1 ? '#FF8A65' : score < 0.1 ? '#C9BFAF' : score < 0.35 ? '#8FD99A' : '#5FE0B0';
+      const momentum = num(p.momentum);
+      const words = list<string>(p.keywords);
+      popup(coords, popupCard({
+        accent: color,
+        kind: 'SOCIAL SENTIMENT',
+        chip: { text: String(p.label || '').toUpperCase(), tone: score < -0.1 ? 'red' : score > 0.1 ? 'green' : 'muted' },
+        title: p.region || 'Region',
+        subtitle: words.length ? words.slice(0, 5).map(w => `#${w}`).join('  ') : undefined,
+        stats: [
+          { label: 'Score', value: Number.isFinite(score) ? `${score > 0 ? '+' : ''}${score.toFixed(2)}` : '—', hint: '−1 … +1' },
+          { label: 'Posts', value: num(p.posts).toLocaleString('en') },
+          { label: '12 h trend', value: Number.isFinite(momentum) ? `${momentum > 0 ? '+' : ''}${momentum.toFixed(2)}` : '—', tone: momentum > 0.02 ? 'green' : momentum < -0.02 ? 'red' : undefined },
+        ],
+        facts: [{ label: 'Sample', value: String(p.sample || '').slice(0, 220), wide: true }],
+        note: 'Public posts on Mastodon (and Bluesky where reachable), scored by a lexicon weighted by engagement. Not a survey.',
+        source: 'CERES sentiment',
+        coords,
+      }));
+    });
+    map.on('click', 'sentiment-post-dots', e => {
+      if (!e.features?.length) return;
+      const p = e.features[0].properties as any;
+      const coords = (e.features[0].geometry as any).coordinates;
+      const score = num(p.score);
+      const color = score < 0 ? '#FF8A65' : score > 0 ? '#8FD99A' : '#C9BFAF';
+      popup(coords, popupCard({
+        accent: color,
+        kind: 'SOCIAL POST',
+        when: ago(p.created_at),
+        title: p.author ? `@${p.author}` : 'Post',
+        subtitle: p.region || p.instance || undefined,
+        stats: [{ label: 'Sentiment', value: `${score > 0 ? '+' : ''}${score.toFixed(2)}`, tone: score < 0 ? 'red' : score > 0 ? 'green' : undefined }],
+        facts: [{ label: 'Text', value: String(p.text || '').slice(0, 280), wide: true }],
+        source: p.source || 'Mastodon',
+        coords,
+        actions: p.url ? [{ label: 'Open post', href: p.url }] : [],
+      }));
+    });
+
+    // ── CERES — AI Radio Scanner device ──
+    map.on('click', 'radio-dots', e => {
+      if (!e.features?.length) return;
+      const p = e.features[0].properties as any;
+      const coords = (e.features[0].geometry as any).coordinates;
+      const rssi = num(p.rssi);
+      const dist = num(p.distance);
+      const risk = String(p.risk || '');
+      popup(coords, popupCard({
+        accent: risk === 'high' ? '#FF4F6D' : risk === 'medium' ? '#FFB74D' : '#9FD8FF',
+        kind: String(p.class || 'RADIO DEVICE').toUpperCase(),
+        chip: risk ? { text: risk.toUpperCase(), tone: risk === 'high' ? 'red' : risk === 'medium' ? 'orange' : 'blue' } : undefined,
+        title: p.name || 'Unnamed device',
+        subtitle: p.summary ? String(p.summary) : undefined,
+        stats: [
+          { label: 'RSSI', value: Number.isFinite(rssi) ? rssi.toFixed(0) : '—', unit: 'dBm' },
+          { label: 'Est. range', value: Number.isFinite(dist) ? (dist < 1000 ? dist.toFixed(0) : (dist / 1000).toFixed(1)) : '—', unit: dist < 1000 ? 'm' : 'km' },
+        ],
+        note: 'Position is estimated from signal strength; bearing is illustrative, not measured.',
+        source: 'AI Radio Scanner · BLE 2.4 GHz',
+        coords,
       }));
     });
 
@@ -1673,7 +1795,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         earthquake: ['EARTHQUAKE',   '#FF9500'],
         wildfire:   ['WILDFIRE',     '#FF6B1A'],
         flood:      ['FLOOD',        '#00B0FF'],
-        weather:    ['TROPICAL CYCLONE', '#00E5FF'],
+        weather:    ['TROPICAL CYCLONE', '#9FD8FF'],
         volcano:    ['VOLCANO',      '#FF3D3D'],
         drought:    ['DROUGHT',      '#FFD500'],
       };
@@ -1759,14 +1881,14 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         ],
         list: { heading: 'Headlines that mention it', items: headlines.map(h => ({ text: h.title || '', href: h.url, meta: [h.source, relativeTime(h.published)].filter(Boolean).join(' · ') })) },
         note: count > 0 ? 'Zone and severity are kept by hand; the headlines are live.' : 'Zone and severity are kept by hand.',
-        source: 'OSIRIS watch list',
+        source: 'CERES watch list',
         coords,
         actions: [{ label: 'Live map', href: p.sourceUrl }],
       }));
     });
 
 
-    // ── OSIRIS SDK link click ──
+    // ── CERES SDK link click ──
     const SDK_SOURCE_URLS: Record<string, string> = {
       'AIS Maritime': 'https://www.marinetraffic.com',
       'AIS Stream': 'https://aisstream.io',
@@ -1780,7 +1902,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         if (!e.features?.length) return;
         const p = e.features[0].properties as any;
         const coords = e.lngLat;
-        const srcUrl = p.url || SDK_SOURCE_URLS[p.source] || 'https://osirisai.live';
+        const srcUrl = p.url || SDK_SOURCE_URLS[p.source] || 'https://ceres.vorcollective.dev';
         const domainLabel = p.domain === 'SEA' ? 'MARITIME LINK' : p.domain === 'AIR' ? 'AIR CORRIDOR' : 'NAVAL INTEL';
         const domainColor = p.domain === 'SEA' ? '#4FC3F7' : p.domain === 'AIR' ? '#B3E5FC' : '#81D4FA';
         popup([coords.lng, coords.lat], popupCard({
@@ -1792,9 +1914,9 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
             { label: 'From', value: p.fromName || 'Origin' },
             { label: 'To', value: p.toName || 'Destination' },
             { label: 'Domain', value: p.domain === 'SEA' ? 'Sea' : p.domain === 'AIR' ? 'Air' : 'Intelligence' },
-            { label: 'Source', value: p.source || 'OSIRIS' },
+            { label: 'Source', value: p.source || 'CERES' },
           ],
-          source: 'OSIRIS SDK',
+          source: 'CERES SDK',
           coords: [coords.lng, coords.lat],
           actions: [{ label: 'Open source', href: srcUrl }],
         }));
@@ -1836,7 +1958,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     });
 
     // ── Generic hover for clickables ──
-    ['conflict-icons','cctv-dots','eq-circles','fires-heat','gdelt-dots','weather-dots','infra-dots','maritime-dots','choke-dots','news-dots','balloon-dots','rad-dots','ship-dots','sweep-device-dots','scan-targets-dots','sdk-sea','sdk-sea-glow','sdk-sea-atmo','sdk-air','sdk-air-glow','sdk-air-atmo','sdk-intel','sdk-intel-glow','sdk-intel-atmo','malware-dots','cyber-heads','gdelt-events-dots','cf-outage-dots','cf-attack-dots','alert-pin-dots'].forEach(layer => {
+    ['conflict-icons','cctv-dots','eq-circles','fires-heat','gdelt-dots','weather-dots','infra-dots','maritime-dots','choke-dots','news-dots','balloon-dots','rad-dots','ship-dots','sweep-device-dots','scan-targets-dots','sdk-sea','sdk-sea-glow','sdk-sea-atmo','sdk-air','sdk-air-glow','sdk-air-atmo','sdk-intel','sdk-intel-glow','sdk-intel-atmo','malware-dots','cyber-heads','gdelt-events-dots','cf-outage-dots','cf-attack-dots','alert-pin-dots','sentiment-dots','sentiment-post-dots','radio-dots'].forEach(layer => {
       map.on('mouseenter', layer, () => { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', layer, () => { map.getCanvas().style.cursor = ''; });
     });
@@ -1864,7 +1986,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
           { label: 'Network', value: known(p.as), wide: true },
           { label: 'Type', value: self || ble ? '' : titleCase(String(p.type || '').replace(/_/g, ' ')) },
         ],
-        source: ble ? 'Bluetooth scan' : 'OSIRIS Recon',
+        source: ble ? 'Bluetooth scan' : 'CERES Recon',
         coords,
         actions: isIp ? [{ label: 'Shodan host', href: `https://www.shodan.io/host/${encodeURIComponent(p.id)}` }] : [],
       }));
@@ -1888,7 +2010,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
           { label: 'Active threats', value: String(activeThreats.length), tone: activeThreats.length ? riskTone : undefined },
         ],
         list: { heading: 'Active threats', items: activeThreats.map(t => ({ text: String(t) })) },
-        source: 'OSIRIS supply chain',
+        source: 'CERES supply chain',
         coords,
         actions: [satelliteView(coords[0], coords[1])],
       }));
@@ -1981,7 +2103,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
       if (!e.features?.length) return;
       const p = e.features[0].properties as any;
       const coords = (e.features[0].geometry as any).coordinates;
-      const color = p.type === 'military' ? '#FF1744' : p.type === 'tanker' ? '#FF9500' : '#00E5FF';
+      const color = p.type === 'military' ? '#FF1744' : p.type === 'tanker' ? '#FF9500' : '#9FD8FF';
       const speed = num(p.speed);
       const heading = num(p.heading);
       const mmsi = String(p.mmsi ?? '').replace(/\D/g, '');
@@ -2132,7 +2254,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         facts: [
           { label: 'Owner / operator', value: p.owner ? String(p.owner) : '', wide: true },
         ],
-        source: 'OSIRIS nuclear register',
+        source: 'CERES nuclear register',
         coords,
         actions: [{ label: 'Reference', href: p.sourceUrl }, satelliteView(coords[0], coords[1], 14)],
       }));
@@ -2198,7 +2320,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
           { label: 'Risk', value: titleCase(p.risk || 'unknown'), tone: riskTone },
         ],
         facts: [{ label: 'Role', value: share ? '' : shareText, wide: true }],
-        source: ais ? 'OSIRIS · live AIS' : 'OSIRIS',
+        source: ais ? 'CERES · live AIS' : 'CERES',
         coords,
         actions: [satelliteView(coords[0], coords[1], 9)],
       }));
@@ -2554,6 +2676,57 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     })) : []);
   }, [mapReady, data.gdelt_events, (activeLayers as any).gdelt_events, setGeo]);
 
+  /* ── CERES — Social sentiment regions and geotagged posts ── */
+  useEffect(() => {
+    if (!mapReady) return;
+    const al = activeLayers as any;
+    const on = !!al.sentiment;
+    const regions = on && Array.isArray(data.sentiment_regions) ? data.sentiment_regions : [];
+    setGeo('sentiment-regions', regions.filter((r: any) => Number.isFinite(r.lat) && Number.isFinite(r.lng)).map((r: any) => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [r.lng, r.lat] },
+      properties: {
+        region: r.region, posts: r.posts, score: r.score, label: r.label,
+        momentum: r.momentum ?? null, keywords: JSON.stringify(r.keywords ?? []), sample: r.sample ?? '',
+      },
+    })));
+    const posts = on && Array.isArray(data.sentiment_posts) ? data.sentiment_posts : [];
+    setGeo('sentiment-posts', posts.filter((p: any) => Number.isFinite(p.lat) && Number.isFinite(p.lng)).map((p: any) => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+      properties: { text: p.text, author: p.author, score: p.score, label: p.label, region: p.region, instance: p.instance, source: p.source, url: p.url, created_at: p.created_at },
+    })));
+  }, [mapReady, data.sentiment_regions, data.sentiment_posts, (activeLayers as any).sentiment, setGeo]);
+
+  /* ── CERES — AI Radio Scanner devices ──
+     Each device is placed at an estimated range from the visitor. The bearing
+     is derived from the device id so a device keeps its spot as its RSSI
+     moves; it is illustrative only — one antenna cannot measure direction. */
+  useEffect(() => {
+    if (!mapReady) return;
+    const here = userLocation;
+    const devs: RadioPlotDevice[] = radioDevices || [];
+    if (!here || !devs.length) { setGeo('radio-devices', []); return; }
+    const R = 6371000;
+    const features = devs.map(d => {
+      const rssi = Number.isFinite(d.rssi) ? d.rssi : -90;
+      // Log-distance path loss; −59 dBm at 1 m when the device publishes no TX power.
+      const ref = Number.isFinite(d.txPower as number) ? (d.txPower as number) : -59;
+      const metres = Math.min(20000, Math.pow(10, (ref - rssi) / 20));
+      let h = 0;
+      for (let i = 0; i < d.id.length; i++) h = (h * 31 + d.id.charCodeAt(i)) >>> 0;
+      const bearing = (h % 360) * Math.PI / 180;
+      const dLat = (metres * Math.cos(bearing)) / R * 180 / Math.PI;
+      const dLng = (metres * Math.sin(bearing)) / (R * Math.cos(here.lat * Math.PI / 180)) * 180 / Math.PI;
+      return {
+        type: 'Feature' as const,
+        geometry: { type: 'Point' as const, coordinates: [here.lng + dLng, here.lat + dLat] },
+        properties: { name: d.name, rssi, distance: metres, class: d.class ?? 'unknown', confidence: d.confidence ?? null, risk: d.ai?.risk ?? '', summary: d.ai?.summary ?? '' },
+      };
+    });
+    setGeo('radio-devices', features);
+  }, [mapReady, radioDevices, userLocation, setGeo]);
+
   /* ── Cloudflare Radar: outages ── */
   useEffect(() => {
     if (!mapReady) return;
@@ -2749,7 +2922,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     setGeo('radiation', activeLayers.radiation && data.radiation ? data.radiation.map((r: any) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lng, r.lat] }, properties: { name: r.name, city: r.city, country: r.country, reading: r.reading, status: r.status, network: r.network } })) : []);
   }, [mapReady, data.radiation, activeLayers.radiation, setGeo]);
 
-  // ══ OSIRIS SDK — Lattice Sensor Mesh ══
+  // ══ CERES SDK — Lattice Sensor Mesh ══
   // Uses real submarine cable data for SEA domain, curated routes for AIR/INTEL
   useEffect(() => {
     if (!mapReady) return;
@@ -2928,6 +3101,10 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     if (!anySat) { satRowsRef.current = []; publishSearchable({ satellites: [] }); satLayerRef.current?.setPoints([]); }
     setVis(['gdelt-dots'], activeLayers.global_incidents);
     setVis(['gdelt-events-dots'], (activeLayers as any).gdelt_events);
+    setVis(['sentiment-halo','sentiment-dots','sentiment-label','sentiment-post-dots'], (activeLayers as any).sentiment);
+    // Radio devices draw whenever the scanner has plotted some — there is no
+    // layer toggle; the scanner's own PLOT button is the control.
+    setVis(['radio-glow','radio-dots','radio-label'], true);
     setVis(['cf-outage-halo','cf-outage-dots','cf-outage-label'], (activeLayers as any).cf_outages);
     setVis(['cf-attack-dots','cf-attack-label'], (activeLayers as any).cf_attacks);
 
@@ -3070,7 +3247,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
               'fog-color': '#04040A',
               'fog-ground-blend': 0.9,
             });
-          } catch (e) { console.warn('[OSIRIS] Suppressed error:', e instanceof Error ? e.message : e); }
+          } catch (e) { console.warn('[CERES] Suppressed error:', e instanceof Error ? e.message : e); }
         } else {
           if (map.getPitch() > 0.5) map.easeTo({ pitch: 0, duration: 350 });
         }
@@ -3145,9 +3322,9 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         const minHeight: maplibregl.ExpressionSpecification = ['coalesce', ['get', 'min_height'], ['get', 'render_min_height'], 0];
 
         // ── 3D BUILDING EXTRUSION LAYER ──
-        if (basemapBuildings && !map.getLayer('osiris-3d-buildings')) {
+        if (basemapBuildings && !map.getLayer('ceres-3d-buildings')) {
           map.addLayer({
-            id: 'osiris-3d-buildings',
+            id: 'ceres-3d-buildings',
             source: basemapBuildings.source,
             'source-layer': basemapBuildings['source-layer'],
             type: 'fill-extrusion',
@@ -3187,10 +3364,10 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
 
       } else {
         // ── DISABLE 3D ──
-        if (map.getLayer('osiris-3d-buildings')) map.removeLayer('osiris-3d-buildings');
+        if (map.getLayer('ceres-3d-buildings')) map.removeLayer('ceres-3d-buildings');
       }
     } catch (e) {
-      console.warn('[OSIRIS] 3D terrain toggle error:', e);
+      console.warn('[CERES] 3D terrain toggle error:', e);
     }
   }, [mapReady, activeLayers.terrain_3d]);
 
@@ -3276,7 +3453,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     if (!map.getLayer('wind-credit')) map.addLayer({ id: 'wind-credit', type: 'circle', source: 'wind-credit' });
   }, [mapReady, activeLayers.wind, mapStyle]);
 
-  // OSIRIS OI — a prediction drawn as it happens: actors, the events of the
+  // CERES OI — a prediction drawn as it happens: actors, the events of the
   // simulated worlds and arcs through the sky (see lib/oi/globe). The page feeds it
   // run state directly, so the map does not re-render on every event; the
   // layer re-adds itself after a style change.
@@ -3433,7 +3610,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         id: 'directions-line', type: 'line', source: SRC,
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': '#00E5FF',
+          'line-color': '#9FD8FF',
           'line-width': ['interpolate', ['linear'], ['zoom'], 5, 2.5, 14, 6],
           'line-opacity': 0.95,
         },
@@ -3444,7 +3621,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         id: 'directions-active-line', type: 'line', source: SRC_ACTIVE,
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': '#D4AF37',
+          'line-color': '#E0A43A',
           'line-width': ['interpolate', ['linear'], ['zoom'], 5, 4, 14, 9],
           'line-opacity': 0.95,
         },
@@ -3710,7 +3887,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
 
     currentLayers.forEach(layer => {
       const sourceId = `arcgis-${layer.id}`;
-      const c = layer.color || '#D4AF37';
+      const c = layer.color || '#E0A43A';
       const o = layer.opacity ?? 0.8;
       if (!map.getSource(sourceId)) {
         map.addSource(sourceId, { type: 'geojson', data: layer.geojson });
@@ -3753,7 +3930,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
       syncLidarLayers(map, lidar, prevLidarRef.current);
       prevLidarRef.current = lidar ?? null;
     } catch (e) {
-      console.warn('[OSIRIS] lidar overlay failed:', e);
+      console.warn('[CERES] lidar overlay failed:', e);
     }
   }, [mapReady, lidar]);
 
@@ -3804,17 +3981,17 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
       map.addLayer({
         id: 'draw-fill-temp', type: 'fill', source: SRC,
         filter: ['==', ['geometry-type'], 'Polygon'],
-        paint: { 'fill-color': '#00E5FF', 'fill-opacity': 0.12 },
+        paint: { 'fill-color': '#9FD8FF', 'fill-opacity': 0.12 },
       });
       map.addLayer({
         id: 'draw-line-temp', type: 'line', source: SRC,
         filter: ['match', ['geometry-type'], ['LineString', 'Polygon'], true, false],
-        paint: { 'line-color': '#00E5FF', 'line-width': 2, 'line-dasharray': [3, 2] },
+        paint: { 'line-color': '#9FD8FF', 'line-width': 2, 'line-dasharray': [3, 2] },
       });
       map.addLayer({
         id: 'draw-points-temp', type: 'circle', source: SRC,
         filter: ['==', ['geometry-type'], 'MultiPoint'],
-        paint: { 'circle-color': '#00E5FF', 'circle-radius': 4, 'circle-stroke-width': 1.5, 'circle-stroke-color': '#04040A' },
+        paint: { 'circle-color': '#9FD8FF', 'circle-radius': 4, 'circle-stroke-width': 1.5, 'circle-stroke-color': '#04040A' },
       });
     }
 
@@ -4040,4 +4217,4 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
   );
 }
 
-export default memo(OsirisMap);
+export default memo(CeresMap);

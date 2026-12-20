@@ -3,7 +3,7 @@ import style from '@/lib/basemap/dark-matter.json';
 import backupStyle from '@/lib/basemap/dark-matter-backup.json';
 
 /**
- * OSIRIS — the basemap: CARTO's Dark Matter style over the Protomaps
+ * CERES — the basemap: CARTO's Dark Matter style over the Protomaps
  * OpenStreetMap world map, from our own tile server (Martin), kept on a
  * private network. Cloudflare caches what this route answers.
  *
@@ -34,7 +34,7 @@ const SPRITE = /^sprite(@2x)?\.(json|png)$/;
 function publicOrigin(req: Request): string {
   const host = req.headers.get('host') ?? '';
   if (LOCAL_HOST.test(host)) return `http://${host}`;
-  return `https://${HOST.test(host) ? host : 'osirisai.live'}`;
+  return `https://${HOST.test(host) ? host : 'ceres.vorcollective.dev'}`;
 }
 
 const MAX_ZOOM = style.sources.protomaps.maxzoom;
@@ -134,7 +134,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ path: st
   }
   if (kind && SPRITE.test(kind) && rest.length === 0) {
     const [, retina, ext] = SPRITE.exec(kind)!;
-    return relay(`${server}/sprite/osiris${retina ?? ''}.${ext}`, ext === 'png' ? 'image/png' : 'application/json', MONTH);
+    return relay(`${server}/sprite/ceres${retina ?? ''}.${ext}`, ext === 'png' ? 'image/png' : 'application/json', MONTH);
   }
   return notFound();
 }

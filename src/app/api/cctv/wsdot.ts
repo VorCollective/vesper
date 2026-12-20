@@ -1,7 +1,7 @@
 import { decodeWindows1252, type CctvCamera } from './types';
 
 /**
- * OSIRIS — Washington State DOT cameras.
+ * CERES — Washington State DOT cameras.
  *
  * The camera file WSDOT's own travel map reads (the `cameras` entry of
  * wsdot.com/Travel/Real-time/Map/appconfig.json): an Esri feature set of about
@@ -15,7 +15,7 @@ import { decodeWindows1252, type CctvCamera } from './types';
  * are private webcams; only WSDOT's own pictures are kept.
  */
 
-const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
+const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
 export const CAMERAS_URL = 'https://data.wsdot.wa.gov/travelcenter/Cameras.json';
 /** The only place a picture link may point. */
 const IMAGE_ORIGIN = 'https://images.wsdot.wa.gov/';
@@ -77,6 +77,6 @@ export async function fetchWsdotCameras(): Promise<CctvCamera[]> {
   const cams = features
     .map(mapWsdotCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[OSIRIS] Washington cameras — WSDOT: ${cams.length}`);
+  console.log(`[CERES] Washington cameras — WSDOT: ${cams.length}`);
   return cams;
 }
