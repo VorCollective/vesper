@@ -622,7 +622,7 @@ export default function Dashboard() {
     cyber_attacks: false,
     gdelt_events: false,
     cf_outages: false,
-    /* CERES — social-media sentiment by region (see /api/sentiment). */
+    /* Vesper — social-media sentiment by region (see /api/sentiment). */
     sentiment: false,
     cf_attacks: false,
   });
@@ -1288,7 +1288,7 @@ export default function Dashboard() {
       });
     };
 
-    // CERES — social sentiment (Mastodon + Bluesky, scored server-side)
+    // Vesper — social sentiment (Mastodon + Bluesky, scored server-side)
     if ((activeLayers as any).sentiment) {
       loadLayerOnce('sentiment', '/api/sentiment', d => ({
         sentiment_regions: d.regions ?? [],
@@ -1596,7 +1596,7 @@ export default function Dashboard() {
     /></ErrorBoundary>
   );
   return consoleMode === 'analyst' ? (
-    <AnalystConsoleShell eyebrow="CERES / PUBLIC-SOURCE INTELLIGENCE" title="Operations console" subtitle="Evidence-led regional monitoring, source health and entity triage." sources={analystSources} watchlist={analystWatchlist} timeline={analystTimeline} detail={analystDetail} onRefresh={() => setDataVersion(v => v + 1)} onSourceSelect={(source) => setSelectedIntel({ eyebrow: source.kind, title: source.name, summary: source.note ?? 'Source selected for analyst review.', source: source.name, confidence: source.health === 'green' ? 'high' : source.health === 'amber' ? 'medium' : 'unassessed', freshness: source.health === 'green' ? 'current' : source.health === 'amber' ? 'delayed' : 'unknown', fields: [{ label: 'Observed records', value: source.count?.toLocaleString() ?? '—' }, { label: 'Health', value: source.health ?? 'unknown' }] })} onWatchlistSelect={(item) => setSelectedIntel({ eyebrow: 'Watchlist', title: item.label, summary: item.detail, source: 'Ceres watchlist', confidence: 'medium', freshness: 'current', tags: [item.id, 'monitoring'] })}>
+    <AnalystConsoleShell eyebrow="VESPER / PUBLIC-SOURCE INTELLIGENCE" title="Operations console" subtitle="Evidence-led regional monitoring, source health and entity triage." sources={analystSources} watchlist={analystWatchlist} timeline={analystTimeline} detail={analystDetail} onRefresh={() => setDataVersion(v => v + 1)} onSourceSelect={(source) => setSelectedIntel({ eyebrow: source.kind, title: source.name, summary: source.note ?? 'Source selected for analyst review.', source: source.name, confidence: source.health === 'green' ? 'high' : source.health === 'amber' ? 'medium' : 'unassessed', freshness: source.health === 'green' ? 'current' : source.health === 'amber' ? 'delayed' : 'unknown', fields: [{ label: 'Observed records', value: source.count?.toLocaleString() ?? '—' }, { label: 'Health', value: source.health ?? 'unknown' }] })} onWatchlistSelect={(item) => setSelectedIntel({ eyebrow: 'Watchlist', title: item.label, summary: item.detail, source: 'Ceres watchlist', confidence: 'medium', freshness: 'current', tags: [item.id, 'monitoring'] })}>
       {analystMap}
     </AnalystConsoleShell>
   ) : (
@@ -2075,7 +2075,7 @@ export default function Dashboard() {
           </AnimatePresence>
         </div>
 
-        {/* CERES — social sentiment */}
+        {/* Vesper — social sentiment */}
         <div className="relative group">
           <button onClick={() => { setShowSentiment(v => !v); setShowIntel(false); setShowOi(false); setShowAlerts(false); setShowMarkets(false); setShowSpaceCam(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showSentiment ? 'bg-[var(--gold-primary)]/20' : 'hover:bg-white/10'}`} title="Social Sentiment — what the public is posting, by region" aria-label="Social Sentiment" aria-expanded={showSentiment}>
             <MessagesSquare className={`w-4 h-4 ${showSentiment ? 'text-[var(--gold-primary)]' : 'text-white/60'}`} />
@@ -2096,7 +2096,7 @@ export default function Dashboard() {
           </AnimatePresence>
         </div>
 
-        {/* CERES — AI radio wave scanner */}
+        {/* Vesper — AI radio wave scanner */}
         <div className="relative group">
           <button onClick={() => { setShowRadio(v => !v); setShowSentiment(false); setShowIntel(false); setShowOi(false); setShowAlerts(false); setShowMarkets(false); setShowSpaceCam(false); }} className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${showRadio ? 'bg-[var(--cyan-primary)]/20' : 'hover:bg-white/10'}`} title="AI Radio Scanner — hear Bluetooth LE traffic around you and classify it" aria-label="AI Radio Scanner" aria-expanded={showRadio}>
             <RadioTower className={`w-4 h-4 ${showRadio ? 'text-[var(--cyan-primary)]' : 'text-white/60'}`} />
@@ -2419,7 +2419,7 @@ export default function Dashboard() {
         )}
       </AnimatePresence>
 
-      {/* CERES — sentiment panel on phones */}
+      {/* Vesper — sentiment panel on phones */}
       {isMobile && showSentiment && (
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} className="fixed left-3 right-3 top-20 z-[460] max-h-[calc(100dvh-9rem)] overflow-y-auto styled-scrollbar pointer-events-auto">
           <div className="flex justify-end mb-1">

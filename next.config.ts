@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The Manus preview is served through a forwarded origin. Without this,
+  // Next's development asset/HMR requests are rejected and the app appears
+  // blank even though the HTML route returns 200.
+  allowedDevOrigins: ['3100-i1y5wziw7qffis68lv43g-cd02b4e4.us5.manus.computer'],
   turbopack: {
     rules: {
       'maplibre-gl.mjs': {

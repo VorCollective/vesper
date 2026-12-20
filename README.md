@@ -2,7 +2,7 @@
 
 <img src="docs/ceres-logo.png" alt="Ceres logo: a grey alien with a wheat-grain cranium inside an ochre orbit ring" width="200">
 
-# ⬡ CERES
+# ⬡ VESPER
 
 ### Open Source Intelligence & Reconnaissance Integrated System
 
@@ -43,7 +43,7 @@
 
 ## Overview
 
-Ceres is a production-grade OSINT platform that provides situational awareness across multiple intelligence domains. It keeps every layer, panel and tool of the Osiris original and adds four things: social-media sentiment by region, an AI radio scanner for the visitor's own vicinity, a far wider severe-weather feed with a point forecast, and denser flight coverage over Africa. Built with Next.js 16 and MapLibre GL, every data point is rendered via WebGL for 60fps performance even with thousands of concurrent entities on-screen.
+Vesper is a production-grade OSINT platform that provides situational awareness across multiple intelligence domains. It keeps every layer, panel and tool of the Osiris original and adds four things: social-media sentiment by region, an AI radio scanner for the visitor's own vicinity, a far wider severe-weather feed with a point forecast, and denser flight coverage over Africa. Built with Next.js 16 and MapLibre GL, every data point is rendered via WebGL for 60fps performance even with thousands of concurrent entities on-screen.
 
 ### Key Capabilities
 
@@ -81,7 +81,7 @@ The nearby-device feature is a browser **BLE observatory**, not an arbitrary rad
 
 ```
 ┌─────────────────────────────────────────────────┐
-│                  CERES CLIENT                   │
+│                  VESPER CLIENT                   │
 │  ┌──────────┐  ┌──────────┐  ┌───────────────┐ │
 │  │ MapLibre  │  │  HUD     │  │  RECON Toolkit│ │
 │  │  GL (GPU) │  │ Panels   │  │  Port Scan    │ │

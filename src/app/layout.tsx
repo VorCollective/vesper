@@ -3,8 +3,8 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ceres.vorcollective.dev";
-const SITE_NAME = "CERES";
-const SITE_TITLE = "CERES — Global Intelligence Platform | Live Flights, CCTV, Satellites, Social Sentiment & OSINT Tools";
+const SITE_NAME = "Vesper";
+const SITE_TITLE = "Vesper — Global Intelligence Platform | Live Flights, CCTV, Satellites, Social Sentiment & OSINT Tools";
 const SITE_DESCRIPTION = "Named for the dwarf planet Ceres and the Roman goddess of grain: a real-time situational-awareness globe. Track live aircraft worldwide (with boosted coverage over Africa), satellites and CCTV on a 3D globe; read social-media sentiment by region; forecast weather anywhere with Open-Meteo; scan for BLE radio waves nearby with AI classification. Plus earthquakes, wildfires, cyber threats, conflicts and a full OSINT recon toolkit — all from your browser. Free & open source.";
 
 export const viewport: Viewport = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s | CERES Intelligence",
+    template: "%s | Vesper Intelligence",
   },
   description: SITE_DESCRIPTION,
   keywords: [
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "defense stocks", "commodities tracker",
     
     // Brand
-    "ceres", "ceres intelligence", "vor collective", "social media sentiment map", "radio wave scanner", "weather forecast map", "africa flight tracker",
+    "vesper", "vesper intelligence", "vor collective", "social media sentiment map", "radio wave scanner", "weather forecast map", "africa flight tracker",
   ],
   authors: [{ name: "Vor Collective", url: "https://github.com/VorCollective" }],
   creator: "Vor Collective",
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "CERES — The Open-Source Palantir Alternative | Live Flights, CCTV, Satellites & OSINT Tools",
+    title: "Vesper — The Open-Source Palantir Alternative | Live Flights, CCTV, Satellites & OSINT Tools",
     description: "Track 10K+ aircraft, 2K satellites & worldwide CCTV on a 3D globe. Run Nmap, DNS, WHOIS & threat intel scans from your browser. 20+ live intelligence feeds. Free. Open source.",
     type: "website",
     siteName: SITE_NAME,
@@ -103,14 +103,14 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "CERES — Open Source Intelligence Platform with Live Tracking & OSINT Tools",
+        alt: "Vesper — Open Source Intelligence Platform with Live Tracking & OSINT Tools",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "🛸 CERES — Global Intelligence Platform | Live Flights, Sentiment & OSINT Tools",
+    title: "🛸 Vesper — Global Intelligence Platform | Live Flights, Sentiment & OSINT Tools",
     description: "Track 10K+ flights, satellites & CCTV worldwide. Run Nmap, DNS, WHOIS scans from your browser. 20+ live intel feeds. Free & open source.",
     creator: "@VorCollective",
     site: "@VorCollective",
@@ -121,7 +121,7 @@ export const metadata: Metadata = {
   other: {
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": "CERES",
+    "apple-mobile-web-app-title": "Vesper",
     "mobile-web-app-capable": "yes",
     "msapplication-TileColor": "#0A0807",
     "msapplication-config": "none",
@@ -132,8 +132,8 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "CERES — Global Intelligence & OSINT Platform",
-  alternateName: ["CERES", "Ceres Intelligence", "Ceres OSINT"],
+  name: "Vesper — Global Intelligence & OSINT Platform",
+  alternateName: ["Vesper", "Vesper Intelligence", "Vesper OSINT"],
   url: SITE_URL,
   description: SITE_DESCRIPTION,
   applicationCategory: "SecurityApplication",
@@ -204,7 +204,7 @@ export default function RootLayout({
 
       </head>
       <body className="antialiased">
-        <ErrorBoundary name="CERES Core">
+        <ErrorBoundary name="Vesper Core">
           {children}
         </ErrorBoundary>
       </body>
