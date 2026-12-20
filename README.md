@@ -68,6 +68,15 @@ Ceres is a production-grade OSINT platform that provides situational awareness a
 
 ---
 
+
+## Analyst Console (Ceres redesign)
+
+The default Ceres workspace is an evidence-led analyst console rather than a decorative HUD. It places the map in a bounded workspace between a source-health rail, regional watchlists, an event timeline and an intelligence detail pane. Every selected record can expose its provider, observed time, freshness and confidence so catalogue metadata is not mistaken for a live observation.
+
+Africa is a first-class operating theatre. The regional catalogue covers all 54 sovereign states and five subregions, with country filters, coverage tiers, aviation hubs and provider-readiness metadata available through `/api/africa` and `/api/africa/overview`. This catalogue is deliberately labelled as static metadata: it does not fabricate aircraft, vessel, conflict or weather observations. Live coverage remains provider-dependent and is reported separately through source-health and feed-specific APIs. Optional integrations can be enabled with credentials such as `OPENSKY_CLIENT_ID`/`OPENSKY_CLIENT_SECRET`, `AIS_API_KEY` or `MARINE_TRAFFIC_API_KEY`, and ACLED credentials where licensed access is available.
+
+The nearby-device feature is a browser **BLE observatory**, not an arbitrary radio-spectrum scanner. It requires explicit browser permission and only observes Bluetooth Low Energy advertisements exposed by the user’s own device; it does not intercept cellular, Wi-Fi, private messages or encrypted communications.
+
 ## Architecture
 
 ```

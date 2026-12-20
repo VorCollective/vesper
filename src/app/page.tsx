@@ -26,6 +26,7 @@ import GlobalStatusBar from '@/components/GlobalStatusBar';
 import LiveAlerts from '@/components/LiveAlerts';
 import WorldRemote from '@/components/WorldRemote';
 import ArcGISPanel from '@/components/ArcGISPanel';
+import AnalystConsoleShell, { type SourceItem, type WatchlistItem, type TimelineEvent, type IntelligenceDetail } from '@/components/analyst/AnalystConsoleShell';
 const SentimentPanel = dynamic(() => import('@/components/SentimentPanel'));
 const PointForecastCard = dynamic(() => import('@/components/PointForecastCard'));
 /* The radio scanner owns Web Bluetooth objects, so it never renders on the server. */
@@ -201,7 +202,20 @@ export default function Dashboard() {
   const [dataVersion, setDataVersion] = useState(0);
   const data = dataRef.current;
 
+  useEffect(() => {
+    let alive = true;
+    Promise.all([
+      fetch('/api/intel/health', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/api/africa/overview', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+    ]).then(([health, africa]) => { if (alive) { setIntelHealth(health); setAfricaOverview(africa); } });
+    return () => { alive = false; };
+  }, []);
+
   const [backendStatus, setBackendStatus] = useState<'connecting' | 'connected' | 'error'>('connecting');
+  const [consoleMode, setConsoleMode] = useState<'analyst' | 'classic'>('analyst');
+  const [intelHealth, setIntelHealth] = useState<any>(null);
+  const [africaOverview, setAfricaOverview] = useState<any>(null);
+  const [selectedIntel, setSelectedIntel] = useState<IntelligenceDetail | null>(null);
   const [mapView, setMapView] = useState({ zoom: 2.5, latitude: 20 });
   const [flyToLocation, setFlyToLocation] = useState<{ lat: number; lng: number; zoom?: number; alertId?: string; duration?: number; ts: number } | null>(null);
   /* The Live Alerts the feed's filters leave showing; the map pins those. */
@@ -1530,7 +1544,62 @@ export default function Dashboard() {
               onLocate={(lat, lng) => setFlyToLocation({ lat, lng, zoom: 4, ts: Date.now() })}
             />
   );
-  return (
+  const analystSources: SourceItem[] = useMemo(() => {
+    const statuses = Array.isArray(intelHealth?.sources) ? intelHealth.sources : [];
+    const fromHealth = statuses.map((item: any) => ({
+      id: String(item.id ?? item.provider), name: String(item.label ?? item.provider ?? 'Source'),
+      kind: Array.isArray(item.kinds) ? item.kinds.join(' · ') : 'Public feed',
+      count: typeof item.count === 'number' ? item.count : undefined,
+      health: item.health === 'healthy' ? 'green' : item.health === 'down' ? 'red' : item.health === 'degraded' || item.health === 'stale' ? 'amber' : 'muted',
+      note: item.freshness ?? item.status,
+    } as SourceItem));
+    if (fromHealth.length) return fromHealth;
+    return [
+      { id: 'flights', name: 'Flight surveillance', kind: 'OpenSky · ADS-B regional', count: Array.isArray(data.flights) ? data.flights.length : undefined, health: backendStatus === 'connected' ? 'green' : 'amber' },
+      { id: 'weather', name: 'Weather warnings', kind: 'CAP · EONET · Open-Meteo', count: Array.isArray(data.weather) ? data.weather.length : undefined, health: 'green' },
+      { id: 'sentiment', name: 'Social sentiment', kind: 'Mastodon · Bluesky', count: Array.isArray(data.sentiment_posts) ? data.sentiment_posts.length : undefined, health: data.sentiment_summary ? 'green' : 'amber' },
+      { id: 'africa', name: 'Africa operations catalogue', kind: '54 countries · 5 subregions', count: africaOverview?.coverage?.hubs, health: africaOverview ? 'green' : 'amber' },
+    ];
+  }, [intelHealth, africaOverview, backendStatus, dataVersion]);
+  const analystWatchlist: WatchlistItem[] = useMemo(() => [
+    { id: 'africa', label: 'Africa operations', detail: africaOverview ? `${africaOverview.coverage?.countries ?? 54} countries · ${africaOverview.coverage?.hubs ?? 0} hubs` : 'Loading regional catalogue', tone: africaOverview ? 'green' : 'amber', active: true },
+    { id: 'airspace', label: 'Global airspace', detail: `${Array.isArray(data.flights) ? data.flights.length.toLocaleString() : '—'} observed aircraft`, tone: 'ice' },
+    { id: 'weather', label: 'Severe weather', detail: `${Array.isArray(data.weather) ? data.weather.length.toLocaleString() : '—'} warnings`, tone: 'amber' },
+  ], [africaOverview, dataVersion]);
+  const analystTimeline: TimelineEvent[] = useMemo(() => {
+    const events = Array.isArray(data.news) ? data.news.slice(0, 6) : [];
+    return events.map((event: any, index: number) => ({ id: String(event.id ?? index), time: event.published_at ?? event.publishedAt ?? 'Recent', title: event.title ?? event.name ?? 'Intelligence event', detail: event.place?.display_name ?? event.description ?? 'Public-source event', source: event.source ?? event.outlet ?? 'Ceres feed', tone: index < 2 ? 'amber' : 'ice', confidence: 'unassessed' }));
+  }, [dataVersion]);
+  const analystDetail: IntelligenceDetail = selectedIntel ?? {
+    eyebrow: 'Regional operations', title: 'Africa intelligence theatre',
+    summary: africaOverview?.dataPolicy ?? 'Coverage is separated into catalogue metadata and live observations. Select a source or watchlist item to inspect it.',
+    source: 'CERES Africa operations catalogue', observedAt: africaOverview?.generatedAt ?? 'Loading', confidence: 'high', freshness: africaOverview ? 'current' : 'unknown',
+    fields: [
+      { label: 'Countries', value: String(africaOverview?.coverage?.countries ?? 54) },
+      { label: 'Subregions', value: String(africaOverview?.coverage?.subregions ?? 5) },
+      { label: 'Mapped hubs', value: String(africaOverview?.coverage?.hubs ?? '—') },
+      { label: 'Live observations', value: africaOverview?.coverage?.liveObservationsIncluded ? 'Included' : 'Separate provider feeds' },
+    ], tags: ['Africa', 'Public source', 'Coverage aware'],
+  };
+  const analystMap = (
+    <ErrorBoundary name="Map"><CeresMap
+      radioDevices={radioDevices} data={data} activeLayers={activeLayers}
+      projection={mapProjection === 'mercator' ? 'mercator' : 'globe'} mapStyle={mapStyle === 'satellite' ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' : 'dark'}
+      terrainEnabled={activeLayers.terrain_elevation && mapProjection === 'globe'} terrainFocus={terrainFocus} terrainRetry={terrainRetry}
+      onTerrainStatusChange={setTerrainStatus} onLayerOff={key => setActiveLayers(prev => ({ ...prev, [key]: false }))}
+      onEntityClick={handleEntityClick} onMouseCoords={handleMouseCoords} onRightClick={handleRightClick} onViewStateChange={setMapView} onReady={() => setMapReady(true)} flyToLocation={flyToLocation} alertPinIds={pinnedAlertIds}
+      sweepData={sweepData} scanTargets={scanTargets} demoMode={demoMode} theme={ceresTheme} drawnPolygons={drawnPolygons}
+      onMapCenter={setMapCenter} onTransitStatus={setTransitStatus} route={activeRoute}
+      userLocation={navSession && navProgress ? { lat: navProgress.snapped[1], lng: navProgress.snapped[0], accuracy: liveLocation?.accuracy, heading: liveLocation?.heading } : liveLocation}
+      followUser={followUser} onFollowInterrupt={() => setFollowUser(false)} navigating={Boolean(navSession)} aircraftAirports={aircraftAirports}
+      onOiGlobe={handleOiGlobe} onOiSelect={handleOiSelect} onOiHover={setOiHover} onOiFollow={setOiFollowing} oiHighlight={oiHighlight}
+    /></ErrorBoundary>
+  );
+  return consoleMode === 'analyst' ? (
+    <AnalystConsoleShell eyebrow="CERES / PUBLIC-SOURCE INTELLIGENCE" title="Operations console" subtitle="Evidence-led regional monitoring, source health and entity triage." sources={analystSources} watchlist={analystWatchlist} timeline={analystTimeline} detail={analystDetail} onRefresh={() => setDataVersion(v => v + 1)} onSourceSelect={(source) => setSelectedIntel({ eyebrow: source.kind, title: source.name, summary: source.note ?? 'Source selected for analyst review.', source: source.name, confidence: source.health === 'green' ? 'high' : source.health === 'amber' ? 'medium' : 'unassessed', freshness: source.health === 'green' ? 'current' : source.health === 'amber' ? 'delayed' : 'unknown', fields: [{ label: 'Observed records', value: source.count?.toLocaleString() ?? '—' }, { label: 'Health', value: source.health ?? 'unknown' }] })} onWatchlistSelect={(item) => setSelectedIntel({ eyebrow: 'Watchlist', title: item.label, summary: item.detail, source: 'Ceres watchlist', confidence: 'medium', freshness: 'current', tags: [item.id, 'monitoring'] })}>
+      {analystMap}
+    </AnalystConsoleShell>
+  ) : (
     <main className="fixed inset-0 w-full h-full bg-[var(--bg-void)] overflow-hidden">
 
       {/* ── SPLASH ── */}
