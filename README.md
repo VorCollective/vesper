@@ -30,13 +30,13 @@ The repository ships the Vesper global operating system interface and its 3D orb
 
 ## Overview
 
-Vesper is a standalone production-grade OSINT platform that provides situational awareness across multiple intelligence domains. Its global operating system combines the map, intelligence layers, analyst tools and four focused capabilities: social-media sentiment by region, an AI radio scanner for the visitor's own vicinity, a far wider severe-weather feed with a point forecast, and denser flight coverage over Africa. Built with Next.js 16 and MapLibre GL, every data point is rendered via WebGL for 60fps performance even with thousands of concurrent entities on-screen.
+Vesper is a standalone production-grade OSINT platform that provides situational awareness across multiple intelligence domains. Its global operating system combines the map, intelligence layers, analyst tools and four focused capabilities: social-media sentiment by region, an AI radio scanner for the visitor's own vicinity, a far wider severe-weather feed with a point forecast, and denser flight coverage across global corridors. Built with Next.js 16 and MapLibre GL, every data point is rendered via WebGL for 60fps performance even with thousands of concurrent entities on-screen.
 
 ### Key Capabilities
 
 | Domain | Data Points | Sources |
 |--------|------------|---------|
-| **Aviation** | Commercial, Private, Military, Jets — about 24 African hubs swept every cycle on top of the global feed | OpenSky Network, adsb.fi (regional) |
+| **Aviation** | Commercial, Private, Military, Jets — global OpenSky feed plus a rotating 60+ hub ADS-B network across seven regions | OpenSky Network, adsb.fi (regional) |
 | **Maritime** | 39 Global Ports, 10 Chokepoints | Static Naval Intel |
 | **CCTV** | 17,000+ Cameras | TfL, WSDOT, Caltrans, ODOT, MDOT, HK Transport Dept, Taiwan THB, NZTA, Rijkswaterstaat, [Public Webcams](#acknowledgements) + more |
 | **Seismic** | Real-time M2.5+ | USGS Earthquake API |
@@ -122,9 +122,10 @@ The nearby-device feature is a browser **BLE observatory**, not an arbitrary rad
 - **Official severe-weather warnings** from 42 CAP feeds — all of Europe through MeteoAlarm, plus Australia, Hong Kong, Iceland, the US and GDACS — merged with NASA EONET, deduplicated and expiry-filtered
 - **Right-click anywhere** on the map for the region dossier; its *Forecast here* card shows current conditions, wind and gusts on the Beaufort scale, air quality, a 24-hour temperature and rain-probability strip, and the next seven days (Open-Meteo, no key)
 
-### Flights over Africa
-- The global OpenSky snapshot carries only a few hundred aircraft over the whole continent, so Vesper sweeps **24 African hubs** (Lagos, Nairobi, Addis, Kinshasa, Dakar, Casablanca, Kigali, Zanzibar and more) six at a time through adsb.fi's regional feed every cycle, paced to stay within its budget
-- About 60 more African airports resolve flight-to-airport matches, and the API reports how many aircraft are over Africa (`coverage.africa`)
+### Global flight coverage
+- The global OpenSky snapshot is supplemented by a paced rotating catalogue of **60+ hubs** spanning Africa, North and South America, Europe, the Middle East, South Asia, East Asia, Southeast Asia and Oceania
+- Eight hubs are queried per cycle through adsb.fi's regional feed, with hex-level deduplication and request pacing to stay within community-provider budgets
+- The API reports descriptive per-region counts (`coverage.africa`, `coverage.north_america`, `coverage.europe`, `coverage.middle_east`, `coverage.asia_pacific`, `coverage.oceania`, and `coverage.total`); these are live provider observations, not claims of complete surveillance
 
 ### OI — a prediction engine (bring your own key)
 **OI Assist**: talk to the map (press O). Ask in words, typed or spoken, and OI flies you there, switches the layers on, finds what is live (flights, military aircraft, ships, quakes, fires, weather, news, cameras, satellites), marks it on the globe in cyan with the area it searched, lists it in cards you can click through, reads the markets, opens panels and starts forecasts, all on your own model key.

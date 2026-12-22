@@ -39,8 +39,9 @@ const REGIONS = [
   // Australia
   { lat:-25.0,  lon: 133.0 }, // Central Australia
   { lat:-33.0,  lon: 151.0 }, // Eastern Australia (Sydney)
-  // Africa — VESPER expanded this from two points to a grid over every major
-  // hub, because the continent was the emptiest part of the map.
+  // Supplemental global coverage — the authenticated/anonymous OpenSky snapshot
+  // remains the backbone; this rotating ADS-B network fills receiver gaps around
+  // major corridors worldwide without hammering community endpoints.
   { lat:  0.0,  lon:  20.0 }, // Central Africa (Congo basin)
   { lat:-26.0,  lon:  28.0 }, // South Africa (JNB)
   { lat:-33.9,  lon:  18.6 }, // Cape Town
@@ -64,16 +65,14 @@ const REGIONS = [
   { lat:-23.0,  lon: -46.0 }, // São Paulo / Rio
 ];
 
-/* ── VESPER — Africa coverage pass ──
-   OpenSky's community receivers are thin over most of the continent (live
-   check: ~217 of 11,241 global states were over Africa), while adsb.fi's
-   network had far more over Kenya alone. So on top of the global snapshot,
-   every cycle sweeps a few African hubs on adsb.fi's regional endpoint and
-   merges whatever it returns. The list rotates, so a full pass over every
-   hub completes every few cycles (~8 min at 6 hubs per 90 s cycle), and the
-   per-request meter is never hammered with the whole continent at once.
-   Duplicates against OpenSky are dropped by hex in ingestAc(). */
-const AFRICA_HUBS: { name: string; lat: number; lon: number }[] = [
+/* ── VESPER — global supplemental coverage pass ──
+   OpenSky remains the worldwide backbone. Its receiver density varies by
+   corridor, so a paced rotating catalogue supplements the snapshot around
+   major hubs across Africa, the Americas, Europe, the Middle East, Asia and
+   Oceania. The list rotates and only eight hubs are queried per cycle, keeping
+   community ADS-B endpoints below their soft request budget. Duplicates
+   against OpenSky are dropped by hex in ingestAc(). */
+const REGIONAL_HUBS: { name: string; lat: number; lon: number }[] = [
   { name: 'Lagos', lat: 6.58, lon: 3.32 },
   { name: 'Accra', lat: 5.6, lon: -0.19 },
   { name: 'Abidjan', lat: 5.26, lon: -3.93 },
@@ -98,25 +97,48 @@ const AFRICA_HUBS: { name: string; lat: number; lon: number }[] = [
   { name: 'Kigali', lat: -1.97, lon: 30.14 },
   { name: 'Dar es Salaam', lat: -6.88, lon: 39.2 },
   { name: 'Mauritius', lat: -20.43, lon: 57.68 },
+  // North and South America
+  { name: 'New York', lat: 40.64, lon: -73.78 }, { name: 'Chicago', lat: 41.98, lon: -87.90 },
+  { name: 'Atlanta', lat: 33.64, lon: -84.43 }, { name: 'Dallas', lat: 32.90, lon: -97.04 },
+  { name: 'Los Angeles', lat: 33.94, lon: -118.41 }, { name: 'Mexico City', lat: 19.44, lon: -99.07 },
+  { name: 'Toronto', lat: 43.68, lon: -79.62 }, { name: 'Vancouver', lat: 49.19, lon: -123.18 },
+  { name: 'Sao Paulo', lat: -23.43, lon: -46.47 }, { name: 'Bogota', lat: 4.70, lon: -74.15 },
+  { name: 'Santiago', lat: -33.39, lon: -70.79 }, { name: 'Buenos Aires', lat: -34.82, lon: -58.54 },
+  // Europe and the North Atlantic
+  { name: 'Amsterdam', lat: 52.31, lon: 4.77 }, { name: 'Frankfurt', lat: 50.04, lon: 8.56 },
+  { name: 'Paris', lat: 49.01, lon: 2.55 }, { name: 'Madrid', lat: 40.47, lon: -3.57 },
+  { name: 'London', lat: 51.47, lon: -0.45 }, { name: 'Istanbul', lat: 41.26, lon: 28.74 },
+  { name: 'Moscow', lat: 55.97, lon: 37.41 }, { name: 'Reykjavik', lat: 63.99, lon: -22.61 },
+  // Middle East and South Asia
+  { name: 'Dubai', lat: 25.25, lon: 55.36 }, { name: 'Doha', lat: 25.27, lon: 51.61 },
+  { name: 'Riyadh', lat: 24.96, lon: 46.70 }, { name: 'Mumbai', lat: 19.09, lon: 72.87 },
+  { name: 'Delhi', lat: 28.56, lon: 77.10 }, { name: 'Colombo', lat: 7.18, lon: 79.88 },
+  // East Asia, Southeast Asia and Oceania
+  { name: 'Beijing', lat: 40.08, lon: 116.58 }, { name: 'Shanghai', lat: 31.14, lon: 121.81 },
+  { name: 'Tokyo', lat: 35.55, lon: 139.78 }, { name: 'Seoul', lat: 37.46, lon: 126.44 },
+  { name: 'Hong Kong', lat: 22.31, lon: 113.92 }, { name: 'Singapore', lat: 1.36, lon: 103.99 },
+  { name: 'Bangkok', lat: 13.69, lon: 100.75 }, { name: 'Jakarta', lat: -6.13, lon: 106.66 },
+  { name: 'Sydney', lat: -33.95, lon: 151.18 }, { name: 'Melbourne', lat: -37.67, lon: 144.84 },
+  { name: 'Auckland', lat: -37.01, lon: 174.79 }, { name: 'Perth', lat: -31.94, lon: 115.97 },
 ];
-const AFRICA_HUBS_PER_CYCLE = 6;
-let africaCursor = 0;
+const REGIONAL_HUBS_PER_CYCLE = 8;
+let regionalCursor = 0;
 
-function nextAfricaHubs(): typeof AFRICA_HUBS {
+function nextRegionalHubs(): typeof REGIONAL_HUBS {
   const out = [];
-  for (let i = 0; i < AFRICA_HUBS_PER_CYCLE; i++) {
-    out.push(AFRICA_HUBS[(africaCursor + i) % AFRICA_HUBS.length]);
+  for (let i = 0; i < REGIONAL_HUBS_PER_CYCLE; i++) {
+    out.push(REGIONAL_HUBS[(regionalCursor + i) % REGIONAL_HUBS.length]);
   }
-  africaCursor = (africaCursor + AFRICA_HUBS_PER_CYCLE) % AFRICA_HUBS.length;
+  regionalCursor = (regionalCursor + REGIONAL_HUBS_PER_CYCLE) % REGIONAL_HUBS.length;
   return out;
 }
 
-async function sweepAfrica(): Promise<{ raw: any[]; hubs: number }> {
-  const hubs = nextAfricaHubs();
+async function sweepRegional(): Promise<{ raw: any[]; hubs: number }> {
+  const hubs = nextRegionalHubs();
   const raw: any[] = [];
   for (const h of hubs) {
-    // 8 s per hub keeps the worst case of a full pass (~54 s) inside the
-    // route's 60 s maxDuration.
+    // The global rotation stays paced below the community feed soft limit; a full
+    // pass completes over several requests instead of concentrating on one continent.
     const got = await fetchAdsbFiRegion(h.lat, h.lon, 8000);
     raw.push(...got);
     await new Promise(r => setTimeout(r, ADSBFI_GAP_MS));
@@ -417,10 +439,10 @@ export async function GET() {
       ? { signal: AbortSignal.timeout(30000), headers: { Authorization: `Bearer ${token}` } }
       : { signal: AbortSignal.timeout(30000) };
 
-    const [milRes, africaSweep, osRes] = await Promise.allSettled([
+    const [milRes, regionalSweep, osRes] = await Promise.allSettled([
       stealthFetch(`${ADSBFI_BASE}/mil`, { signal: AbortSignal.timeout(15000) }),
-      // VESPER: the Africa hub pass runs alongside the global sources.
-      sweepAfrica(),
+      // VESPER: the rotating global supplemental pass runs alongside global sources.
+      sweepRegional(),
       skipOpenSky
         ? Promise.reject(new Error('OpenSky in cooldown'))
         // extended=1 appends the ADS-B emitter category as an 18th field. Without
@@ -446,13 +468,13 @@ export async function GET() {
     }
     const milCount = allRaw.length;
 
-    // VESPER: merge the Africa hub pass. Aircraft already in the global
+    // VESPER: merge the rotating global supplemental pass. Aircraft already in the global
     // snapshot or the military feed are skipped by hex.
-    const africaRaw = africaSweep.status === 'fulfilled' ? africaSweep.value.raw : [];
-    if (africaSweep.status === 'rejected') console.warn('[VESPER] Africa sweep failed:', africaSweep.reason);
-    const africaBefore = allRaw.length;
-    ingestAc(africaRaw, allRaw, seenHex);
-    const africaCount = allRaw.length - africaBefore;
+    const regionalRaw = regionalSweep.status === 'fulfilled' ? regionalSweep.value.raw : [];
+    if (regionalSweep.status === 'rejected') console.warn('[VESPER] global regional sweep failed:', regionalSweep.reason);
+    const regionalBefore = allRaw.length;
+    ingestAc(regionalRaw, allRaw, seenHex);
+    const regionalCount = allRaw.length - regionalBefore;
 
     // Refresh the OpenSky snapshot when one was due; otherwise the existing one
     // carries over untouched.
@@ -492,7 +514,7 @@ export async function GET() {
     ingestAc(osSnapshot, allRaw, seenHex);
     const openSkyWorked = osSnapshot.length > 0;
 
-    // ── Phase 3: Regional sweep — last resort only ────────────────────────────
+    // ── Phase 3: Global regional fallback — last resort only ───────────────────
     // Runs only when there is no OpenSky snapshot at all, never as the steady
     // state. adsb.fi's geographic endpoint is metered far more tightly than its
     // /mil feed and answers 200 with an empty ac[] once that budget is spent
@@ -554,18 +576,14 @@ export async function GET() {
       // is visible in the payload rather than silently emptying the map.
       providers: {
         adsbfi_mil:      milCount,
-        adsbfi_regional: openSkyWorked ? 0 : allRaw.length - milCount - africaCount,
-        adsbfi_africa:   africaCount,
+        adsbfi_regional: regionalCount,
+        adsbfi_supplemental: regionalCount,
         opensky:         osSnapshot.length,
         opensky_auth:    hasOpenSkyCreds(),
         opensky_age_s:   osSnapshotTime ? Math.round((Date.now() - osSnapshotTime) / 1000) : null,
       },
-      // How much of the feed sits over Africa: the number VESPER's coverage
-      // work exists to move.
-      coverage: {
-        africa: allRaw.filter(a => isOverAfrica(a.lat, a.lon)).length,
-        total:  allRaw.length,
-      },
+      // Coverage counts are descriptive, not claims of complete surveillance.
+      coverage: coverageByRegion(allRaw),
       timestamp:          new Date().toISOString(),
     };
   })();
@@ -592,6 +610,25 @@ export async function GET() {
     }
     return NextResponse.json({ error: 'Failed to fetch flight data' }, { status: 500 });
   }
+}
+
+
+function coverageByRegion(records: any[]) {
+  const zones: Record<string, (lat: number, lon: number) => boolean> = {
+    africa: isOverAfrica,
+    north_america: (lat, lon) => lat >= 5 && lat <= 72 && lon >= -170 && lon <= -20,
+    south_america: (lat, lon) => lat >= -56 && lat < 15 && lon >= -90 && lon <= -30,
+    europe: (lat, lon) => lat >= 35 && lat <= 72 && lon >= -25 && lon <= 45,
+    middle_east: (lat, lon) => lat >= 12 && lat <= 42 && lon > 25 && lon <= 65,
+    asia_pacific: (lat, lon) => lat >= -12 && lat <= 55 && lon > 65 && lon <= 180,
+    oceania: (lat, lon) => lat < -12 && lon > 105,
+  };
+  const counts: Record<string, number> = Object.fromEntries(Object.keys(zones).map(k => [k, 0]));
+  for (const record of records) {
+    if (typeof record.lat !== 'number' || typeof record.lon !== 'number') continue;
+    for (const [zone, matches] of Object.entries(zones)) if (matches(record.lat, record.lon)) counts[zone]++;
+  }
+  return { ...counts, total: records.length };
 }
 
 function aggregateJamming(points: any[], threshold: number) {
