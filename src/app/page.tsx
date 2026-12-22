@@ -212,7 +212,10 @@ export default function Dashboard() {
   }, []);
 
   const [backendStatus, setBackendStatus] = useState<'connecting' | 'connected' | 'error'>('connecting');
-  const [consoleMode, setConsoleMode] = useState<'analyst' | 'classic'>('analyst');
+  // Vesper keeps the proven Osiris global operating system as its primary
+  // experience. The analyst console remains available in the source for a
+  // later workspace toggle, but should not replace the global command view.
+  const [consoleMode, setConsoleMode] = useState<'analyst' | 'classic'>('classic');
   const [intelHealth, setIntelHealth] = useState<any>(null);
   const [africaOverview, setAfricaOverview] = useState<any>(null);
   const [selectedIntel, setSelectedIntel] = useState<IntelligenceDetail | null>(null);
@@ -435,7 +438,7 @@ export default function Dashboard() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<'layers'|'markets'|'intel'|'search'|'recon'|'remote'|'oi'|null>(null);
 
-  // ── CERES OI ── the run lives here, not in the panel, so the globe keeps
+  // ── VESPER OI ── the run lives here, not in the panel, so the globe keeps
   // drawing it while the panel is closed. State goes to the map's OI layer
   // directly rather than through a prop, so the map does not re-render per event.
   const oi = useOi();
@@ -1573,7 +1576,7 @@ export default function Dashboard() {
   const analystDetail: IntelligenceDetail = selectedIntel ?? {
     eyebrow: 'Regional operations', title: 'Africa intelligence theatre',
     summary: africaOverview?.dataPolicy ?? 'Coverage is separated into catalogue metadata and live observations. Select a source or watchlist item to inspect it.',
-    source: 'CERES Africa operations catalogue', observedAt: africaOverview?.generatedAt ?? 'Loading', confidence: 'high', freshness: africaOverview ? 'current' : 'unknown',
+    source: 'VESPER Africa operations catalogue', observedAt: africaOverview?.generatedAt ?? 'Loading', confidence: 'high', freshness: africaOverview ? 'current' : 'unknown',
     fields: [
       { label: 'Countries', value: String(africaOverview?.coverage?.countries ?? 54) },
       { label: 'Subregions', value: String(africaOverview?.coverage?.subregions ?? 5) },
@@ -1691,7 +1694,7 @@ export default function Dashboard() {
               className="absolute top-[8%] w-56 h-56 rounded-full z-[1] pointer-events-none"
               style={{ background: 'radial-gradient(circle, rgba(159,216,255,0.35) 0%, transparent 65%)' }}
             />
-{'CERES'.split('').map((letter, i) => (
+{'VESPER'.split('').map((letter, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
@@ -1988,8 +1991,8 @@ export default function Dashboard() {
             draggable={false}
           />
           <div className="flex flex-col items-start gap-0.5">
-            <h1 className="text-lg md:text-xl font-bold tracking-[0.4em] text-[#E0A43A] font-mono">CERES</h1>
-            <span className="text-[9px] md:text-[10px] font-mono tracking-[0.2em] opacity-80 uppercase text-[#E0A43A]">DWARF-PLANET INTELLIGENCE</span>
+            <h1 className="text-lg md:text-xl font-bold tracking-[0.4em] text-[#E0A43A] font-mono">VESPER</h1>
+            <span className="text-[9px] md:text-[10px] font-mono tracking-[0.2em] opacity-80 uppercase text-[#E0A43A]">GLOBAL INTELLIGENCE SYSTEM</span>
           </div>
         </div>
         <div className="flex items-center gap-3 mt-1.5 pl-[44px] min-w-0 pr-4">
@@ -2510,7 +2513,7 @@ export default function Dashboard() {
                 <div className="px-3 pb-3">
                   <div className="flex items-center justify-between mb-2">
                     <span className="hud-text text-[10px] text-[var(--text-primary)]">
-                      {mobilePanel === 'layers' ? 'LAYERS & STATS' : mobilePanel === 'markets' ? 'MARKETS & INTEL' : mobilePanel === 'intel' ? 'INTEL FEED' : mobilePanel === 'recon' ? 'CERES RECON' : mobilePanel === 'remote' ? 'WORLD REMOTE' : mobilePanel === 'oi' ? 'CERES OI' : 'SEARCH'}
+                      {mobilePanel === 'layers' ? 'LAYERS & STATS' : mobilePanel === 'markets' ? 'MARKETS & INTEL' : mobilePanel === 'intel' ? 'INTEL FEED' : mobilePanel === 'recon' ? 'VESPER RECON' : mobilePanel === 'remote' ? 'WORLD REMOTE' : mobilePanel === 'oi' ? 'VESPER OI' : 'SEARCH'}
                     </span>
                     <button onClick={() => setMobilePanel(null)} className="text-[var(--text-muted)] p-1"><X className="w-4 h-4" /></button>
                   </div>
