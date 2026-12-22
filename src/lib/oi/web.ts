@@ -1,5 +1,5 @@
 /**
- * CERES OI: the open web a forecast reads.
+ * VESPER OI: the open web a forecast reads.
  *
  * Before the world model, OI researches the question the way an analyst
  * would, from sources that can be checked:
@@ -44,7 +44,7 @@ export interface WebDeps {
   gdeltGapMs: number;
 }
 
-const UA = 'Mozilla/5.0 (compatible; CERES-OI/1.0; +https://ceres.vorcollective.dev/docs#oi)';
+const UA = 'Mozilla/5.0 (compatible; VESPER-OI/1.0; +https://vesper.vorcollective.dev/docs#oi)';
 
 /* ───────────────────────────── GDELT ───────────────────────────── */
 

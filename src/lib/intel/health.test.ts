@@ -69,10 +69,10 @@ describe('registry and aggregations', () => {
 
   it('accepts only safe, shaped provider metadata from JSON configuration', () => {
     const configs = configuredSourceConfigs({
-      CERES_INTEL_PROVIDERS: JSON.stringify([{ id: 'wx', provider: 'weather', regions: ['NA'], api_key: 'must-not-leak', confidence: 'high' }, { nope: true }]),
+      VESPER_INTEL_PROVIDERS: JSON.stringify([{ id: 'wx', provider: 'weather', regions: ['NA'], api_key: 'must-not-leak', confidence: 'high' }, { nope: true }]),
     });
     expect(configs).toEqual([{ id: 'wx', provider: 'weather', kinds: [], regions: ['NA'], observed_at: null, fetched_at: null, confidence: 'high', freshness_window_ms: undefined, health: undefined }]);
     expect(buildSourceRegistry(configs, new Date(now).toISOString()).sources[0]).not.toHaveProperty('api_key');
-    expect(configuredSourceConfigs({ CERES_INTEL_PROVIDERS: 'not-json' })).toEqual([]);
+    expect(configuredSourceConfigs({ VESPER_INTEL_PROVIDERS: 'not-json' })).toEqual([]);
   });
 });

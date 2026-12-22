@@ -4,7 +4,7 @@ import backupStyle from '@/lib/basemap/dark-matter-backup.json';
 
 const SERVER = 'http://tiles.internal:3000';
 
-function get(path: string, headers: Record<string, string> = { host: 'www.ceres.vorcollective.dev' }) {
+function get(path: string, headers: Record<string, string> = { host: 'www.vesper.vorcollective.dev' }) {
   const req = new Request(`http://localhost:3000/api/basemap/${path}`, { headers });
   return GET(req, { params: Promise.resolve({ path: path.split('/') }) });
 }
@@ -65,10 +65,10 @@ describe('GET /api/basemap with a tile server', () => {
     const res = await get('style');
     expect(res.status).toBe(200);
     const style = await res.json();
-    expect(style.sources.protomaps.tiles).toEqual(['https://www.ceres.vorcollective.dev/api/basemap/tiles/protomaps-20261125/{z}/{x}/{y}']);
+    expect(style.sources.protomaps.tiles).toEqual(['https://www.vesper.vorcollective.dev/api/basemap/tiles/protomaps-20261125/{z}/{x}/{y}']);
     expect(String((vi.mocked(fetch).mock.calls[0] as unknown[])[0])).toBe(`${SERVER}/protomaps-20261125`);
-    expect(style.sprite).toBe('https://www.ceres.vorcollective.dev/api/basemap/sprite');
-    expect(style.glyphs).toBe('https://www.ceres.vorcollective.dev/api/basemap/fonts/{fontstack}/{range}');
+    expect(style.sprite).toBe('https://www.vesper.vorcollective.dev/api/basemap/sprite');
+    expect(style.glyphs).toBe('https://www.vesper.vorcollective.dev/api/basemap/fonts/{fontstack}/{range}');
     expect(JSON.stringify(style)).not.toMatch(/@origin@|@tileset@|cartocdn/);
   });
 
@@ -105,8 +105,8 @@ describe('GET /api/basemap with a tile server', () => {
   });
 
   it('ignores forwarded host and scheme headers, which could poison the cached style', async () => {
-    const style = await (await get('style', { host: 'www.ceres.vorcollective.dev', 'x-forwarded-host': 'evil.example', 'x-forwarded-proto': 'http' })).json();
-    expect(style.sprite).toBe('https://www.ceres.vorcollective.dev/api/basemap/sprite');
+    const style = await (await get('style', { host: 'www.vesper.vorcollective.dev', 'x-forwarded-host': 'evil.example', 'x-forwarded-proto': 'http' })).json();
+    expect(style.sprite).toBe('https://www.vesper.vorcollective.dev/api/basemap/sprite');
   });
 
   it('relays a tile and lets it be cached for a year', async () => {
@@ -155,7 +155,7 @@ describe('GET /api/basemap with a tile server', () => {
     const fetchMock = vi.fn(async () => new Response('{}', { headers: { 'content-type': 'application/json' } }));
     vi.stubGlobal('fetch', fetchMock);
     expect((await get('sprite@2x.json')).status).toBe(200);
-    expect(String((fetchMock.mock.calls[0] as unknown[])[0])).toBe(`${SERVER}/sprite/ceres@2x.json`);
+    expect(String((fetchMock.mock.calls[0] as unknown[])[0])).toBe(`${SERVER}/sprite/vesper@2x.json`);
   });
 
   it('answers 502, uncached, when the tile server is down', async () => {

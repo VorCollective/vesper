@@ -1,7 +1,7 @@
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Mississippi DOT (MDOTtraffic) cameras (GENERATED).
+ * VESPER — Mississippi DOT (MDOTtraffic) cameras (GENERATED).
  *
  * Written by tools/generate-mississippi-catalogue.mjs from mdottraffic.com — do
  * not edit by hand. One camera per site; each stream_url leads to that

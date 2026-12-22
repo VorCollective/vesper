@@ -1,5 +1,5 @@
 /**
- * CERES — the basemap's tiles: from our own tile server, or CARTO's copy when it can't deliver.
+ * VESPER — the basemap's tiles: from our own tile server, or CARTO's copy when it can't deliver.
  *
  * Tiles come from /api/basemap, which relays our tile server. If that fails,
  * answers with an error, or hasn't started answering in time, the browser asks
@@ -11,7 +11,7 @@
 import type { AddProtocolAction, GetResourceResponse } from 'maplibre-gl';
 
 /** Our basemap tiles are handed to MapLibre under this scheme, so they load through basemapTileLoader. */
-export const BASEMAP_PROTOCOL = 'ceres-basemap';
+export const BASEMAP_PROTOCOL = 'vesper-basemap';
 
 /** How long our tile server has to start answering. Only the wait is limited, never the download. */
 export const PRIMARY_WAIT_MS = 5_000;

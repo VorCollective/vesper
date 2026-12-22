@@ -221,7 +221,7 @@ describe('GET /api/sentiment', () => {
     expect(fetchMock).toHaveBeenCalledTimes(MASTODON_SOURCES.length * 3 + 3);
     expect(fetchMock.mock.calls.length).toBeLessThanOrEqual(100);
     const headers = new Headers(fetchMock.mock.calls[0][1]?.headers);
-    expect(headers.get('User-Agent')).toContain('OSIRIS');
+    expect(headers.get('User-Agent')).toContain('VESPER');
     expect(fetchMock.mock.calls[0][1]?.signal).toBeDefined();
   });
 

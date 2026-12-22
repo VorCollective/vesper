@@ -5,7 +5,7 @@ import { classify, type AlertKind } from '@/lib/alert-digest';
 export type { AlertKind };
 
 /**
- * CERES — pins a Live Alerts report to the place it names.
+ * VESPER — pins a Live Alerts report to the place it names.
  *
  * The feed used to pin every report to one of fifteen country centroids, by
  * keyword. Reports name their places — "the village of Tayasir, northeast of

@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — King County and City of Kirkland traffic cameras (east of Seattle)
+ * VESPER — King County and City of Kirkland traffic cameras (east of Seattle)
  *
  * Two public ArcGIS layers, keyless. King County's has the county's own
  * cameras on its arterials from Woodinville to Maple Valley, about 60, stills
@@ -12,7 +12,7 @@ import type { CctvCamera } from './types';
  * neighbours' cameras, so only each agency's own picture server is accepted.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const COUNTY_URL = 'https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/TRAFFICCAMERA_POINT_2029/FeatureServer/0/query'
   + '?where=CurrentStatus%3D%27Active%27+AND+Live%3D1&outFields=TrafficCameraID,Location,ImageURL&outSR=4326&f=json';
 export const KIRKLAND_URL = 'https://services2.arcgis.com/loGMwowmR0OPlOQb/arcgis/rest/services/TRN_TrafficCams_10032022/FeatureServer/0/query'
@@ -82,13 +82,13 @@ async function load(url: string, map: (f: KingCameraFeature) => CctvCamera | nul
 export const fetchKingCountyCameras = cachedSource('king-county', async (): Promise<CctvCamera[]> => {
   /* Either layer can fail on its own; the other still loads. */
   const loaded = await Promise.allSettled([load(COUNTY_URL, mapCountyCamera), load(KIRKLAND_URL, mapKirklandCamera)]);
-  for (const r of loaded) if (r.status === 'rejected') console.warn('[CERES]', r.reason instanceof Error ? r.reason.message : r.reason);
+  for (const r of loaded) if (r.status === 'rejected') console.warn('[VESPER]', r.reason instanceof Error ? r.reason.message : r.reason);
   const seen = new Set<string>();
   const listed = loaded
     .flatMap(r => (r.status === 'fulfilled' ? r.value : []))
     .filter(c => !seen.has(c.id) && !!seen.add(c.id));
   if (!listed.length) throw new Error('King County cameras: neither layer answered');
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS, { cards: CARD_BYTES });
-  console.log(`[CERES] King County and Kirkland cameras: ${cams.length} of ${listed.length}`);
+  console.log(`[VESPER] King County and Kirkland cameras: ${cams.length} of ${listed.length}`);
   return cams;
 });

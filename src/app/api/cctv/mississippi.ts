@@ -2,7 +2,7 @@ import { MISSISSIPPI_CAMERAS } from './mississippi.generated';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Mississippi DOT cameras (MDOTtraffic): about 440 sites across the
+ * VESPER — Mississippi DOT cameras (MDOTtraffic): about 440 sites across the
  * state, each playing its live 1280×720 HLS stream.
  *
  * mdottraffic.com names a site's streams only in that site's own map bubble,

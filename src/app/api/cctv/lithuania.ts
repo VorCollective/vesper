@@ -3,7 +3,7 @@ import { stealthFetch } from '@/lib/stealthFetch';
 import { cachedSource } from '@/lib/sourceCache';
 
 /**
- * CERES — Lithuania CCTV Cameras (Via Lietuva / eismoinfo.lt)
+ * VESPER — Lithuania CCTV Cameras (Via Lietuva / eismoinfo.lt)
  * Sources: https://eismoinfo.lt/eismoinfo-backend/layer-static-features/VKR?lks=false
  *          https://eismoinfo.lt/eismoinfo-backend/camera-info-table
  * ~300 national-road cameras — NO API KEY NEEDED.
@@ -158,7 +158,7 @@ async function loadLithuaniaCameras(): Promise<CctvCamera[]> {
   ]);
 
   const cams = parseLithuania(features, table);
-  console.log(`[CERES] Lithuania cameras — Via Lietuva: ${cams.length}`);
+  console.log(`[VESPER] Lithuania cameras — Via Lietuva: ${cams.length}`);
   return cams;
 }
 

@@ -52,7 +52,7 @@ async function fetchPointForecast(lat: number, lng: number): Promise<PointForeca
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,uv_index_max',
   });
   const airQuery = new URLSearchParams({ latitude: String(lat), longitude: String(lng), timezone: 'auto', current: 'european_aqi,us_aqi,pm2_5,pm10' });
-  const options: RequestInit = { headers: { Accept: 'application/json', 'User-Agent': 'CERES Weather Point Forecast' }, signal: AbortSignal.timeout(8000), cache: 'no-store' };
+  const options: RequestInit = { headers: { Accept: 'application/json', 'User-Agent': 'VESPER Weather Point Forecast' }, signal: AbortSignal.timeout(8000), cache: 'no-store' };
   const [weather, air] = await Promise.all([
     fetch(`https://api.open-meteo.com/v1/forecast?${query}`, options),
     fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${airQuery}`, options).catch(() => null),

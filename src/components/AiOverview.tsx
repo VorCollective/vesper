@@ -6,7 +6,7 @@ import { Sparkles, Loader2, RefreshCw, X, Activity, ArrowLeftRight, CircleDot } 
 import { BLOCS, BLOC_ORDER, timeAgo, type AlertBrief, type AlertThread } from '@/lib/alert-digest';
 
 /**
- * CERES — One-Click AI Overview
+ * VESPER — One-Click AI Overview
  * Drop-in button that generates an intelligence read-out for whatever
  * data payload it's handed. Posts to /api/ai/overview, which works with
  * or without a Gemini key (heuristic analyst fallback), so it always
@@ -200,7 +200,7 @@ export default function AiOverview({
       >
         {loading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
         {loading ? 'ANALYZING…' : open ? 'HIDE AI OVERVIEW' : 'AI OVERVIEW'}
-        {stale && !loading && <span className="ml-1 w-1.5 h-1.5 rounded-full animate-ceres-pulse" style={{ background: accent }} title="The feed has changed since this read-out" />}
+        {stale && !loading && <span className="ml-1 w-1.5 h-1.5 rounded-full animate-vesper-pulse" style={{ background: accent }} title="The feed has changed since this read-out" />}
       </button>
 
       <AnimatePresence initial={false}>
@@ -219,7 +219,7 @@ export default function AiOverview({
               {/* Header row */}
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-mono tracking-widest text-[9px]" style={{ color: accent }}>
-                  {result ? `CERES ${result.generatedBy === 'gemini' ? 'AI' : 'ANALYST'}` : 'CERES ANALYST'}
+                  {result ? `VESPER ${result.generatedBy === 'gemini' ? 'AI' : 'ANALYST'}` : 'VESPER ANALYST'}
                   {result && <span className="text-[var(--text-muted)]"> · {timeAgo(result.generatedAt).toUpperCase()}</span>}
                 </span>
                 <div className="flex items-center gap-2">

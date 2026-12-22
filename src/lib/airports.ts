@@ -1,5 +1,5 @@
 /**
- * CERES — Airport Database with Dynamic Fallback
+ * VESPER — Airport Database with Dynamic Fallback
  * ~350 hardcoded airports + dynamic lookup cache for unknowns.
  * Uses ADSBDB airport API as fallback for codes not in our local DB.
  */
@@ -350,7 +350,7 @@ const RAW: [string, string, string, string, string, number, number][] = [
   ['WDH','FYWH','Hosea Kutako','Windhoek','NA',-22.4799,17.4709],
   ['TNR','FMMI','Ivato','Antananarivo','MG',-18.7969,47.4789],
   ['MRU','FIMP','Sir Seewoosagur Ramgoolam','Mauritius','MU',-20.4302,57.6836],
-  /* CERES — Africa coverage expansion. The flights route's Africa pass sweeps
+  /* VESPER — Africa coverage expansion. The flights route's Africa pass sweeps
      around these hubs, so an aircraft leaving any of them resolves to its
      origin and destination the way a European one does. */
   // West Africa

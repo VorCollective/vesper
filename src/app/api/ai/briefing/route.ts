@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- *  CERES — AI Intelligence Briefing Endpoint
+ *  VESPER — AI Intelligence Briefing Endpoint
  *  POST /api/ai/briefing
  *  Generates structured threat briefings via Gemini
  * ═══════════════════════════════════════════════════════════════
@@ -203,7 +203,7 @@ export async function POST(
       );
     }
 
-    console.error('[CERES AI] Briefing error:', message);
+    console.error('[VESPER AI] Briefing error:', message);
     return NextResponse.json(
       { error: 'Briefing generation failed. Please try again.', code: 'BRIEFING_FAILED' },
       { status: 500 }

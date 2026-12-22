@@ -1,8 +1,8 @@
 {
  "version": 8,
- "name": "CERES Dark Matter",
+ "name": "VESPER Dark Matter",
  "metadata": {
-  "ceres:about": "CARTO Dark Matter (Protomaps schema), hosted as a copy as CARTO allows (github.com/CartoDB/basemap-styles). Tiles: Protomaps OpenStreetMap build. Fonts: Montserrat, Open Sans, Noto (SIL OFL / Apache 2.0)."
+  "vesper:about": "CARTO Dark Matter (Protomaps schema), hosted as a copy as CARTO allows (github.com/CartoDB/basemap-styles). Tiles: Protomaps OpenStreetMap build. Fonts: Montserrat, Open Sans, Noto (SIL OFL / Apache 2.0)."
  },
  "sources": {
   "protomaps": {

@@ -1,5 +1,5 @@
 /**
- * CERES — SANRAL i-traffic camera names (GENERATED).
+ * VESPER — SANRAL i-traffic camera names (GENERATED).
  *
  * Written by tools/generate-south-africa-catalogue.mjs from i-traffic.co.za —
  * do not edit by hand. Keyed by the camera's id in map/mapIcons/Cameras; each

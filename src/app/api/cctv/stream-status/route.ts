@@ -25,7 +25,7 @@ export async function GET(req: Request) {
     const res = await safeFetch(url, {
       signal: AbortSignal.timeout(8000),
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; CERES/1.0; +https://github.com/VorCollective/ceres)',
+        'User-Agent': 'Mozilla/5.0 (compatible; VESPER/1.0; +https://github.com/VorCollective/vesper)',
         Accept: 'text/html,application/xhtml+xml',
       },
     });

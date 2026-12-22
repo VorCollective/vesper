@@ -4,7 +4,7 @@ import { cancelRun, startRun, waitForEnd, type StartInput } from '@/lib/oi/runs'
 import { createDemoChat } from '@/lib/oi/demo';
 import type { ChatFn } from '@/lib/oi/providers';
 
-const streams = () => (globalThis as unknown as { __ceresOiStreams?: Map<string, number> }).__ceresOiStreams;
+const streams = () => (globalThis as unknown as { __vesperOiStreams?: Map<string, number> }).__vesperOiStreams;
 
 const input = (ip: string): StartInput => ({
   question: 'Will the envoys sign a deal by year end?', seed: '', depth: 'quick', useFeeds: false,

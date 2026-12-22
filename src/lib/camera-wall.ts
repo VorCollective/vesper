@@ -1,5 +1,5 @@
 /**
- * CERES camera wall: up to eight cameras open side by side.
+ * VESPER camera wall: up to eight cameras open side by side.
  *
  * Clicking a camera on the map adds it to the wall. Once eight are open a
  * ninth is refused until one is closed, so a watch the reader started is never

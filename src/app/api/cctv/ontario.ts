@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
 
 /**
- * CERES — Ontario CCTV Cameras (MTO / 511on.ca)
+ * VESPER — Ontario CCTV Cameras (MTO / 511on.ca)
  * Source: https://511on.ca — the same IBI 511 stack Florida and Arizona run
  * ~925 cameras province-wide — NO API KEY NEEDED.
  *

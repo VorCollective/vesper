@@ -3,7 +3,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Puerto Rico's highway cameras (Autoridad de Carreteras y
+ * VESPER — Puerto Rico's highway cameras (Autoridad de Carreteras y
  * Transportación, the territory's highway authority under the DTOP).
  *
  * The authority's Intelligent Transportation Systems site maps its cameras
@@ -18,7 +18,7 @@ import type { CctvCamera } from './types';
  * node:https with its lenient header parser, and are capped in size and time.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 const SITE = 'https://its.act.pr.gov';
 export const LIST_URL = `${SITE}/en/Default.aspx/GetCctv`;
 /** An hour without a new picture means the camera has stopped. */
@@ -121,7 +121,7 @@ export async function loadPuertoRicoCameras(http: Send = send, now = Date.now())
   };
   await Promise.all(Array.from({ length: Math.min(CHECKS_AT_ONCE, listed.length) }, worker));
   const cams = listed.filter((_, i) => keep[i]);
-  console.log(`[CERES] ACT Puerto Rico cameras: ${cams.length} current of ${listed.length}`);
+  console.log(`[VESPER] ACT Puerto Rico cameras: ${cams.length} current of ${listed.length}`);
   return cams;
 }
 

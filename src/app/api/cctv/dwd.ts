@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Germany's weather-service cameras (Deutscher Wetterdienst)
+ * VESPER — Germany's weather-service cameras (Deutscher Wetterdienst)
  *
  * The nine cameras the national weather service publishes as open data,
  * opendata.dwd.de/weather/webcam, keyless (CC BY 4.0, source named): one
@@ -41,6 +41,6 @@ export const DWD_CAMERAS: CctvCamera[] = CAMERAS.map(([folder, lat, lng, name, c
 
 export const fetchDwdCameras = cachedSource('dwd', async (): Promise<CctvCamera[]> => {
   const cams = await currentOnly(DWD_CAMERAS);
-  console.log(`[CERES] Germany weather cameras — DWD: ${cams.length} current of ${DWD_CAMERAS.length}`);
+  console.log(`[VESPER] Germany weather cameras — DWD: ${cams.length} current of ${DWD_CAMERAS.length}`);
   return cams;
 });

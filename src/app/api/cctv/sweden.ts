@@ -3,7 +3,7 @@ import { createPool } from '@/lib/fetch-pool';
 import { extractYouTubeId, youtubeEmbedUrl } from '@/lib/youtube';
 
 /**
- * CERES — Sweden CCTV. Two keyless sources:
+ * VESPER — Sweden CCTV. Two keyless sources:
  *
  *  • Trafikverket road cameras (~840), listed county by county by Kolla
  *    Trafiken (https://www.kollatrafiken.se/vagkameror). The list is theirs;
@@ -21,7 +21,7 @@ import { extractYouTubeId, youtubeEmbedUrl } from '@/lib/youtube';
  * against the one host it must belong to before it can reach a browser.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 const KOLLA = 'https://www.kollatrafiken.se';
 const TRAFIKVERKET_IMAGE_HOST = 'api.trafikinfo.trafikverket.se';
 const CAMSTREAMER = 'https://camstreamer.com';

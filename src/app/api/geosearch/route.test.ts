@@ -13,7 +13,7 @@ vi.mock('@/lib/geocoder', () => ({
 
 import { GET } from './route';
 
-const ask = (query: string) => GET(new Request(`https://ceres.test/api/geosearch?${query}`));
+const ask = (query: string) => GET(new Request(`https://vesper.test/api/geosearch?${query}`));
 const city = (name: string, lng: number, lat: number) =>
   ({ geometry: { coordinates: [lng, lat] }, properties: { name, country: 'Ukraine', osm_key: 'place', osm_value: 'city' } });
 

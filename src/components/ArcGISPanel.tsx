@@ -28,7 +28,7 @@ import LidarPanel from '@/components/lidar/LidarPanel';
 import { useLidar, setTab } from '@/lib/lidar/store';
 
 /* ═══════════════════════════════════════════════════════════════
-   ArcGIS Search & Import Panel — CERES OSINT Dashboard
+   ArcGIS Search & Import Panel — VESPER OSINT Dashboard
    Premium dark-ops glassmorphism aesthetic
    ═══════════════════════════════════════════════════════════════ */
 

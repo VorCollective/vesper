@@ -4,7 +4,7 @@ import type { LiveFix } from '@/lib/aircraft-live';
 export const dynamic = 'force-dynamic';
 
 /**
- * CERES — one aircraft's latest position.
+ * VESPER — one aircraft's latest position.
  *
  * The flights layer is a snapshot taken every few minutes; this answers for a
  * single aircraft the operator has selected, so its card can follow it live.
@@ -23,7 +23,7 @@ const RATE_PER_S = 3;
 const BURST = 6;
 /** adsb.fi soft-throttles above about one request a second (it answers with an empty list). */
 const ADSBFI_GAP_MS = 1_100;
-const UA = 'CERES/1.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/1.0 (+https://vesper.vorcollective.dev)';
 
 const cache = new Map<string, { at: number; fix: LiveFix | null }>();
 const inflight = new Map<string, Promise<LiveFix | null>>();

@@ -123,7 +123,7 @@ export function regionalCoverage(sources: readonly SourceStatus[]): RegionalCove
 
 /** Parse only the documented, non-secret provider metadata environment variable. */
 export function configuredSourceConfigs(env: Record<string, string | undefined> = process.env): SourceConfig[] {
-  const raw = (env.CERES_INTEL_PROVIDERS ?? env.INTEL_PROVIDERS ?? '').trim();
+  const raw = (env.VESPER_INTEL_PROVIDERS ?? env.INTEL_PROVIDERS ?? '').trim();
   if (!raw) return [];
   try {
     const parsed: unknown = JSON.parse(raw);

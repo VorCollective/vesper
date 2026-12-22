@@ -3,7 +3,7 @@ import { playingOnly } from './playing';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Chungju traffic cameras (Chungju City Traffic Information Center,
+ * VESPER — Chungju traffic cameras (Chungju City Traffic Information Center,
  * its.chungju.go.kr)
  *
  * The list the city's traffic map reads, keyless: about 55 cameras at its
@@ -15,7 +15,7 @@ import type { CctvCamera } from './types';
  * ./playing) and the cameras that answer are kept, every REFRESH_MS.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const LIST_URL = 'https://its.chungju.go.kr/common/getCctvCtlr.do';
 const REFRESH_MS = 2 * 60 * 60_000;
 /** The only place a stream may point. Its file name is the camera's own id. */
@@ -68,6 +68,6 @@ export const fetchChungjuCameras = cachedSource('chungju', async (): Promise<Cct
     .map(mapChungjuCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
   const cams = await playingOnly(listed, 4);
-  console.log(`[CERES] Chungju cameras: ${cams.length} (${listed.length - cams.length} not playing)`);
+  console.log(`[VESPER] Chungju cameras: ${cams.length} (${listed.length - cams.length} not playing)`);
   return cams;
 }, REFRESH_MS);

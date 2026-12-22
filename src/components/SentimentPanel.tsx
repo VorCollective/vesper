@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * CERES — Social Sentiment panel.
+ * VESPER — Social Sentiment panel.
  *
  * Reads the `sentiment_*` buckets the page loads from /api/sentiment and shows
  * the world's mood three ways: one gauge for the global score, a ranked list of
@@ -110,17 +110,17 @@ function Gauge({ score }: { score: number }) {
   return (
     <svg viewBox="0 0 120 68" className="w-32 h-[72px]" aria-hidden>
       <defs>
-        <linearGradient id="ceres-sent-grad" x1="0" x2="1" y1="0" y2="0">
+        <linearGradient id="vesper-sent-grad" x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor="#FF4F6D" />
           <stop offset="0.5" stopColor="#C9BFAF" />
           <stop offset="1" stopColor="#5FE0B0" />
         </linearGradient>
       </defs>
-      <path d="M14 60 A46 46 0 0 1 106 60" fill="none" stroke="url(#ceres-sent-grad)" strokeOpacity="0.28" strokeWidth="8" strokeLinecap="round" />
+      <path d="M14 60 A46 46 0 0 1 106 60" fill="none" stroke="url(#vesper-sent-grad)" strokeOpacity="0.28" strokeWidth="8" strokeLinecap="round" />
       <path
         d="M14 60 A46 46 0 0 1 106 60"
         fill="none"
-        stroke="url(#ceres-sent-grad)"
+        stroke="url(#vesper-sent-grad)"
         strokeWidth="8"
         strokeLinecap="round"
         strokeDasharray={`${frac * len} ${len}`}

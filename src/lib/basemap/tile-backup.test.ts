@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { BASEMAP_PROTOCOL, CARTO_BACKUP_TILES, basemapRequestUrl, basemapTileLoader, cartoBackupUrl } from './tile-backup';
 
-const ORIGIN = 'https://www.ceres.vorcollective.dev';
+const ORIGIN = 'https://www.vesper.vorcollective.dev';
 const PATH = '/api/basemap/tiles/protomaps-20261125/12/2046/1362';
 const BACKUP = `/api/proxy-tiles?url=${encodeURIComponent(`${CARTO_BACKUP_TILES}/12/2046/1362.mvt`)}`;
 

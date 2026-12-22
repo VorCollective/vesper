@@ -8,7 +8,7 @@ import {
 export const metadata: Metadata = {
   title: 'Privacy',
   description:
-    'Privacy at CERES, in plain words: no accounts, no tracking, your settings on your device, and exactly which services hear from us when you use a feature.',
+    'Privacy at VESPER, in plain words: no accounts, no tracking, your settings on your device, and exactly which services hear from us when you use a feature.',
   alternates: { canonical: '/privacy' },
 };
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  * src/app/api/ai/*, src/app/api/oi/*, src/lib/oi/* (client, service, web,
  * newsroom, markets), src/lib/sanctions.ts, src/lib/sherlock.ts,
  * src/lib/chainIntel.ts, src/app/page.tsx (IP location, storage),
- * src/components/CeresMap.tsx (base map, satellite), src/app/globals.css
+ * src/components/VesperMap.tsx (base map, satellite), src/app/globals.css
  * (fonts), src/components/LiveAlerts.tsx, src/lib/live-clouds.ts,
  * src/lib/donbot.ts, src/components/oi/assist/voice.ts, the CCTV sources, and
  * every localStorage and sessionStorage key in src/.
@@ -110,14 +110,14 @@ export default function PrivacyPage() {
     <main className="docs-root min-h-screen bg-[var(--bg-primary)] px-5 py-14 text-[var(--text-primary)] sm:px-6">
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] hover:text-[var(--cyan-primary)]">
-          ← CERES
+          ← VESPER
         </Link>
 
         <header className="mt-8">
           <p className="font-mono text-[11px] tracking-[0.25em] text-[var(--gold-primary)]">PRIVACY</p>
           <h1 className="mt-2 text-3xl font-bold tracking-wide sm:text-4xl">Privacy, in plain words</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--text-muted)]">
-            CERES is a window onto public information: flights, ships, cameras, news, markets and more, gathered onto
+            VESPER is a window onto public information: flights, ships, cameras, news, markets and more, gathered onto
             one map. We built it so you can use it without telling us who you are. This page says what that means in
             practice, and, where a feature needs to ask another service for something, exactly which one.
           </p>
@@ -158,22 +158,22 @@ export default function PrivacyPage() {
         </Section>
 
         <Section id="services" title="When we reach out to other services"
-          intro="CERES does not keep a database of intelligence of its own: it asks public services in real time. Here is what that involves, by what you are doing. Each service treats what it receives under its own privacy policy.">
+          intro="VESPER does not keep a database of intelligence of its own: it asks public services in real time. Here is what that involves, by what you are doing. Each service treats what it receives under its own privacy policy.">
           <div className="flex flex-col gap-3">
             <Flow icon={<MapIcon className="h-4 w-4" />} title="Opening the map"
               summary={<>
                 So the map can open over your part of the world, our server asks an IP location service roughly where your
                 connection is. It is a city-level guess, it is not stored, and if it cannot tell, the map opens on a
-                well-covered city instead. The map’s tiles come from CERES’s own map server, or from OpenFreeMap when
+                well-covered city instead. The map’s tiles come from VESPER’s own map server, or from OpenFreeMap when
                 ours cannot be reached; the satellite view when you switch to it, and the typefaces, load from the services
                 that draw them, as with any website that shows a map.
               </>}
               services={[
                 { name: 'ipapi.co, then freeipapi.com, then ip-api.com', what: 'your connection’s IP address, asked from our server, to place the map' },
                 { name: 'Esri (server.arcgisonline.com)', what: 'satellite imagery, only when you switch to the satellite view' },
-                { name: 'OpenFreeMap (tiles.openfreemap.org)', what: 'map tiles, label lettering and the city dot, asked from your browser, only when CERES’s own map server cannot be reached' },
-                { name: 'Wikipedia and Wikidata (en.wikipedia.org, www.wikidata.org)', what: 'what you type in the place search, asked from your browser, only when our own place search server cannot answer. The place under your cursor or that you right-click is named from a list built into CERES, and nothing is sent for it' },
-                { name: 'ceres.vorcollective.dev', what: 'on a copy of CERES that runs no place search server of its own, what you type in the place search, sent from that copy’s server to our place search server' },
+                { name: 'OpenFreeMap (tiles.openfreemap.org)', what: 'map tiles, label lettering and the city dot, asked from your browser, only when VESPER’s own map server cannot be reached' },
+                { name: 'Wikipedia and Wikidata (en.wikipedia.org, www.wikidata.org)', what: 'what you type in the place search, asked from your browser, only when our own place search server cannot answer. The place under your cursor or that you right-click is named from a list built into VESPER, and nothing is sent for it' },
+                { name: 'vesper.vorcollective.dev', what: 'on a copy of VESPER that runs no place search server of its own, what you type in the place search, sent from that copy’s server to our place search server' },
                 { name: 'Google Fonts', what: 'the typefaces the site uses' },
               ]} />
 
@@ -256,7 +256,7 @@ export default function PrivacyPage() {
             <li><span className="text-[var(--text-primary)]">Clear everything</span> by clearing this site’s data in your browser settings.</li>
             <li><span className="text-[var(--text-primary)]">Keep your AI key to one session</span> by leaving “Remember on this device” unticked; it is then forgotten when the tab closes.</li>
             <li><span className="text-[var(--text-primary)]">Use only what you need</span>: map layers, cameras and AI features reach out only when you switch them on or use them.</li>
-            <li><span className="text-[var(--text-primary)]">Run your own copy</span>: CERES is open source, so you can host it yourself and decide who operates it.</li>
+            <li><span className="text-[var(--text-primary)]">Run your own copy</span>: VESPER is open source, so you can host it yourself and decide who operates it.</li>
           </ul>
         </Section>
 
@@ -265,7 +265,7 @@ export default function PrivacyPage() {
             If something here is unclear, or you think we have missed something, tell us and we will put it right.
           </p>
           <div className="mt-4 flex flex-wrap gap-2.5">
-            <a href="https://github.com/VorCollective/ceres/issues" target="_blank" rel="noopener noreferrer"
+            <a href="https://github.com/VorCollective/vesper/issues" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-primary)] px-3.5 py-2 text-[13px] hover:border-[var(--cyan-primary)] hover:text-[var(--cyan-primary)]">
               <ExternalLink className="h-4 w-4" /> Open an issue on GitHub
             </a>

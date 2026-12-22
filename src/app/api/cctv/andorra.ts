@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Andorra road cameras (Mobilitat, Govern d'Andorra)
+ * VESPER — Andorra road cameras (Mobilitat, Govern d'Andorra)
  *
  * The government's traffic site, www.mobilitat.ad, reads its cameras from
  * app.mobilitat.ad/api/v1/cameras, keyless: 70 on the country's main roads,
@@ -18,7 +18,7 @@ import type { CctvCamera } from './types';
  * one stamp per LOOP_MS, so everyone watching a camera shares one copy.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_URL = 'https://app.mobilitat.ad/api/v1/cameras';
 /** Where a camera's stream_url sends the browser: its current loop. */
 export const LOOP_ROUTE = '/api/cctv/andorra';
@@ -82,6 +82,6 @@ export const fetchAndorraCameras = cachedSource('andorra', async (): Promise<Cct
   const loopOf = (c: CctvCamera) => currentLoopUrl(c.stream_url!.split('img=')[1])!;
   const current = new Set((await currentOnly(listed.map(c => ({ ...c, feed_url: loopOf(c) })))).map(c => c.id));
   const cams = listed.filter(c => current.has(c.id));
-  console.log(`[CERES] Andorra cameras — Mobilitat: ${cams.length} current of ${listed.length}`);
+  console.log(`[VESPER] Andorra cameras — Mobilitat: ${cams.length} current of ${listed.length}`);
   return cams;
 });

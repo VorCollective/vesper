@@ -5,9 +5,9 @@ import type { IncomingHttpHeaders } from 'http';
 import type { Readable } from 'stream';
 
 /**
- * CERES — JSON fetch over Node's https client.
+ * VESPER — JSON fetch over Node's https client.
  *
- * Some upstreams CERES depends on cannot be reached with the bundled undici
+ * Some upstreams VESPER depends on cannot be reached with the bundled undici
  * `fetch` from the Next server runtime — it stalls and throws
  * UND_ERR_CONNECT_TIMEOUT after 10s, while `https.get` to the same URL returns
  * in a few hundred ms. This helper is the shared escape hatch.
@@ -17,7 +17,7 @@ import type { Readable } from 'stream';
  * with 406/429 and ask for contact details in their usage policies.
  */
 
-export const CERES_UA = 'CERES-OSINT/1.0 (+https://github.com/VorCollective/ceres)';
+export const VESPER_UA = 'VESPER-OSINT/1.0 (+https://github.com/VorCollective/vesper)';
 
 export interface RequestOptions {
   timeoutMs?: number;
@@ -44,7 +44,7 @@ function request(url: string, { timeoutMs = 20000, headers = {} }: RequestOption
     const req = (url.startsWith('http:') ? http : https).get(
       url,
       {
-        headers: { 'User-Agent': CERES_UA, Accept: 'application/json', 'Accept-Language': 'en', ...headers },
+        headers: { 'User-Agent': VESPER_UA, Accept: 'application/json', 'Accept-Language': 'en', ...headers },
         timeout: timeoutMs,
       },
       (res) => {

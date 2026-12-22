@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Alabama cameras, from ALDOT's ALGO Traffic (algotraffic.com).
+ * VESPER — Alabama cameras, from ALDOT's ALGO Traffic (algotraffic.com).
  *
  * The site's own API lists every camera keyless at api.algotraffic.com/v4.0/
  * Cameras: about 650, each with a 1920×1080 snapshot from the same API that is
@@ -11,7 +11,7 @@ import type { CctvCamera } from './types';
  * than `Public` (first-responder or hidden ones) are left out.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_URL = 'https://api.algotraffic.com/v4.0/Cameras';
 /** The only place a picture link may point. */
 const IMAGE_PREFIX = 'https://api.algotraffic.com/';
@@ -73,6 +73,6 @@ export const fetchAlabamaCameras = cachedSource('alabama', async (): Promise<Cct
   const cams = (rows as AlgoCamera[])
     .map(mapAlabamaCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[CERES] Alabama cameras — ALGO Traffic: ${cams.length}`);
+  console.log(`[VESPER] Alabama cameras — ALGO Traffic: ${cams.length}`);
   return cams;
 });

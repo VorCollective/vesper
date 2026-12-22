@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { ExternalLink, Radio, Maximize2, X } from 'lucide-react';
 
 /**
- * CERES — LIVE FROM SPACE
+ * VESPER — LIVE FROM SPACE
  *
  * 24/7 downlink from cameras mounted outside the International Space Station.
  *

@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import { decodeWindows1252, type CctvCamera } from './types';
 
 /**
- * CERES — Luxembourg's motorway cameras (CITA, the Ponts et Chaussées traffic
+ * VESPER — Luxembourg's motorway cameras (CITA, the Ponts et Chaussées traffic
  * control centre).
  *
  * Positions come from the KML CITA publishes on data.public.lu ("Cita :
@@ -17,7 +17,7 @@ import { decodeWindows1252, type CctvCamera } from './types';
  * keeps the KML's label. The pages are Windows-1252.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_KML = 'https://www.cita.lu/kml/cameras.kml';
 const IMAGE = (n: string) => `https://www.cita.lu/info_trafic/cameras/images/cccam_${n}.jpg`;
 /** CITA's webcam pages, one per motorway. */
@@ -86,6 +86,6 @@ export const fetchLuxembourgCameras = cachedSource('luxembourg', async (): Promi
   const names = new Map<string, string>();
   for (const page of pages) if (page.status === 'fulfilled') for (const [n, name] of page.value as Map<string, string>) names.set(n, name);
   const cams = parseCitaKml(kml.value as string, names);
-  console.log(`[CERES] Luxembourg cameras — CITA: ${cams.length} (${names.size} named)`);
+  console.log(`[VESPER] Luxembourg cameras — CITA: ${cams.length} (${names.size} named)`);
   return cams;
 });

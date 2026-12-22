@@ -170,7 +170,7 @@ async function requestJson(url: string, timeout: number): Promise<unknown> {
   const response = await fetch(url, {
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'OSIRIS-Social-Sentiment/1.0 (public social research dashboard; read-only)',
+      'User-Agent': 'VESPER-Social-Sentiment/1.0 (public social research dashboard; read-only)',
     },
     cache: 'no-store',
     signal: AbortSignal.timeout(timeout),

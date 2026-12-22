@@ -138,7 +138,7 @@ export function capLinksFromRss(xml: string, limit = 96): string[] {
 async function fetchXml(url: string, signal: AbortSignal): Promise<string> {
   // MeteoAlarm rejects the Atom/XML-specific Accept headers with HTTP 406.
   // Wildcard content negotiation is verified against its public legacy feeds.
-  const response = await fetch(url, { headers: { Accept: '*/*', 'User-Agent': 'OSIRIS Severe Weather Layer (public CAP feeds)' }, signal });
+  const response = await fetch(url, { headers: { Accept: '*/*', 'User-Agent': 'VESPER Severe Weather Layer (public CAP feeds)' }, signal });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.text();
 }

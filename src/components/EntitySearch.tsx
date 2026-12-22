@@ -5,7 +5,7 @@ import { useId, useMemo, useState, useSyncExternalStore } from 'react';
 import { getSearchCounts, heightText, searchEntities, subscribeSearchCounts, type EntityHit } from '@/lib/entity-search';
 
 /**
- * CERES — the search box on the aircraft and satellite cards
+ * VESPER — the search box on the aircraft and satellite cards
  *
  * Finds any aircraft or satellite the map is showing, by callsign,
  * registration, hex, type, name or NORAD number. Picking one opens its card

@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
 
 /**
- * CERES — Alaska cameras (DOT&PF / 511.alaska.gov)
+ * VESPER — Alaska cameras (DOT&PF / 511.alaska.gov)
  *
  * The IBI 511 stack Idaho runs, with no API key. About 130 camera sites along
  * the state's highways — the Seward, Glenn, Parks, Richardson and Dalton —

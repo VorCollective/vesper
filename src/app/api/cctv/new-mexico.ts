@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import { proxiedImageUrl, type CctvCamera } from './types';
 
 /**
- * CERES — New Mexico DOT cameras (NMRoads)
+ * VESPER — New Mexico DOT cameras (NMRoads)
  * Source: https://nmroads.com — ~185 cameras, NO API KEY NEEDED.
  *
  * Albuquerque's freeways, Santa Fe, Las Cruces and the I-25, I-40 and I-10
@@ -15,7 +15,7 @@ import { proxiedImageUrl, type CctvCamera } from './types';
  * The live video is RTMP, which a browser cannot play.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_URL = 'https://servicev5.nmroads.com/RealMapWAR//GetCameraInfo';
 /** The only place a picture may come from: NMRoads' snapshot folder. */
 const SNAPSHOT = /^https?:\/\/ss\.nmroads\.com\/snapshots\/([\w.-]+)\.jpg$/i;
@@ -69,6 +69,6 @@ export const fetchNewMexicoCameras = cachedSource('new-mexico', async (): Promis
   const cams = list
     .map(mapNmRoadsCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[CERES] New Mexico cameras: ${cams.length}`);
+  console.log(`[VESPER] New Mexico cameras: ${cams.length}`);
   return cams;
 });

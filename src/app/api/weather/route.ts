@@ -4,7 +4,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import { collectGlobalAlerts, WEATHER_EVENT_CAP, type WeatherEvent, type WeatherSource } from '@/lib/weather-alerts';
 
 /**
- * CERES — Severe Weather & Anomalies API
+ * VESPER — Severe Weather & Anomalies API
  * Fetches active natural events from NASA EONET (global storms/volcanoes/sea ice),
  * NOAA/NWS active alerts (U.S. only), and GDACS (global cyclones/floods/droughts).
  * NWS alone only covers the U.S.; GDACS fills the rest of the world with the same
@@ -174,7 +174,7 @@ async function collectEvents(): Promise<WeatherResult> {
       fetch('https://api.weather.gov/alerts/active?status=actual&message_type=alert', {
         headers: {
           Accept: 'application/geo+json',
-          'User-Agent': 'CERES Severe Weather Layer',
+          'User-Agent': 'VESPER Severe Weather Layer',
         },
         signal: AbortSignal.timeout(8000),
       }),

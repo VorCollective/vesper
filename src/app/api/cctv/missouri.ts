@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — MoDOT's live traffic cameras, from the keyless file its Traveler
+ * VESPER — MoDOT's live traffic cameras, from the keyless file its Traveler
  * Information map reads. About 875 cameras, each an HLS stream (320×240) from
  * MoDOT's own streaming servers or from Ozarks Traffic in Springfield, with
  * Access-Control-Allow-Origin: *.
@@ -16,7 +16,7 @@ import type { CctvCamera } from './types';
  */
 
 const FEED = 'https://traveler.modot.org/timconfig/feed/desktop/StreamingCams2.json';
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 const STREAM = /^https:\/\/([a-z0-9.-]+)\/rtplive\/([a-z0-9_]+)\/playlist\.m3u8$/i;
 const OZARKS = 's2.ozarkstrafficoneview.com';
 const BOUNDS = { minLat: 35.9, maxLat: 40.7, minLng: -95.8, maxLng: -89.0 };
@@ -87,7 +87,7 @@ export async function loadMissouriCameras(): Promise<CctvCamera[]> {
   const up = await Promise.all(servers.map(([, cams]) => answers(cams.map(c => c.stream_url!))));
   const cams = servers.flatMap(([, list], i) => (up[i] ? list : []));
   const down = servers.filter((_, i) => !up[i]).map(([host]) => host);
-  console.log(`[CERES] Missouri cameras — MoDOT: ${cams.length} live${down.length ? `; left out ${seen.size - cams.length} on servers that did not answer (${down.join(', ')})` : ''}`);
+  console.log(`[VESPER] Missouri cameras — MoDOT: ${cams.length} live${down.length ? `; left out ${seen.size - cams.length} on servers that did not answer (${down.join(', ')})` : ''}`);
   return cams;
 }
 

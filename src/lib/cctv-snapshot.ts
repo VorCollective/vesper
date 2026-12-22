@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 /**
- * CERES — the camera catalogue, saved.
+ * VESPER — the camera catalogue, saved.
  *
  * Cameras were assembled live, per request, from 48 upstreams. That put every
  * visitor behind the slowest provider of the moment: production served 23,240
@@ -27,7 +27,7 @@ const INVALIDATED_LEGACY_REGIONS = new Set(['texas', 'florida', 'georgia', 'nort
 
 /** Overridable so a test never writes into the real cache directory. */
 export const snapshotPath = () =>
-  process.env.CERES_CCTV_SNAPSHOT || join(process.cwd(), '.cache', 'cctv-catalog.json');
+  process.env.VESPER_CCTV_SNAPSHOT || join(process.cwd(), '.cache', 'cctv-catalog.json');
 
 interface SnapshotFile {
   version: number;
@@ -40,7 +40,7 @@ export async function readSnapshot(): Promise<SnapshotFile | null> {
   // 'off' keeps tests off the filesystem entirely: real disk I/O cannot be
   // flushed deterministically under fake timers, and these caches are module
   // state that leaks between cases if a read lands late.
-  if (process.env.CERES_CCTV_SNAPSHOT === 'off') return null;
+  if (process.env.VESPER_CCTV_SNAPSHOT === 'off') return null;
   try {
     const raw = await readFile(snapshotPath(), 'utf8');
     const parsed = JSON.parse(raw) as SnapshotFile;
@@ -61,7 +61,7 @@ export async function readSnapshot(): Promise<SnapshotFile | null> {
  */
 export async function writeSnapshot(regions: RegionCameras): Promise<void> {
   // 'off' (see readSnapshot) writes nothing, rather than a file named "off".
-  if (process.env.CERES_CCTV_SNAPSHOT === 'off') return;
+  if (process.env.VESPER_CCTV_SNAPSHOT === 'off') return;
   const path = snapshotPath();
   const payload: SnapshotFile = { version: SNAPSHOT_VERSION, builtAt: Date.now(), regions };
   await mkdir(dirname(path), { recursive: true });

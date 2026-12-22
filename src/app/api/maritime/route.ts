@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import WebSocket from 'ws';
 
 /**
- * CERES — Maritime Intelligence
+ * VESPER — Maritime Intelligence
  * Real-time AIS vessel tracking via aisstream.io + Static global ports.
  */
 
@@ -142,8 +142,8 @@ function connectAisStream() {
     ws.send(JSON.stringify(subscriptionMessage));
   });
 
-  // Map AIS ship types to CERES categories
-  const getCeresShipType = (typeCode: number) => {
+  // Map AIS ship types to VESPER categories
+  const getVesperShipType = (typeCode: number) => {
     if (!typeCode) return 'cargo';
     if (typeCode >= 80 && typeCode <= 89) return 'tanker';
     if (typeCode >= 70 && typeCode <= 79) return 'cargo';
@@ -178,7 +178,7 @@ function connectAisStream() {
         const staticData = parsed.Message.ShipStaticData;
         existing.name = staticData.Name ? staticData.Name.trim() : existing.name;
         existing.destination = staticData.Destination ? staticData.Destination.trim() : existing.destination;
-        existing.type = getCeresShipType(staticData.Type);
+        existing.type = getVesperShipType(staticData.Type);
       }
 
       // Only store if we have coordinates

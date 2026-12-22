@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — U.S. volcano cameras (USGS Volcano Hazards Program, Ashcam)
+ * VESPER — U.S. volcano cameras (USGS Volcano Hazards Program, Ashcam)
  *
  * The cameras the USGS volcano observatories watch: the Aleutians, Hawaii's
  * Kilauea and Mauna Loa, Yellowstone, Mount St. Helens and the rest of the
@@ -17,7 +17,7 @@ import type { CctvCamera } from './types';
  * camera that looks at a volcano, where there is one.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_URL = 'https://volcview.wr.usgs.gov/ashcam-api/webcamApi/webcams';
 /** The only place a picture may come from: Ashcam's own copy. */
 const IMAGE = /^https:\/\/volcview\.wr\.usgs\.gov\/ashcam-api\/images\/webcams\/[\w.-]+\/current\.(?:jpe?g|png)$/i;
@@ -73,6 +73,6 @@ export const fetchUsgsVolcanoCameras = cachedSource('usgs-volcanoes', async (): 
     .sort((a, b) => Number(!!b?.vName) - Number(!!a?.vName))
     .map(row => mapAshcam(row))
     .filter((c): c is CctvCamera => !!c && !seen.has(`${c.lat},${c.lng}`) && !!seen.add(`${c.lat},${c.lng}`));
-  console.log(`[CERES] Volcano cameras — USGS Ashcam: ${cams.length} current of ${rows.length}`);
+  console.log(`[VESPER] Volcano cameras — USGS Ashcam: ${cams.length} current of ${rows.length}`);
   return cams;
 });

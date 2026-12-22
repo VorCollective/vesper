@@ -1,6 +1,6 @@
 'use client';
 /**
- * CERES OI: choosing a model.
+ * VESPER OI: choosing a model.
  *
  * In place of a long native list: the chosen model with what it is good for,
  * and, opened, a searchable list in groups (Recommended, then each family,

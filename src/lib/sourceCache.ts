@@ -1,5 +1,5 @@
 /**
- * CERES — upstream source cache.
+ * VESPER — upstream source cache.
  *
  * Camera *indexes* (where the cameras are) change on the order of weeks, while
  * the frames themselves are pulled live by the client straight from the source.
@@ -70,12 +70,12 @@ export function cachedSource<T>(
         return data;
       } catch (e) {
         if (entry?.data.length) {
-          console.warn(`[CERES] ${key} refresh failed — serving ${entry.data.length} cached cameras`);
+          console.warn(`[VESPER] ${key} refresh failed — serving ${entry.data.length} cached cameras`);
           // Retry sooner than a full TTL, but don't hammer the failing upstream.
           store.set(key, { data: entry.data, expiresAt: now + 60_000, inflight: null });
           return entry.data;
         }
-        console.warn(`[CERES] ${key} fetch failed with no cache to fall back on:`, e);
+        console.warn(`[VESPER] ${key} fetch failed with no cache to fall back on:`, e);
         store.set(key, { data: [], expiresAt: now + 60_000, inflight: null });
         return [];
       }

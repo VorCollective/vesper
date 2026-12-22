@@ -3,7 +3,7 @@ import { playingOnly } from './playing';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Busan traffic cameras (Busan Metropolitan City ITS,
+ * VESPER — Busan traffic cameras (Busan Metropolitan City ITS,
  * its.busan.go.kr)
  *
  * The list the city's traffic map reads, keyless: about 355 cameras on Busan's
@@ -16,7 +16,7 @@ import type { CctvCamera } from './types';
  * ./playing) and the cameras that answer are kept, every REFRESH_MS.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const LIST_URL = 'https://its.busan.go.kr/api-n/v1/bsits/user/cctvs';
 const REFRESH_MS = 2 * 60 * 60_000;
 const CAMERA_ID = /^[A-Z]+\d+$/;
@@ -69,6 +69,6 @@ export const fetchBusanCameras = cachedSource('busan', async (): Promise<CctvCam
     .map(mapBusanCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
   const cams = await playingOnly(listed, 8);
-  console.log(`[CERES] Busan cameras: ${cams.length} (${listed.length - cams.length} not playing)`);
+  console.log(`[VESPER] Busan cameras: ${cams.length} (${listed.length - cams.length} not playing)`);
   return cams;
 }, REFRESH_MS);

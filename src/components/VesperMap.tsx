@@ -128,7 +128,7 @@ export interface RadioPlotDevice {
   ai?: { risk?: string; summary?: string; tags?: string[] };
 }
 
-interface CeresMapProps {
+interface VesperMapProps {
   data: any;
   /** Devices the AI Radio Scanner heard, plotted as a ring around `userLocation`. */
   radioDevices?: RadioPlotDevice[];
@@ -284,7 +284,7 @@ interface AlertPinFeature {
   properties: AlertPinProps;
 }
 
-function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightClick, onViewStateChange, onReady, flyToLocation, alertPinIds = null, projection = 'globe', terrainEnabled = false, terrainRetry = 0, terrainFocus = 0, onTerrainStatusChange, onLayerOff, mapStyle = 'dark', sweepData, scanTargets = [], demoMode = false, theme = 'core', drawnPolygons = [], arcgisLayers = [], lidar = null, drawMode = null, onDrawComplete, onDrawProgress, onDrawCancel, drawCommand = null, onMapCenter, onTransitStatus, route = null, userLocation = null, followUser = false, onFollowInterrupt, navigating = false, aircraftAirports = {}, onOiGlobe, onOiSelect, onOiHover, onOiFollow, oiHighlight = null, pickedCameras = NO_CAMERAS, radioDevices = [] }: CeresMapProps) {
+function VesperMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightClick, onViewStateChange, onReady, flyToLocation, alertPinIds = null, projection = 'globe', terrainEnabled = false, terrainRetry = 0, terrainFocus = 0, onTerrainStatusChange, onLayerOff, mapStyle = 'dark', sweepData, scanTargets = [], demoMode = false, theme = 'core', drawnPolygons = [], arcgisLayers = [], lidar = null, drawMode = null, onDrawComplete, onDrawProgress, onDrawCancel, drawCommand = null, onMapCenter, onTransitStatus, route = null, userLocation = null, followUser = false, onFollowInterrupt, navigating = false, aircraftAirports = {}, onOiGlobe, onOiSelect, onOiHover, onOiFollow, oiHighlight = null, pickedCameras = NO_CAMERAS, radioDevices = [] }: VesperMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
@@ -575,7 +575,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
     
     /* CARTO's Dark Matter over the OpenStreetMap world map, from our own tile
        server through /api/basemap. CARTO, the previous source, refuses
-       ceres.vorcollective.dev; its cached tiles stand in when our server can't deliver.
+       vesper.vorcollective.dev; its cached tiles stand in when our server can't deliver.
        With no tile server set up, or none answering, the style is the dark
        backup instead: Dark Matter over OpenFreeMap's tiles
        (lib/basemap/dark-matter-backup.json). */
@@ -650,7 +650,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         // A failed constructor leaves its canvas behind; the next attempt needs a clean container.
         container.innerHTML = '';
         if (canvasContextAttributes === attributeFallbacks[attributeFallbacks.length - 1]) throw e;
-        console.warn('[CERES] WebGL context rejected, retrying with weaker attributes:', e instanceof Error ? e.message : e);
+        console.warn('[VESPER] WebGL context rejected, retrying with weaker attributes:', e instanceof Error ? e.message : e);
       }
     }
     if (!map) return;
@@ -679,7 +679,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
       const flightGov = boot.flightGov;
       const flightMil = boot.flightMilitary;
 
-      // Create icons — CERES Unified Palette
+      // Create icons — VESPER Unified Palette
       createIcon(map, 'plane-cyan', flightCom, 24);   
       createIcon(map, 'plane-green', flightPriv, 24);   
       createIcon(map, 'plane-pink', flightGov, 24);    
@@ -862,7 +862,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         'circle-stroke-opacity': 0.6,
       }});
 
-      /* ── CERES — Social sentiment by region. Size is the volume of posts,
+      /* ── VESPER — Social sentiment by region. Size is the volume of posts,
          colour the mood on a rose → salt-green scale. ── */
       const SENT_COLOR: any = ['interpolate',['linear'],['get','score'], -1,'#FF4F6D', -0.1,'#FF8A65', 0,'#C9BFAF', 0.1,'#8FD99A', 1,'#5FE0B0'];
       map.addLayer({ id: 'sentiment-halo', type: 'circle', source: 'sentiment-regions', paint: {
@@ -883,7 +883,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         'circle-color': SENT_COLOR, 'circle-opacity': 0.55,
       }});
 
-      /* ── CERES — AI Radio Scanner: what the visitor's radio heard ── */
+      /* ── VESPER — AI Radio Scanner: what the visitor's radio heard ── */
       map.addLayer({ id: 'radio-glow', type: 'circle', source: 'radio-devices', paint: {
         'circle-radius': ['interpolate',['linear'],['zoom'], 10,14, 16,30],
         'circle-color': '#9FD8FF', 'circle-opacity': 0.10, 'circle-blur': 1,
@@ -1171,7 +1171,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         'text-offset': [0, 1.5], 'text-allow-overlap': false,
       }, paint: { 'text-color': ['match', ['get','status'], 'DANGER','#D32F2F', 'WARNING','#E65100', '#7E57C2'], 'text-halo-color': '#000', 'text-halo-width': 1 }});
 
-      // ══ CERES SDK — Lattice Intelligence Mesh ══
+      // ══ VESPER SDK — Lattice Intelligence Mesh ══
       // Polybolos Style: Delicate, translucent, steel-blue splined mesh
 
       // ── SEA domain (Distinct Solid Lines) ──
@@ -1238,7 +1238,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
       map.once('idle', () => onReadyRef.current?.());
       // Dev-only handle. The map is otherwise unreachable from the console,
       // which makes interaction bugs guesswork rather than diagnosis.
-      if (process.env.NODE_ENV === 'development') (window as any).__ceresMap = map;
+      if (process.env.NODE_ENV === 'development') (window as any).__vesperMap = map;
     });
 
     // Events
@@ -1668,7 +1668,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
       }));
     });
 
-    // ── CERES — Social sentiment region ──
+    // ── VESPER — Social sentiment region ──
     map.on('click', 'sentiment-dots', e => {
       if (!e.features?.length) return;
       const p = e.features[0].properties as any;
@@ -1690,7 +1690,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         ],
         facts: [{ label: 'Sample', value: String(p.sample || '').slice(0, 220), wide: true }],
         note: 'Public posts on Mastodon (and Bluesky where reachable), scored by a lexicon weighted by engagement. Not a survey.',
-        source: 'CERES sentiment',
+        source: 'VESPER sentiment',
         coords,
       }));
     });
@@ -1714,7 +1714,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
       }));
     });
 
-    // ── CERES — AI Radio Scanner device ──
+    // ── VESPER — AI Radio Scanner device ──
     map.on('click', 'radio-dots', e => {
       if (!e.features?.length) return;
       const p = e.features[0].properties as any;
@@ -1899,14 +1899,14 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         ],
         list: { heading: 'Headlines that mention it', items: headlines.map(h => ({ text: h.title || '', href: h.url, meta: [h.source, relativeTime(h.published)].filter(Boolean).join(' · ') })) },
         note: count > 0 ? 'Zone and severity are kept by hand; the headlines are live.' : 'Zone and severity are kept by hand.',
-        source: 'CERES watch list',
+        source: 'VESPER watch list',
         coords,
         actions: [{ label: 'Live map', href: p.sourceUrl }],
       }));
     });
 
 
-    // ── CERES SDK link click ──
+    // ── VESPER SDK link click ──
     const SDK_SOURCE_URLS: Record<string, string> = {
       'AIS Maritime': 'https://www.marinetraffic.com',
       'AIS Stream': 'https://aisstream.io',
@@ -1920,7 +1920,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         if (!e.features?.length) return;
         const p = e.features[0].properties as any;
         const coords = e.lngLat;
-        const srcUrl = p.url || SDK_SOURCE_URLS[p.source] || 'https://ceres.vorcollective.dev';
+        const srcUrl = p.url || SDK_SOURCE_URLS[p.source] || 'https://vesper.vorcollective.dev';
         const domainLabel = p.domain === 'SEA' ? 'MARITIME LINK' : p.domain === 'AIR' ? 'AIR CORRIDOR' : 'NAVAL INTEL';
         const domainColor = p.domain === 'SEA' ? '#4FC3F7' : p.domain === 'AIR' ? '#B3E5FC' : '#81D4FA';
         popup([coords.lng, coords.lat], popupCard({
@@ -1932,9 +1932,9 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
             { label: 'From', value: p.fromName || 'Origin' },
             { label: 'To', value: p.toName || 'Destination' },
             { label: 'Domain', value: p.domain === 'SEA' ? 'Sea' : p.domain === 'AIR' ? 'Air' : 'Intelligence' },
-            { label: 'Source', value: p.source || 'CERES' },
+            { label: 'Source', value: p.source || 'VESPER' },
           ],
-          source: 'CERES SDK',
+          source: 'VESPER SDK',
           coords: [coords.lng, coords.lat],
           actions: [{ label: 'Open source', href: srcUrl }],
         }));
@@ -2004,7 +2004,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
           { label: 'Network', value: known(p.as), wide: true },
           { label: 'Type', value: self || ble ? '' : titleCase(String(p.type || '').replace(/_/g, ' ')) },
         ],
-        source: ble ? 'Bluetooth scan' : 'CERES Recon',
+        source: ble ? 'Bluetooth scan' : 'VESPER Recon',
         coords,
         actions: isIp ? [{ label: 'Shodan host', href: `https://www.shodan.io/host/${encodeURIComponent(p.id)}` }] : [],
       }));
@@ -2028,7 +2028,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
           { label: 'Active threats', value: String(activeThreats.length), tone: activeThreats.length ? riskTone : undefined },
         ],
         list: { heading: 'Active threats', items: activeThreats.map(t => ({ text: String(t) })) },
-        source: 'CERES supply chain',
+        source: 'VESPER supply chain',
         coords,
         actions: [satelliteView(coords[0], coords[1])],
       }));
@@ -2272,7 +2272,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         facts: [
           { label: 'Owner / operator', value: p.owner ? String(p.owner) : '', wide: true },
         ],
-        source: 'CERES nuclear register',
+        source: 'VESPER nuclear register',
         coords,
         actions: [{ label: 'Reference', href: p.sourceUrl }, satelliteView(coords[0], coords[1], 14)],
       }));
@@ -2338,7 +2338,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
           { label: 'Risk', value: titleCase(p.risk || 'unknown'), tone: riskTone },
         ],
         facts: [{ label: 'Role', value: share ? '' : shareText, wide: true }],
-        source: ais ? 'CERES · live AIS' : 'CERES',
+        source: ais ? 'VESPER · live AIS' : 'VESPER',
         coords,
         actions: [satelliteView(coords[0], coords[1], 9)],
       }));
@@ -2694,7 +2694,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
     })) : []);
   }, [mapReady, data.gdelt_events, (activeLayers as any).gdelt_events, setGeo]);
 
-  /* ── CERES — Social sentiment regions and geotagged posts ── */
+  /* ── VESPER — Social sentiment regions and geotagged posts ── */
   useEffect(() => {
     if (!mapReady) return;
     const al = activeLayers as any;
@@ -2716,7 +2716,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
     })));
   }, [mapReady, data.sentiment_regions, data.sentiment_posts, (activeLayers as any).sentiment, setGeo]);
 
-  /* ── CERES — AI Radio Scanner devices ──
+  /* ── VESPER — AI Radio Scanner devices ──
      Each device is placed at an estimated range from the visitor. The bearing
      is derived from the device id so a device keeps its spot as its RSSI
      moves; it is illustrative only — one antenna cannot measure direction. */
@@ -2940,7 +2940,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
     setGeo('radiation', activeLayers.radiation && data.radiation ? data.radiation.map((r: any) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lng, r.lat] }, properties: { name: r.name, city: r.city, country: r.country, reading: r.reading, status: r.status, network: r.network } })) : []);
   }, [mapReady, data.radiation, activeLayers.radiation, setGeo]);
 
-  // ══ CERES SDK — Lattice Sensor Mesh ══
+  // ══ VESPER SDK — Lattice Sensor Mesh ══
   // Uses real submarine cable data for SEA domain, curated routes for AIR/INTEL
   useEffect(() => {
     if (!mapReady) return;
@@ -3265,7 +3265,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
               'fog-color': '#04040A',
               'fog-ground-blend': 0.9,
             });
-          } catch (e) { console.warn('[CERES] Suppressed error:', e instanceof Error ? e.message : e); }
+          } catch (e) { console.warn('[VESPER] Suppressed error:', e instanceof Error ? e.message : e); }
         } else {
           if (map.getPitch() > 0.5) map.easeTo({ pitch: 0, duration: 350 });
         }
@@ -3340,9 +3340,9 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
         const minHeight: maplibregl.ExpressionSpecification = ['coalesce', ['get', 'min_height'], ['get', 'render_min_height'], 0];
 
         // ── 3D BUILDING EXTRUSION LAYER ──
-        if (basemapBuildings && !map.getLayer('ceres-3d-buildings')) {
+        if (basemapBuildings && !map.getLayer('vesper-3d-buildings')) {
           map.addLayer({
-            id: 'ceres-3d-buildings',
+            id: 'vesper-3d-buildings',
             source: basemapBuildings.source,
             'source-layer': basemapBuildings['source-layer'],
             type: 'fill-extrusion',
@@ -3382,10 +3382,10 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
 
       } else {
         // ── DISABLE 3D ──
-        if (map.getLayer('ceres-3d-buildings')) map.removeLayer('ceres-3d-buildings');
+        if (map.getLayer('vesper-3d-buildings')) map.removeLayer('vesper-3d-buildings');
       }
     } catch (e) {
-      console.warn('[CERES] 3D terrain toggle error:', e);
+      console.warn('[VESPER] 3D terrain toggle error:', e);
     }
   }, [mapReady, activeLayers.terrain_3d]);
 
@@ -3471,7 +3471,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
     if (!map.getLayer('wind-credit')) map.addLayer({ id: 'wind-credit', type: 'circle', source: 'wind-credit' });
   }, [mapReady, activeLayers.wind, mapStyle]);
 
-  // CERES OI — a prediction drawn as it happens: actors, the events of the
+  // VESPER OI — a prediction drawn as it happens: actors, the events of the
   // simulated worlds and arcs through the sky (see lib/oi/globe). The page feeds it
   // run state directly, so the map does not re-render on every event; the
   // layer re-adds itself after a style change.
@@ -3948,7 +3948,7 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
       syncLidarLayers(map, lidar, prevLidarRef.current);
       prevLidarRef.current = lidar ?? null;
     } catch (e) {
-      console.warn('[CERES] lidar overlay failed:', e);
+      console.warn('[VESPER] lidar overlay failed:', e);
     }
   }, [mapReady, lidar]);
 
@@ -4235,4 +4235,4 @@ function CeresMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCli
   );
 }
 
-export default memo(CeresMap);
+export default memo(VesperMap);

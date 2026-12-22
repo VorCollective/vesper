@@ -23,8 +23,8 @@ import {
   type MapPalette,
 } from './map-palette';
 
-const STORAGE_KEY = 'ceres:style-studio';
-const STYLE_TAG_ID = 'ceres-style-studio';
+const STORAGE_KEY = 'vesper:style-studio';
+const STYLE_TAG_ID = 'vesper-style-studio';
 
 export interface StyleSettings {
   accent: string;
@@ -404,7 +404,7 @@ export function readTheme(): StyleSettings {
  * palette and pushes it in. An event keeps that one-way: the token engine has
  * no idea the map exists.
  */
-export const STYLE_EVENT = 'ceres:style';
+export const STYLE_EVENT = 'vesper:style';
 
 function announce() {
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(STYLE_EVENT));

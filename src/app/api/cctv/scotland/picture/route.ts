@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 15;
 
 /**
- * CERES — a Traffic Scotland camera's current picture.
+ * VESPER — a Traffic Scotland camera's current picture.
  *
  * Traffic Scotland publishes a camera's picture only inside that camera's map
  * popup, as an inline JPEG (see ../../scotland). This reads the popup and

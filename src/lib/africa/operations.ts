@@ -141,7 +141,7 @@ export function providerHealth(): ProviderHealth[] {
   const ais = Boolean(process.env.AIS_API_KEY || process.env.MARINE_TRAFFIC_API_KEY);
   const acled = Boolean(process.env.ACLED_ACCESS_TOKEN || process.env.ACLED_EMAIL);
   return [
-    { id:'catalogue', label:'CERES static Africa catalogue', kind:'metadata', status:'ready', configured:true, liveObservations:false, requiresCredentials:false, credentialEnvironment:[], note:'Static country, boundary, hub and coverage metadata.' },
+    { id:'catalogue', label:'VESPER static Africa catalogue', kind:'metadata', status:'ready', configured:true, liveObservations:false, requiresCredentials:false, credentialEnvironment:[], note:'Static country, boundary, hub and coverage metadata.' },
     { id:'opensky', label:'OpenSky Network', kind:'live', status:opensky ? 'ready' : 'not_configured', configured:opensky, liveObservations:false, requiresCredentials:true, credentialEnvironment:['OPENSKY_CLIENT_ID','OPENSKY_CLIENT_SECRET'], note:'Credentials are required for authenticated aircraft state vectors; this endpoint does not fetch them.' },
     { id:'ais', label:'AIS provider', kind:'live', status:ais ? 'ready' : 'not_configured', configured:ais, liveObservations:false, requiresCredentials:true, credentialEnvironment:['AIS_API_KEY or MARINE_TRAFFIC_API_KEY'], note:'A provider-specific API key and vessel coverage policy are required for live maritime positions.' },
     { id:'acled', label:'ACLED', kind:'live', status:acled ? 'ready' : 'not_configured', configured:acled, liveObservations:false, requiresCredentials:true, credentialEnvironment:['ACLED_ACCESS_TOKEN','ACLED_EMAIL'], note:'An ACLED account/token is required for conflict-event data; no events are included here.' },

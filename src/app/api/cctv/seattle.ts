@@ -3,7 +3,7 @@ import { playingOnly } from './playing';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — City of Seattle traffic cameras (SDOT Travelers)
+ * VESPER — City of Seattle traffic cameras (SDOT Travelers)
  *
  * SDOT's public ArcGIS layer "SDOT Travelers Cameras", keyless: about 390 of
  * the city's own cameras, each with a live HLS stream on its Wowza server
@@ -17,7 +17,7 @@ import type { CctvCamera } from './types';
  * and the cameras that answer are kept. That takes about 15 s, every REFRESH_MS.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_URL = 'https://utility.arcgis.com/usrsvcs/servers/1084846a51394d5185705fa128b65a20/rest/services/secure/SDOT_TravelersCameras/FeatureServer/0/query'
   + '?where=1%3D1&outFields=ASSET_ID,CAMERA_NAME,STREAM_URL&outSR=4326&f=json';
 const REFRESH_MS = 6 * 60 * 60_000;
@@ -66,6 +66,6 @@ export const fetchSeattleCameras = cachedSource('seattle', async (): Promise<Cct
     .map(mapSdotCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
   const cams = await playingOnly(listed, 8);
-  console.log(`[CERES] Seattle cameras — SDOT: ${cams.length} (${listed.length - cams.length} not playing)`);
+  console.log(`[VESPER] Seattle cameras — SDOT: ${cams.length} (${listed.length - cams.length} not playing)`);
   return cams;
 }, REFRESH_MS);

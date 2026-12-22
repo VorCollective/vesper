@@ -1,16 +1,16 @@
-name: ceres
+name: vesper
 services:
-  ceres:
+  vesper:
     # Builds locally from the Dockerfile so you always run the cloned code.
     # To use the prebuilt image instead, replace the `build:` block below with
-    # `image: ghcr.io/vorcollective/ceres:latest`.
+    # `image: ghcr.io/vorcollective/vesper:latest`.
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: ceres
-    # Host port is configurable via CERES_PORT in .env (defaults to 3000).
+    container_name: vesper
+    # Host port is configurable via VESPER_PORT in .env (defaults to 3000).
     ports:
-      - "${CERES_PORT:-3000}:3000"
+      - "${VESPER_PORT:-3000}:3000"
     # Optional API keys / scanner backend — copy .env.example to .env and
     # fill in what you need. Missing file is ignored (keyless feeds still work).
     env_file:
@@ -28,26 +28,26 @@ services:
       - default
       - umami_default
 
-  ceres-cache:
+  vesper-cache:
     image: nginx:alpine
-    container_name: ceres-cache
+    container_name: vesper-cache
     ports:
       - "8080:8080"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - nginx-cache:/var/cache/nginx
     depends_on:
-      - ceres
+      - vesper
     restart: unless-stopped
     networks:
       - default
 
-  ceres-intel:
+  vesper-intel:
     build:
       context: ./intel
       dockerfile: Dockerfile
-    container_name: ceres-intel
-    # The app reaches this over the compose network (ceres-intel:4000); the
+    container_name: vesper-intel
+    # The app reaches this over the compose network (vesper-intel:4000); the
     # host port is for local debugging only, so it is not published beyond
     # this machine. Its rate limiter trusts X-Forwarded-For, which only the
     # app's proxy route sets.
@@ -69,13 +69,13 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  main: ceres
+  main: vesper
   author: Vor Collective
   developer: Vor Collective
   category: Network
   description:
     en_us: >-
-      CERES is a production-grade open-source OSINT situational-awareness
+      VESPER is a production-grade open-source OSINT situational-awareness
       dashboard. It aggregates real-time global intelligence across aviation,
       maritime, CCTV networks, seismic activity, wildfires, news feeds,
       weather, space weather, cyber threats (CVEs) and conflict zones into a
@@ -85,11 +85,11 @@ x-casaos:
   tagline:
     en_us: Real-time global OSINT intelligence dashboard
   title:
-    en_us: CERES
-  icon: https://raw.githubusercontent.com/VorCollective/ceres/main/public/casaos-icon.png
-  thumbnail: https://raw.githubusercontent.com/VorCollective/ceres/main/public/og-image.png
+    en_us: VESPER
+  icon: https://raw.githubusercontent.com/VorCollective/vesper/main/public/casaos-icon.png
+  thumbnail: https://raw.githubusercontent.com/VorCollective/vesper/main/public/og-image.png
   screenshot_link:
-    - https://raw.githubusercontent.com/VorCollective/ceres/main/public/og-image.png
+    - https://raw.githubusercontent.com/VorCollective/vesper/main/public/og-image.png
   scheme: http
   hostname: ""
   port_map: "3000"
@@ -101,7 +101,7 @@ x-casaos:
         en_us: "(Optional) RECON scanner backend URL, e.g. http://scanner:7700"
     - container: SCANNER_KEY
       description:
-        en_us: "(Optional) RECON scanner shared secret (must match backend CERES_KEY)."
+        en_us: "(Optional) RECON scanner shared secret (must match backend VESPER_KEY)."
     - container: FIRMS_API_KEY
       description:
         en_us: "(Optional) NASA FIRMS API key for active-fire data."

@@ -6,7 +6,7 @@ import { orbitPath, orbitalPeriodMinutes, satelliteState, splitAtAntimeridian } 
 export const dynamic = 'force-dynamic';
 
 /**
- * CERES — one satellite's orbit track.
+ * VESPER — one satellite's orbit track.
  *
  * Returns a full revolution, sampled from the same TLE the map position came
  * from, so the track passes through the satellite rather than near it.

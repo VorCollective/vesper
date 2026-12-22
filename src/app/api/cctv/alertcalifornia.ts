@@ -3,7 +3,7 @@ import { onePerSite } from './norway';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — ALERTCalifornia's wildfire cameras (UC San Diego, with CAL FIRE).
+ * VESPER — ALERTCalifornia's wildfire cameras (UC San Diego, with CAL FIRE).
  *
  * The state-funded network of about 1,300 pan-tilt-zoom cameras on lookouts
  * and ridgetops across California that CAL FIRE and emergency managers use to
@@ -20,7 +20,7 @@ import type { CctvCamera } from './types';
  * The handful of cameras the network runs outside California are left out.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 const DATA = 'https://cameras.alertcalifornia.org/public-camera-data';
 export const LIST_URL = `${DATA}/all_cameras-v3.json`;
 /** Frames come every minute or so; an hour without one means the camera is down. */
@@ -82,6 +82,6 @@ export const fetchAlertCaliforniaCameras = cachedSource('alertcalifornia', async
     .map(f => mapAlertCaliforniaCamera(f, nowS))
     .filter((c): c is CctvCamera => !!c);
   const cams = onePerSite(working);
-  console.log(`[CERES] ALERTCalifornia cameras: ${cams.length} sites from ${working.length} working of ${data.features.length}`);
+  console.log(`[VESPER] ALERTCalifornia cameras: ${cams.length} sites from ${working.length} working of ${data.features.length}`);
   return cams;
 });

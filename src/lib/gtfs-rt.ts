@@ -1,5 +1,5 @@
 /**
- * CERES — GTFS-Realtime vehicle positions, decoded without a protobuf library.
+ * VESPER — GTFS-Realtime vehicle positions, decoded without a protobuf library.
  *
  * Transit operators publish where their vehicles are as a GTFS-Realtime
  * FeedMessage: protocol buffers, in a schema that has not changed shape since

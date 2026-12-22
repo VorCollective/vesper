@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — North Dakota DOT cameras (ND Roads)
+ * VESPER — North Dakota DOT cameras (ND Roads)
  *
  * The file the department's travel map reads, keyless and
  * Access-Control-Allow-Origin: *: about 190 sites on the interstates and US
@@ -15,7 +15,7 @@ import type { CctvCamera } from './types';
  * The old feed, dotfiles.azureedge.net behind 511.nd.gov, is gone.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_URL = 'https://travelfiles.dot.nd.gov/geojson_nc/cameras.json';
 /** The only place a picture may come from. The list misses the slash in one and pads some with spaces. */
 const IMAGE = /^https:\/\/www\.dot\.nd\.gov\/travel-info\/cameras\/[^?#\s/]+\.jpe?g$/i;
@@ -73,6 +73,6 @@ export const fetchNorthDakotaCameras = cachedSource('north-dakota', async (): Pr
     .map(mapNdSite)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS);
-  console.log(`[CERES] North Dakota cameras — NDDOT: ${cams.length} current of ${listed.length}`);
+  console.log(`[VESPER] North Dakota cameras — NDDOT: ${cams.length} current of ${listed.length}`);
   return cams;
 });

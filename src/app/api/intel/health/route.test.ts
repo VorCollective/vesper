@@ -1,16 +1,16 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { GET } from './route';
 
-const original = process.env.CERES_INTEL_PROVIDERS;
+const original = process.env.VESPER_INTEL_PROVIDERS;
 
 afterEach(() => {
-  if (original === undefined) delete process.env.CERES_INTEL_PROVIDERS;
-  else process.env.CERES_INTEL_PROVIDERS = original;
+  if (original === undefined) delete process.env.VESPER_INTEL_PROVIDERS;
+  else process.env.VESPER_INTEL_PROVIDERS = original;
 });
 
 describe('GET /api/intel/health', () => {
   it('returns safe configured source metadata and derived summaries', async () => {
-    process.env.CERES_INTEL_PROVIDERS = JSON.stringify([{
+    process.env.VESPER_INTEL_PROVIDERS = JSON.stringify([{
       id: 'flight-feed', provider: 'adsb', label: 'Aircraft feed', kinds: ['flights'], regions: ['global'],
       observed_at: '2026-01-01T00:00:00.000Z', fetched_at: '2026-01-01T00:01:00.000Z', confidence: 'high',
       api_key: 'secret-value',

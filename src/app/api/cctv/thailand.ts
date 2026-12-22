@@ -1,7 +1,7 @@
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Thailand live cameras.
+ * VESPER — Thailand live cameras.
  *
  * Thailand publishes no open machine-readable CCTV feed: the BMA's traffic
  * cameras sit behind a portal that refuses connections from here, and the

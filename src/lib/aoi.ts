@@ -1,5 +1,5 @@
 /**
- * CERES — Area of Interest analysis
+ * VESPER — Area of Interest analysis
  *
  * Turns a drawn polygon into an answer to "what is inside this?". Every tracked
  * layer is swept, the hits are grouped by kind, and the result is what the

@@ -308,8 +308,8 @@ function buildRequest(def: ProviderDef, key: string, model: string, req: ChatReq
   const completion = r.completionTokens || def.id === 'openai';
   const headers: Record<string, string> = { 'content-type': 'application/json', authorization: `Bearer ${key}` };
   if (def.id === 'openrouter') {
-    headers['HTTP-Referer'] = 'https://ceres.vorcollective.dev';
-    headers['X-Title'] = 'CERES OI';
+    headers['HTTP-Referer'] = 'https://vesper.vorcollective.dev';
+    headers['X-Title'] = 'VESPER OI';
   }
   return {
     url: `${def.base}/chat/completions`,

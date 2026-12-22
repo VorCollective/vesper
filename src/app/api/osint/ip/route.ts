@@ -51,7 +51,7 @@ export async function GET(req: Request) {
           };
         }
       }
-    } catch (e) { console.warn('[CERES] Suppressed error:', e instanceof Error ? e.message : e); }
+    } catch (e) { console.warn('[VESPER] Suppressed error:', e instanceof Error ? e.message : e); }
 
     // 2. AbuseIPDB-style check via ip-api proxy flag
     results.reputation = {
@@ -75,7 +75,7 @@ export async function GET(req: Request) {
       results.sanctions_match = hits.length
         ? { source: 'OFAC SDN', hits }
         : null;
-    } catch (e) { console.warn('[CERES] Sanctions cross-check failed:', e instanceof Error ? e.message : e); }
+    } catch (e) { console.warn('[VESPER] Sanctions cross-check failed:', e instanceof Error ? e.message : e); }
 
     return NextResponse.json(results);
   } catch {

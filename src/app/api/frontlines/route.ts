@@ -2,7 +2,7 @@
 import { NextResponse } from 'next/server';
 
 /**
- * CERES — Ukraine Frontline API
+ * VESPER — Ukraine Frontline API
  * Fetches live warfront GeoJSON from DeepState Map
  */
 

@@ -6,9 +6,9 @@ import {
 } from './world-skyline.generated';
 
 /**
- * CERES — public live webcams outside Asia.
+ * VESPER — public live webcams outside Asia.
  *
- * Fills the regions CERES had no CCTV coverage for at all: Latin America, the
+ * Fills the regions VESPER had no CCTV coverage for at all: Latin America, the
  * Caribbean, Africa, and the European countries with no traffic-authority feed
  * of their own. Split by continent so viewport-scoped queries stay meaningful.
  */

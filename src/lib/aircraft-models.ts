@@ -2,7 +2,7 @@ import type * as ThreeNS from 'three';
 import type { BuiltModel } from './satellite-models';
 
 /**
- * CERES — what an aircraft looks like
+ * VESPER — what an aircraft looks like
  *
  * The transponder (and the registry behind /api/aircraft) gives an ICAO type
  * code: A20N, B788, CRJ9, AT76, H60. Each code names a design with a published
@@ -12,7 +12,7 @@ import type { BuiltModel } from './satellite-models';
  * helicopter, a fighter. One generator builds them all from a family's
  * proportions, scaled to the type's real length and span, so the card can show
  * a recognisable model of the aircraft being followed. They are built for
- * CERES from simple shapes: illustrations of the type, not replicas.
+ * VESPER from simple shapes: illustrations of the type, not replicas.
  *
  * Frame: +X is the nose, +Y up, +Z the right wing; metres. three.js is passed
  * in, so this file adds nothing to the page until a model is opened.

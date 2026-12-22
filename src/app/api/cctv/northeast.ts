@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — North East England's traffic cameras (Tyne and Wear UTMC).
+ * VESPER — North East England's traffic cameras (Tyne and Wear UTMC).
  *
  * North East Traffic Cameras is run by Tyne and Wear Urban Traffic
  * Management and Control, the partnership of the Tyne and Wear councils and
@@ -20,7 +20,7 @@ import type { CctvCamera } from './types';
  * as having data policies of their own, so those are left out.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 const SITE = 'https://www.netrafficcams.co.uk';
 export const LIST_URL = `${SITE}/all-cameras?items_per_page=All`;
 export const MAP_URL = `${SITE}/map`;
@@ -96,6 +96,6 @@ export const fetchNorthEastCameras = cachedSource('northeast', async (): Promise
   const listed = northEastCameras(listPictures(list), mapPoints(map));
   if (!listed.length) throw new Error('North East Traffic Cameras: no cameras');
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS, { staleMs: STALE_MS });
-  console.log(`[CERES] North East England cameras: ${cams.length} current of ${listed.length}`);
+  console.log(`[VESPER] North East England cameras: ${cams.length} current of ${listed.length}`);
   return cams;
 });

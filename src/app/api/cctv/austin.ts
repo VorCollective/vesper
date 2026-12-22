@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — City of Austin traffic cameras (Austin Transportation and Public
+ * VESPER — City of Austin traffic cameras (Austin Transportation and Public
  * Works), from the city's open-data portal: the "Traffic Cameras" dataset,
  * data.austintexas.gov/resource/b4k4-adkb, keyless and Access-Control-Allow-Origin: *.
  *
@@ -14,7 +14,7 @@ import type { CctvCamera } from './types';
  * (see ./queensland's `currentOnly`).
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 const DATASET = "https://data.austintexas.gov/resource/b4k4-adkb.json?$where=camera_status='TURNED_ON'&$limit=5000";
 /** The only place a picture link may point. */
 const IMAGE_ORIGIN = 'https://cctv.austinmobility.io';
@@ -65,6 +65,6 @@ export const fetchAustinCameras = cachedSource('austin', async (): Promise<CctvC
   if (!Array.isArray(rows)) throw new Error('Austin cameras: not a list');
   const listed = (rows as AustinCameraRow[]).map(mapAustinCamera).filter((c): c is CctvCamera => !!c);
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS);
-  console.log(`[CERES] Austin cameras — City of Austin: ${cams.length} current of ${listed.length}`);
+  console.log(`[VESPER] Austin cameras — City of Austin: ${cams.length} current of ${listed.length}`);
   return cams;
 });

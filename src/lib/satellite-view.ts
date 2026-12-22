@@ -1,5 +1,5 @@
 /**
- * CERES — the view below a satellite
+ * VESPER — the view below a satellite
  *
  * The selected satellite's card carries a picture of the ground under it,
  * looking straight down from where the satellite is, the way an orbital

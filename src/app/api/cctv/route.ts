@@ -135,7 +135,7 @@ import {
 } from './public-webcams';
 
 /**
- * CERES — Worldwide CCTV Camera API v2
+ * VESPER — Worldwide CCTV Camera API v2
  * Viewport-aware: pass ?region=xx to load cameras for specific regions
  * Supports: uk, us-east, us-west, us-central, canada, europe, asia
  * Or pass ?lat=x&lng=y&radius=5 for proximity-based loading
@@ -160,7 +160,7 @@ async function fetchWSDOTCameras(): Promise<any[]> {
   try {
     return await fetchWsdotCameras();
   } catch (e) {
-    console.warn('[CERES] WSDOT cameras failed — absent from this refresh:', e instanceof Error ? e.message : e);
+    console.warn('[VESPER] WSDOT cameras failed — absent from this refresh:', e instanceof Error ? e.message : e);
     return [];
   }
 }
@@ -186,12 +186,12 @@ async function subSource(label: string, url: string, timeoutMs: number) {
          — Montreal (403) and Alberta (400) between them pushed Canada past
          12s, so the whole country came back empty on a cold cache. */
       if (res.status >= 400 && res.status < 500) {
-        console.warn(`[CERES] ${label} returned ${res.status} — absent from this refresh, not retried`);
+        console.warn(`[VESPER] ${label} returned ${res.status} — absent from this refresh, not retried`);
         return null;
       }
-      if (attempt === 2) console.warn(`[CERES] ${label} returned ${res.status} — absent from this refresh`);
+      if (attempt === 2) console.warn(`[VESPER] ${label} returned ${res.status} — absent from this refresh`);
     } catch (e) {
-      if (attempt === 2) console.warn(`[CERES] ${label} failed — absent from this refresh:`, e instanceof Error ? e.message : e);
+      if (attempt === 2) console.warn(`[VESPER] ${label} failed — absent from this refresh:`, e instanceof Error ? e.message : e);
     }
   }
   return null;
@@ -381,7 +381,7 @@ async function fetchEuropeCameras(): Promise<any[]> {
   try {
     cams.push(...await fetchNetherlandsCameras());
   } catch (e) {
-    console.warn('[CERES] Netherlands cameras failed — absent from this refresh:', e instanceof Error ? e.message : e);
+    console.warn('[VESPER] Netherlands cameras failed — absent from this refresh:', e instanceof Error ? e.message : e);
   }
 
   cams.push(...await fetchAsfinagCameras());
@@ -727,7 +727,7 @@ function refreshRegion(region: string): Promise<any[]> {
         new Promise<any[]>(resolve => {
           timer = setTimeout(() => {
             timedOut = true;
-            console.warn(`[CERES] cctv:${region} over ${budgetMs}ms — backing off for 300s`);
+            console.warn(`[VESPER] cctv:${region} over ${budgetMs}ms — backing off for 300s`);
             backedOff.set(region, Date.now() + BACKOFF_MS);
             resolve([]);
           }, budgetMs);
@@ -805,7 +805,7 @@ async function persistCatalogue() {
   try {
     await writeSnapshot(currentRegions());
   } catch (error) {
-    console.warn('[CERES] Could not save the camera catalogue:', error);
+    console.warn('[VESPER] Could not save the camera catalogue:', error);
   }
 }
 
@@ -836,8 +836,8 @@ function ensureRestored(): Promise<void> {
     }
     rebuildPayload();
     lastPersistedTotal = cameras;
-    console.log(`[CERES] Camera catalogue restored: ${cameras} cameras from disk`);
-  })().catch(error => { console.warn('[CERES] Could not restore the camera catalogue:', error); });
+    console.log(`[VESPER] Camera catalogue restored: ${cameras} cameras from disk`);
+  })().catch(error => { console.warn('[VESPER] Could not restore the camera catalogue:', error); });
   return restoring;
 }
 
@@ -891,7 +891,7 @@ async function collectRegions(regions: string[]): Promise<{ cameras: Record<stri
   clearTimeout(timer);
 
   const pending = missing.filter(region => !cameras[region]);
-  if (pending.length) console.warn(`[CERES] cctv still filling: ${pending.join(", ")}`);
+  if (pending.length) console.warn(`[VESPER] cctv still filling: ${pending.join(", ")}`);
   return { cameras, pending };
 }
 
@@ -1135,7 +1135,7 @@ function rebuildInBackground() {
     await collectRegions(ALL_REGIONS());
     rebuildPayload();
     await persistCatalogue();
-  })().catch(error => { console.warn('[CERES] Camera catalogue rebuild failed:', error); })
+  })().catch(error => { console.warn('[VESPER] Camera catalogue rebuild failed:', error); })
     .finally(() => { rebuilding = undefined; });
   return rebuilding;
 }

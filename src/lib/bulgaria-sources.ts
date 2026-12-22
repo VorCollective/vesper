@@ -1,5 +1,5 @@
 /**
- * Balkans-focused data sources for CERES.
+ * Balkans-focused data sources for VESPER.
  * NIGGG-BAS (seismic), GDACS (EU civil protection), BG news feeds.
  */
 

@@ -10,7 +10,7 @@ import {
 } from './aircraft-view';
 
 /**
- * CERES — the camera that flies with the selected aircraft
+ * VESPER — the camera that flies with the selected aircraft
  *
  * Watches the view mode the aircraft card sets (off, 3D, cockpit) and, while
  * one is on, moves the map's camera every frame to where that view puts it,

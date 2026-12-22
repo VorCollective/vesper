@@ -84,7 +84,7 @@ describe('placesNamed and placeLabel', () => {
   });
 });
 
-describe('the list CERES ships', () => {
+describe('the list VESPER ships', () => {
   const real = serverPlaces();
 
   it('holds towns, countries and regions', () => {

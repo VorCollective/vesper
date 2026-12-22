@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import ErrorBoundary from '@/components/ErrorBoundary';
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ceres.vorcollective.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vesper.vorcollective.dev";
 const SITE_NAME = "Vesper";
 const SITE_TITLE = "Vesper — Global Intelligence Platform | Live Flights, CCTV, Satellites, Social Sentiment & OSINT Tools";
-const SITE_DESCRIPTION = "Named for the dwarf planet Ceres and the Roman goddess of grain: a real-time situational-awareness globe. Track live aircraft worldwide (with boosted coverage over Africa), satellites and CCTV on a 3D globe; read social-media sentiment by region; forecast weather anywhere with Open-Meteo; scan for BLE radio waves nearby with AI classification. Plus earthquakes, wildfires, cyber threats, conflicts and a full OSINT recon toolkit — all from your browser. Free & open source.";
+const SITE_DESCRIPTION = "Vesper is a standalone global intelligence operating system built by Vor Collective: Track live aircraft worldwide (with boosted coverage over Africa), satellites and CCTV on a 3D globe; read social-media sentiment by region; forecast weather anywhere with Open-Meteo; scan for BLE radio waves nearby with AI classification. Plus earthquakes, wildfires, cyber threats, conflicts and a full OSINT recon toolkit — all from your browser. Free & open source.";
 
 export const viewport: Viewport = {
   themeColor: "#0A0807",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
       { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
-      { url: "/ceres-mark.svg", type: "image/svg+xml" },
+      { url: "/vesper-mark.svg", type: "image/svg+xml" },
       { url: "/android-chrome-192x192.png", type: "image/png", sizes: "192x192" },
       { url: "/android-chrome-512x512.png", type: "image/png", sizes: "512x512" },
     ],
@@ -189,7 +189,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="icon" href="/ceres-mark.svg" type="image/svg+xml" />
+        <link rel="icon" href="/vesper-mark.svg" type="image/svg+xml" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />

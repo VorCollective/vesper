@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Ohio DOT cameras (OHGO)
+ * VESPER — Ohio DOT cameras (OHGO)
  * Source: https://ohgo.com — ~1,120 camera sites statewide, NO API KEY NEEDED.
  *
  * Cleveland, Columbus, Cincinnati, Toledo, Dayton and Akron freeways and the
@@ -17,7 +17,7 @@ import type { CctvCamera } from './types';
  * so only ODOT's own server is accepted.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 /** The state, padded; also the box asked for. */
 const BOUNDS = { minLat: 38.2, maxLat: 42.4, minLng: -85.0, maxLng: -80.3 };
 export const CAMERAS_URL = `https://api.ohgo.com/roadmarkers/cameras?pointData=${encodeURIComponent(JSON.stringify({
@@ -73,6 +73,6 @@ export const fetchOhioCameras = cachedSource('ohio', async (): Promise<CctvCamer
   const cams = sites
     .map(mapOhgoSite)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[CERES] Ohio cameras: ${cams.length}`);
+  console.log(`[VESPER] Ohio cameras: ${cams.length}`);
   return cams;
 });

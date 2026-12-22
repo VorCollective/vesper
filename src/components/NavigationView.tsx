@@ -11,7 +11,7 @@ import {
 } from '@/lib/navigation';
 
 /* ═══════════════════════════════════════════════════════════════
-   CERES — Live Navigation
+   VESPER — Live Navigation
    Turn-by-turn guidance driven by the device's own position feed
    ═══════════════════════════════════════════════════════════════ */
 

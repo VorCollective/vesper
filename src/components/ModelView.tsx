@@ -13,7 +13,7 @@ export interface ViewModel {
 }
 
 /**
- * CERES — a card's 3D model
+ * VESPER — a card's 3D model
  *
  * A model turning slowly in sunlight, with the Earth's blue light from below.
  * Drag to turn it, scroll to come closer. three.js loads the first time a

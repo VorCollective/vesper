@@ -20,11 +20,11 @@ import {
 } from '@/lib/markets';
 
 /**
- * CERES — the markets terminal.
+ * VESPER — the markets terminal.
  *
  * Driven the way a market terminal is — a command line that takes a ticker or
  * a function code, numbered function keys, one dense monitor — and dressed in
- * CERES's own glass, gold and theme colours, so it sits with RECON and the
+ * VESPER's own glass, gold and theme colours, so it sits with RECON and the
  * rest of the HUD rather than apart from them. The monitor widens to more
  * columns as the panel does: price and move docked; net change, day range,
  * 52-week position, last trade and volume in full screen.
@@ -624,7 +624,7 @@ export default function MarketsPanel({ data, spaceWeather }: MarketsPanelProps) 
           <div className="flex items-center justify-between gap-4 px-6 py-3.5 border-b border-[var(--border-secondary)] bg-[#111] shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <BarChart3 className="w-5 h-5 shrink-0" style={{ color: T.accent }} />
-              <span className="hud-text text-[16px] text-[var(--text-primary)] whitespace-nowrap">CERES MARKETS</span>
+              <span className="hud-text text-[16px] text-[var(--text-primary)] whitespace-nowrap">VESPER MARKETS</span>
               <span className="gotham-tag gotham-tag--classified" style={{ fontSize: '9px' }}>{allQuotes.length} INSTRUMENTS</span>
               <span className="text-[var(--text-muted)]/40">/</span>
               <span className="text-[11px] font-mono font-bold tracking-wider truncate" style={{ color: T.accent }}>
@@ -687,7 +687,7 @@ export default function MarketsPanel({ data, spaceWeather }: MarketsPanelProps) 
           <button onClick={toggleMax} className="p-1.5 -m-0.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors" title="Full screen" aria-label="Full screen">
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
-          <div className="w-1.5 h-1.5 rounded-full animate-ceres-pulse" style={{ background: markets.error ? T.down : T.accent }} />
+          <div className="w-1.5 h-1.5 rounded-full animate-vesper-pulse" style={{ background: markets.error ? T.down : T.accent }} />
           <button onClick={() => setExpanded(e => !e)} title={expanded ? 'Collapse' : 'Expand'} aria-label={expanded ? 'Collapse' : 'Expand'}>
             {expanded ? <ChevronUp className="w-3.5 h-3.5 text-[var(--text-muted)]" /> : <ChevronDown className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
           </button>

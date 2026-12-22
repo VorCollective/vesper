@@ -3,7 +3,7 @@ import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — New England 511: the Vermont, New Hampshire and Maine DOTs' shared
+ * VESPER — New England 511: the Vermont, New Hampshire and Maine DOTs' shared
  * traveler site, on the IBI stack Florida and Georgia use (see ./ibi511).
  * About 360 highway cameras, no key, stills only (1280×777 and similar).
  */

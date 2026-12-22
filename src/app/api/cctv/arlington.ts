@@ -3,7 +3,7 @@ import { withoutCamerasNear, type CctvCamera } from './types';
 import { fetchVirginiaCameras } from './virginia';
 
 /**
- * CERES — Arlington County (Virginia) traffic cameras, at the County's own
+ * VESPER — Arlington County (Virginia) traffic cameras, at the County's own
  * signalised intersections: Columbia Pike, Route 50, Glebe Road and the rest.
  * VDOT's layer (./virginia) republishes about forty of them, with a still as
  * well as the video, so those are left to VDOT.
@@ -24,7 +24,7 @@ import { fetchVirginiaCameras } from './virginia';
  * hour.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_URL = 'https://datahub-v2-s3.arlingtonva.us/Uploads/AutomatedJobs/Traffic+Cameras.json';
 /** Above this the County's server cannot keep up; every stream at or below it played smoothly. */
 const MAX_BANDWIDTH = 1_500_000;
@@ -104,6 +104,6 @@ export const fetchArlingtonCameras = cachedSource('arlington', async (): Promise
     for (let cam = queue.shift(); cam; cam = queue.shift()) if (await plays(cam)) ok.add(cam.id);
   }));
   const cams = listed.filter(c => ok.has(c.id));
-  console.log(`[CERES] Arlington County cameras: ${cams.length} (${own.length - listed.length} left to VDOT, ${listed.length - cams.length} not playable)`);
+  console.log(`[VESPER] Arlington County cameras: ${cams.length} (${own.length - listed.length} left to VDOT, ${listed.length - cams.length} not playable)`);
   return cams;
 }, REFRESH_MS);

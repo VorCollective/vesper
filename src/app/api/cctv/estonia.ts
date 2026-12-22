@@ -1,7 +1,7 @@
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Estonia's road cameras (Transpordiamet, the Transport Administration)
+ * VESPER — Estonia's road cameras (Transpordiamet, the Transport Administration)
  *
  * Its Tark Tee traffic map reads them from a public ArcGIS layer,
  * www.tarktee.ee/tarktee/rest/services/tram/road_cameras — keyless, about 180
@@ -16,7 +16,7 @@ import type { CctvCamera } from './types';
  * is older than STALE_MS has stopped and is left off the map.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const CAMERAS_URL = 'https://www.tarktee.ee/tarktee/rest/services/tram/road_cameras/MapServer/0/query'
   + '?where=1%3D1&outFields=site_name,image_path,image_time&outSR=4326&f=json';
 /** Where the map's pictures live; image_path is relative to it. */
@@ -122,7 +122,7 @@ async function currentLinks(): Promise<Map<string, string>> {
       return lookup.frames;
     })
     .catch(err => {
-      console.warn('[CERES] Estonia picture lookup failed:', err instanceof Error ? err.message : err);
+      console.warn('[VESPER] Estonia picture lookup failed:', err instanceof Error ? err.message : err);
       const kept = lookup && Date.now() - lookup.at < STALE_MS ? lookup.frames : new Map<string, string>();
       lookup = { at: Date.now(), frames: kept };
       return kept;
@@ -142,7 +142,7 @@ export async function currentFrameUrl(id: string): Promise<string | null> {
 export async function fetchEstoniaCameras(): Promise<CctvCamera[]> {
   const frames = await fetchFrames();
   lookup = { at: Date.now(), frames: new Map(frames.map(f => [f.number, f.image])) };
-  console.log(`[CERES] Estonia cameras — Transpordiamet: ${frames.length}`);
+  console.log(`[VESPER] Estonia cameras — Transpordiamet: ${frames.length}`);
   return frames.map(toCamera);
 }
 

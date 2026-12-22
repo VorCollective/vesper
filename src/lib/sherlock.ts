@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- *  CERES — Username enumeration across social platforms
+ *  VESPER — Username enumeration across social platforms
  *
  *  A TypeScript reimplementation of the detection logic from the Sherlock
  *  Project (MIT), driven by its site database:

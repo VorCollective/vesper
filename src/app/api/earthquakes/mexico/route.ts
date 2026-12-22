@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
-import { CERES_UA } from '@/lib/httpJson';
+import { VESPER_UA } from '@/lib/httpJson';
 import { readSsnPage, SSN_PAGE, type SsnQuake } from '@/lib/ssn-quakes';
 
 export const dynamic = 'force-dynamic';
 
 /**
- * CERES — Mexico's earthquakes from its Servicio Sismológico Nacional (UNAM),
+ * VESPER — Mexico's earthquakes from its Servicio Sismológico Nacional (UNAM),
  * which the USGS feed mostly leaves out: the last day, M2.5 and up.
  * Read here rather than in the browser: SSN serves plain HTTP only, and this
  * way it sees one request every few minutes instead of one per visitor.
@@ -23,7 +23,7 @@ async function refresh() {
     const res = await fetch(SSN_PAGE, {
       signal: AbortSignal.timeout(10_000),
       cache: 'no-store',
-      headers: { 'User-Agent': CERES_UA },
+      headers: { 'User-Agent': VESPER_UA },
     });
     if (!res.ok) throw new Error(`SSN ${res.status}`);
     const html = await res.text();
@@ -31,7 +31,7 @@ async function refresh() {
     if (!html.includes('epiData')) throw new Error('SSN page has no earthquake lists');
     cached = { quakes: readSsnPage(html), expiresAt: Date.now() + TTL_MS };
   } catch (e) {
-    console.warn('[CERES] ssn:', e instanceof Error ? e.message : e);
+    console.warn('[VESPER] ssn:', e instanceof Error ? e.message : e);
     // Keep the last list, and give SSN a full interval before asking again.
     cached = { quakes: cached?.quakes ?? [], expiresAt: Date.now() + TTL_MS };
   }

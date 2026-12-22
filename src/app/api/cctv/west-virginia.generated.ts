@@ -1,7 +1,7 @@
 import type { CctvCamera } from './types';
 
 /**
- * CERES — West Virginia DOT (WV511) cameras (GENERATED).
+ * VESPER — West Virginia DOT (WV511) cameras (GENERATED).
  *
  * Written by tools/generate-west-virginia-catalogue.mjs from wv511.org — do not
  * edit by hand. Each stream_url leads to that camera's live HLS stream, on

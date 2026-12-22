@@ -3,7 +3,7 @@ import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — CTDOT's CTroads, on the IBI stack Florida and Georgia use (see
+ * VESPER — CTDOT's CTroads, on the IBI stack Florida and Georgia use (see
  * ./ibi511). About 350 highway cameras, no key, stills refreshed every ten
  * seconds (320×240). The site lists them under TrafficLand, the contractor
  * that runs the cameras for CTDOT.

@@ -4,7 +4,7 @@ import { disabled, disabledResponse, fail } from '@/lib/oi/service';
 import type { Stamped } from '@/lib/oi/types';
 
 /**
- * CERES OI — a run as it happens, over Server-Sent Events.
+ * VESPER OI — a run as it happens, over Server-Sent Events.
  *
  * GET /api/oi/runs/{id}/events
  *
@@ -16,8 +16,8 @@ import type { Stamped } from '@/lib/oi/types';
 export const dynamic = 'force-dynamic';
 
 const MAX_STREAMS_PER_IP = 12;
-const g = globalThis as unknown as { __ceresOiStreams?: Map<string, number> };
-const open = (g.__ceresOiStreams ??= new Map());
+const g = globalThis as unknown as { __vesperOiStreams?: Map<string, number> };
+const open = (g.__vesperOiStreams ??= new Map());
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   if (disabled()) return disabledResponse();

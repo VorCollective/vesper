@@ -11,7 +11,7 @@ import EntitySearch from '@/components/EntitySearch';
 import type { EntityHit } from '@/lib/entity-search';
 
 /**
- * CERES — selected satellite readout
+ * VESPER — selected satellite readout
  *
  * Satellites are the one layer drawn off the surface, and that broke the popup
  * they used to get. A MapLibre popup can only be anchored to a ground

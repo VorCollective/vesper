@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Minnesota, Colorado and New York cameras, from their new 511 sites.
+ * VESPER — Minnesota, Colorado and New York cameras, from their new 511 sites.
  *
  * MnDOT's 511mn.org, CDOT's COtrip and NYSDOT's 511NY moved to the CARS
  * program's "511x" app in 2026. Its map reads every camera from one keyless GeoJSON file on the
@@ -25,7 +25,7 @@ import type { CctvCamera } from './types';
  * its first still when it has no video.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 
 /** A still that has not changed for this long belongs to a camera that has stopped. */
 export const STALE_MS = 3 * 60 * 60 * 1000;
@@ -164,7 +164,7 @@ export async function loadCars511xCameras(cfg: Cars511xState): Promise<CctvCamer
     seen.add(cam.id);
     cams.push(cam);
   }
-  console.log(`[CERES] ${cfg.state} cameras — ${cfg.source}: ${cams.length} (${cams.filter(c => c.stream_url).length} live)`);
+  console.log(`[VESPER] ${cfg.state} cameras — ${cfg.source}: ${cams.length} (${cams.filter(c => c.stream_url).length} live)`);
   return cams;
 }
 

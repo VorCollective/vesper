@@ -12,7 +12,7 @@ vi.mock('@/lib/geocoder', () => ({
 
 import { GET } from './route';
 
-const ask = (query: string) => GET(new Request(`https://ceres.test/api/geosearch/shared?${query}`));
+const ask = (query: string) => GET(new Request(`https://vesper.test/api/geosearch/shared?${query}`));
 
 describe('GET /api/geosearch/shared', () => {
   beforeEach(() => {

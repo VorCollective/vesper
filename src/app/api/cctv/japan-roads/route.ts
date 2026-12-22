@@ -3,7 +3,7 @@ import { currentFrameUrl } from '../japan-roads';
 export const dynamic = 'force-dynamic';
 
 /**
- * CERES — a Japanese national-road camera's current picture.
+ * VESPER — a Japanese national-road camera's current picture.
  *
  * GET /api/cctv/japan-roads?id=<camera id>
  *   302 to the picture on www.road-info-prvs.mlit.go.jp, or 404 when the camera has none

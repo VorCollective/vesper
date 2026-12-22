@@ -5,7 +5,7 @@ import { currentOnly } from './queensland';
 import { withoutCamerasNear, type CctvCamera } from './types';
 
 /**
- * CERES — Croatia's motorway cameras (Hrvatske autoceste and Bina-Istra).
+ * VESPER — Croatia's motorway cameras (Hrvatske autoceste and Bina-Istra).
  *
  * Hrvatske autoceste (HAC), the state motorway company, shows its traffic
  * cameras on its public LiveTrafficHR map (karta.hac.hr), together with those
@@ -21,7 +21,7 @@ import { withoutCamerasNear, type CctvCamera } from './types';
  * one pin (see ./norway).
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const LIST_URL = 'https://cro3-tmp.hac.hr/api/publications/Cameras?filters=ImageUrl!=null';
 /** Pictures come every few minutes; an hour without one means the camera has stopped. */
 export const STALE_MS = 60 * 60 * 1000;
@@ -75,6 +75,6 @@ export const fetchCroatiaCameras = cachedSource('croatia', async (): Promise<Cct
   // ASFINAG's list (./asfinag) already shows HAK's copies of many of these cameras; if it is down, show them all.
   const listed = withoutCamerasNear(all, await fetchAsfinagCameras().catch(() => []), 50);
   const cams = onePerSite(await currentOnly(listed, Date.now(), CHECK_BUDGET_MS, { staleMs: STALE_MS }));
-  console.log(`[CERES] Croatia cameras — HAC and Bina-Istra: ${cams.length} sites from ${listed.length} cameras (${all.length - listed.length} left to ASFINAG)`);
+  console.log(`[VESPER] Croatia cameras — HAC and Bina-Istra: ${cams.length} sites from ${listed.length} cameras (${all.length - listed.length} left to ASFINAG)`);
   return cams;
 });

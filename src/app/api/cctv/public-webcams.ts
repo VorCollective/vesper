@@ -7,7 +7,7 @@ import {
 } from './public-webcams.generated';
 
 /**
- * CERES — webcams their operators broadcast publicly.
+ * VESPER — webcams their operators broadcast publicly.
  *
  * Until now the Netherlands was 26 pins: the Rijkswaterstaat motorway cameras
  * in netherlands.ts, and nothing else. No harbours, no coast, no city centres.

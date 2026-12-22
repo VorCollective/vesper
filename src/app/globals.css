@@ -3,9 +3,9 @@
 
 /* ═══════════════════════════════════════════════════════════════
    Vesper — Global Intelligence Platform Design System
-   Dwarf-Planet Ceres × Occator Salt Glow × Regolith Dark × Glassmorphism
+   Dwarf-Planet Vesper × Occator Salt Glow × Regolith Dark × Glassmorphism
 
-   Palette notes: wheat ochre is Ceres, Roman goddess of grain; dawn-ice is
+   Palette notes: wheat ochre is Vesper, Roman goddess of grain; dawn-ice is
    the bright sodium-carbonate salt of Occator crater seen by NASA's Dawn;
    the near-black grounds are the regolith surface of the dwarf planet.
    ═══════════════════════════════════════════════════════════════ */
@@ -21,7 +21,7 @@
   --bg-panel: rgba(14, 12, 10, 0.88);
   --bg-panel-solid: #14110E;
 
-  /* ── Wheat Ochre Accent (Ceres, goddess of grain) ── */
+  /* ── Wheat Ochre Accent (Vesper, goddess of grain) ── */
   --gold-primary: #E0A43A;
   --gold-light: #F5CE7A;
   --gold-dim: #8A6420;
@@ -234,15 +234,15 @@ html:has(.docs-root) body {
   border-radius: 10px;
 }
 
-/* ── Ceres Gold Glow ── */
-.ceres-glow {
+/* ── Vesper Gold Glow ── */
+.vesper-glow {
   box-shadow:
     0 0 20px rgba(var(--gold-rgb), 0.12),
     0 0 60px rgba(var(--gold-rgb), 0.06),
     0 4px 30px rgba(0, 0, 0, 0.5);
 }
 
-.ceres-glow-cyan {
+.vesper-glow-cyan {
   box-shadow:
     0 0 20px rgba(var(--cyan-rgb), 0.1),
     0 0 60px rgba(var(--cyan-rgb), 0.05);
@@ -276,17 +276,17 @@ html:has(.docs-root) body {
 /* ═══════════════════════════════════════════════════════════════
    ANIMATIONS
    ═══════════════════════════════════════════════════════════════ */
-@keyframes ceres-pulse {
+@keyframes vesper-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
 }
 
-@keyframes ceres-scan {
+@keyframes vesper-scan {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100vh); }
 }
 
-@keyframes ceres-rotate {
+@keyframes vesper-rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
@@ -306,7 +306,7 @@ html:has(.docs-root) body {
   50% { opacity: 0.6; }
 }
 
-.animate-ceres-pulse { animation: ceres-pulse 2s ease-in-out infinite; }
+.animate-vesper-pulse { animation: vesper-pulse 2s ease-in-out infinite; }
 .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
 .animate-data-pulse { animation: data-pulse 2s ease-in-out infinite; }
 .animate-threat-flash { animation: threat-flash 1.5s ease-in-out infinite; }
@@ -2758,7 +2758,7 @@ html[data-oi-theater] [data-map-controls] {
   transition: opacity 0.3s ease;
 }
 
-/* ── CERES OI: gold and black ──
+/* ── VESPER OI: gold and black ──
    The OI panel and workspace keep to two tones: gold leads (what is selected,
    what is live, the prediction), champagne is its quiet second where the
    platform would use cyan, and the surfaces are black rather than navy. In

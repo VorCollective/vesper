@@ -29,7 +29,7 @@ const freshGet = async () => {
 };
 
 beforeEach(() => {
-  cwd = mkdtempSync(join(tmpdir(), 'ceres-sats-'));
+  cwd = mkdtempSync(join(tmpdir(), 'vesper-sats-'));
   vi.spyOn(process, 'cwd').mockReturnValue(cwd);
   propagateTLE.mockClear();
 });

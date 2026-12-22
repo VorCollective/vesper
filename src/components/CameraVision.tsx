@@ -10,7 +10,7 @@ import { identityWords, pickVehicles, type Identity } from '@/lib/vision/identif
 import { clearLook, identifyVehicles, look, prime, sourceOf, useLook, type Look, type VisionCamera, type WatchCount } from '@/lib/vision/store';
 
 /**
- * CERES — AI Analyze on a camera.
+ * VESPER — AI Analyze on a camera.
  *
  * AI Analyze counts what is in the current frame and reads each vehicle's
  * colour; Watch follows the feed for half a minute and reports how it changed,

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { validateHost, isRateLimited, getClientIp } from '@/lib/ssrf-guard';
 
 /**
- * CERES — Scanner Proxy (Hardened)
+ * VESPER — Scanner Proxy (Hardened)
  * Rate-limited, target-validated, scope-restricted
  */
 

@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- *  CERES — AI Intelligence Analysis Endpoint
+ *  VESPER — AI Intelligence Analysis Endpoint
  *  POST /api/ai/analyze
  *  Rate-limited, multi-key Gemini integration
  * ═══════════════════════════════════════════════════════════════
@@ -220,7 +220,7 @@ export async function POST(
       );
     }
 
-    console.error('[CERES AI] Analysis error:', message);
+    console.error('[VESPER AI] Analysis error:', message);
     return NextResponse.json(
       { error: 'Intelligence analysis failed. Please try again.', code: 'ANALYSIS_FAILED' },
       { status: 500 }

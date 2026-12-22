@@ -1,6 +1,6 @@
 'use client';
 /**
- * CERES OI: an object's view.
+ * VESPER OI: an object's view.
  *
  * Whatever is selected, from the globe, the graph, the timeline, the table or
  * a list, opens here as an object: its type and identity, its properties, and

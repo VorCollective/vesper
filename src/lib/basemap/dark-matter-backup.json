@@ -1,8 +1,8 @@
 {
  "version": 8,
- "name": "CERES Dark Matter (backup)",
+ "name": "VESPER Dark Matter (backup)",
  "metadata": {
-  "ceres:about": "For when our own tile server cannot be reached. CARTO Dark Matter v1 for the OpenMapTiles schema (github.com/CartoDB/basemap-styles, BSD-3) over OpenFreeMap's OpenStreetMap tiles, fonts and icons. OpenFreeMap serves Noto Sans only, one font per label."
+  "vesper:about": "For when our own tile server cannot be reached. CARTO Dark Matter v1 for the OpenMapTiles schema (github.com/CartoDB/basemap-styles, BSD-3) over OpenFreeMap's OpenStreetMap tiles, fonts and icons. OpenFreeMap serves Noto Sans only, one font per label."
  },
  "sources": {
   "openfreemap": {

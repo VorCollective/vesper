@@ -3,7 +3,7 @@ import { currentOnly } from './queensland';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — City of Tallinn cameras (ristmikud.tallinn.ee)
+ * VESPER — City of Tallinn cameras (ristmikud.tallinn.ee)
  *
  * The city's crossing cameras, about 240, and the 20 at its park-and-ride
  * lots. The city's public GIS has both as layers of its transport map,
@@ -21,7 +21,7 @@ import type { CctvCamera } from './types';
  * the city; none is in both.
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 const LAYERS = 'https://gis.tallinn.ee/arcgis/rest/services/veebikaart/transport_ja_parkimine/MapServer';
 /** Traffic cameras, and park-and-ride cameras. */
 export const LAYER_URLS = [1, 3].map(n => `${LAYERS}/${n}/query?where=1%3D1&outFields=name,www&outSR=4326&f=json`);
@@ -72,6 +72,6 @@ export const fetchTallinnCameras = cachedSource('tallinn', async (): Promise<Cct
   const seen = new Set<string>();
   const listed = (await Promise.all(LAYER_URLS.map(load))).flat().filter(c => !seen.has(c.id) && !!seen.add(c.id));
   const cams = await currentOnly(listed, Date.now(), CHECK_BUDGET_MS, { staleMs: STALE_MS });
-  console.log(`[CERES] Tallinn cameras: ${cams.length} current of ${listed.length}`);
+  console.log(`[VESPER] Tallinn cameras: ${cams.length} current of ${listed.length}`);
   return cams;
 });

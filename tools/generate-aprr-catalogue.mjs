@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const BASE = 'https://voyage.aprr.fr';
 const OUT = fileURLToPath(new URL('../src/app/api/cctv/aprr.generated.ts', import.meta.url));
-const UA = 'CERES-CCTV/1.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER-CCTV/1.0 (+https://vesper.vorcollective.dev)';
 const TIMEOUT_MS = 20_000;
 const CONCURRENCY = 4;
 
@@ -85,7 +85,7 @@ const body = cameras.map(c => `  ${JSON.stringify(c)},`).join('\n');
 writeFileSync(OUT, `import type { CctvCamera } from './types';
 
 /**
- * CERES — APRR / AREA motorway webcams (GENERATED).
+ * VESPER — APRR / AREA motorway webcams (GENERATED).
  *
  * Written by tools/generate-aprr-catalogue.mjs from voyage.aprr.fr — do not
  * edit by hand. Each stream_url is a Viewsurf redirect to that camera's newest

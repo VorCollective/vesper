@@ -14,7 +14,7 @@ import {
 } from '@/lib/satellite-view';
 
 /**
- * CERES — what the selected satellite or aircraft is over
+ * VESPER — what the selected satellite or aircraft is over
  *
  * A small globe of Esri World Imagery looking straight down from the
  * satellite or aircraft, the way a camera underneath would. It follows it

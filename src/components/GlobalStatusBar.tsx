@@ -118,7 +118,7 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
             .slice(0, 5);
           setQuakes(majorQuakes);
         }
-      } catch (e) { console.warn('[CERES] Suppressed error:', e instanceof Error ? e.message : e); }
+      } catch (e) { console.warn('[VESPER] Suppressed error:', e instanceof Error ? e.message : e); }
     };
     fetchData();
     const iv = setInterval(fetchData, 60000);
@@ -145,7 +145,7 @@ export default function GlobalStatusBar({ revealed = true }: { revealed?: boolea
         {/* ── LEFT: Social & Community Links ── */}
         <div className="flex-shrink-0 h-full flex items-center pointer-events-auto">
           {/* GitHub — highlighted */}
-          <a href="https://github.com/VorCollective/ceres" target="_blank" rel="noopener noreferrer" title="Vesper on GitHub"
+          <a href="https://github.com/VorCollective/vesper" target="_blank" rel="noopener noreferrer" title="Vesper on GitHub"
             className="h-full px-3 flex items-center gap-1.5 bg-white/[0.04] hover:bg-[var(--gold-primary)]/15 border-r border-white/[0.04] transition-all duration-200 group"
           >
             <svg className="w-3.5 h-3.5 text-white/60 group-hover:text-[var(--gold-primary)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

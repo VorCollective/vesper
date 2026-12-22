@@ -2,18 +2,18 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Seoul traffic cameras (TOPIS, Seoul Metropolitan Government)
+ * VESPER — Seoul traffic cameras (TOPIS, Seoul Metropolitan Government)
  *
  * The camera search of Seoul's transport centre, topis.seoul.go.kr, lists its
  * cameras with a point and a name, without a key: about 500 on the urban
  * expressways and main roads, from the city and the Seoul police. The list
  * does not say where a camera's live stream is; the map asks for that when a
- * camera is opened (selectCctvInfo.do), and so does CERES: a camera's
+ * camera is opened (selectCctvInfo.do), and so does VESPER: a camera's
  * stream_url is /api/cctv/stream?src=seoul, which looks the stream up and
  * redirects to it (HLS, mostly 720×480, Access-Control-Allow-Origin: *).
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const LIST_URL = 'https://topis.seoul.go.kr/map/cctv/selectCctvList.do';
 
 /** Seoul, padded; a row outside it is mis-geocoded. */
@@ -61,6 +61,6 @@ export const fetchSeoulCameras = cachedSource('seoul', async (): Promise<CctvCam
   const cams = rows
     .map(mapTopisCamera)
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !!seen.add(c.id));
-  console.log(`[CERES] Seoul cameras — TOPIS: ${cams.length}`);
+  console.log(`[VESPER] Seoul cameras — TOPIS: ${cams.length}`);
   return cams;
 });

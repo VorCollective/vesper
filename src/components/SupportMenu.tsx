@@ -12,8 +12,8 @@ const Github = ({ className }: { className?: string }) => (
 );
 
 /*
- * One SUPPORT button in place of two pills. Ko-fi (for the original Osiris
- * project this is forked from) and the Ceres source used to sit side by side
+ * One SUPPORT button in place of two pills. Ko-fi (for the original Vesper
+ * project this is forked from) and the Vesper source used to sit side by side
  * in the header; both are ways to back the work, so they are one choice now.
  */
 const OPTIONS = [
@@ -25,10 +25,10 @@ const OPTIONS = [
     color: 'var(--gold-primary)',
   },
   {
-    href: 'https://github.com/VorCollective/ceres',
+    href: 'https://github.com/VorCollective/vesper',
     Icon: Github,
     label: 'SOURCE ON GITHUB',
-    detail: 'github.com/VorCollective/ceres',
+    detail: 'github.com/VorCollective/vesper',
     color: 'var(--cyan-primary)',
   },
 ] as const;
@@ -73,7 +73,7 @@ export default function SupportMenu({ compact = false }: { compact?: boolean }) 
           compact ? 'px-2 py-1' : 'px-3 py-1.5 shadow-[0_0_10px_rgba(224,164,58,0.12)]'
         }`}
       >
-        <div className={`${compact ? 'w-1 h-1' : 'w-1.5 h-1.5'} rounded-full bg-[var(--gold-primary)] animate-ceres-pulse`} />
+        <div className={`${compact ? 'w-1 h-1' : 'w-1.5 h-1.5'} rounded-full bg-[var(--gold-primary)] animate-vesper-pulse`} />
         <span className="text-[var(--gold-primary)] font-bold">SUPPORT</span>
         <ChevronDown
           className={`w-2.5 h-2.5 text-[var(--gold-primary)] transition-transform ${open ? 'rotate-180' : ''}`}

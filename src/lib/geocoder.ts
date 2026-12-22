@@ -3,15 +3,15 @@ import { dirname, join } from 'node:path';
 import { httpJson } from '@/lib/httpJson';
 
 /**
- * CERES — the CERES geocoder, for place search.
+ * VESPER — the VESPER geocoder, for place search.
  *
- * When CERES_GEOCODER_URL is set, the search box and directions search ask
+ * When VESPER_GEOCODER_URL is set, the search box and directions search ask
  * the geocoder the deployment runs itself, over OpenStreetMap data, through
  * /api/geosearch and this module. A server of our own has no usage policy for
  * our traffic to outgrow.
  *
- * Without CERES_GEOCODER_URL, a copy asks the shared search of an CERES
- * deployment that runs one — ceres.vorcollective.dev unless SHARED_SEARCH_URL says
+ * Without VESPER_GEOCODER_URL, a copy asks the shared search of an VESPER
+ * deployment that runs one — vesper.vorcollective.dev unless SHARED_SEARCH_URL says
  * otherwise — so it gets the same streets and addresses with nothing to set
  * up. When that cannot answer either, the browser searches Wikipedia,
  * Wikidata and the built-in place list instead (lib/geosearch.ts). So the
@@ -33,10 +33,10 @@ import { httpJson } from '@/lib/httpJson';
  */
 
 /** The geocoder's address, e.g. `http://geocoder.internal:2322`; empty turns lookups off. */
-const baseUrl = () => (process.env.CERES_GEOCODER_URL || '').trim().replace(/\/+$/, '');
+const baseUrl = () => (process.env.VESPER_GEOCODER_URL || '').trim().replace(/\/+$/, '');
 
-/** Where a copy without a geocoder searches instead: the deployment that runs ceres.vorcollective.dev. */
-export const DEFAULT_SHARED_SEARCH = 'https://ceres.vorcollective.dev/api/geosearch/shared';
+/** Where a copy without a geocoder searches instead: the deployment that runs vesper.vorcollective.dev. */
+export const DEFAULT_SHARED_SEARCH = 'https://vesper.vorcollective.dev/api/geosearch/shared';
 
 /** The shared search to ask; empty when SHARED_SEARCH_URL is `off`. Unset or blank means the default. */
 const sharedUrl = () => {
@@ -72,7 +72,7 @@ let downUntil = 0;
 /** Counted so the health check can show what we are actually sending. */
 const stats = { served: 0, fromCache: 0, sent: 0, refused: 0, failed: 0 };
 
-const snapshotPath = () => process.env.CERES_GEOCODER_CACHE || join(process.cwd(), '.cache', 'geocoder.json');
+const snapshotPath = () => process.env.VESPER_GEOCODER_CACHE || join(process.cwd(), '.cache', 'geocoder.json');
 
 let loaded: Promise<void> | null = null;
 let dirty = false;
@@ -80,7 +80,7 @@ let dirty = false;
 /** Reads the cache written by an earlier run, once. */
 function ensureLoaded(): Promise<void> {
   loaded ??= (async () => {
-    if (process.env.CERES_GEOCODER_CACHE === 'off') return;
+    if (process.env.VESPER_GEOCODER_CACHE === 'off') return;
     try {
       const raw = await fs.readFile(snapshotPath(), 'utf8');
       const saved = JSON.parse(raw) as Record<string, Entry>;
@@ -88,7 +88,7 @@ function ensureLoaded(): Promise<void> {
       for (const [key, entry] of Object.entries(saved)) {
         if (entry && entry.expires > now) cache.set(key, entry);
       }
-      console.log(`[CERES] Place cache restored: ${cache.size} answers from disk`);
+      console.log(`[VESPER] Place cache restored: ${cache.size} answers from disk`);
     } catch { /* first run, or an unreadable snapshot — start empty */ }
   })();
   return loaded;
@@ -97,7 +97,7 @@ function ensureLoaded(): Promise<void> {
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 function scheduleSave() {
   dirty = true;
-  if (saveTimer || process.env.CERES_GEOCODER_CACHE === 'off') return;
+  if (saveTimer || process.env.VESPER_GEOCODER_CACHE === 'off') return;
   // Batched: a burst of lookups costs one write, a minute after the first.
   saveTimer = setTimeout(() => {
     saveTimer = null;
@@ -116,7 +116,7 @@ async function save(): Promise<void> {
     await fs.writeFile(temporary, JSON.stringify(Object.fromEntries(cache)), 'utf8');
     await fs.rename(temporary, path);
   } catch (error) {
-    console.warn('[CERES] Could not save the place cache:', error);
+    console.warn('[VESPER] Could not save the place cache:', error);
   }
 }
 
@@ -169,7 +169,7 @@ export async function geocoder<T>(params: GeocoderParams): Promise<T | null> {
 
 /**
  * Ask the shared search (`q`, and `lat`/`lng` for the bias), for a copy with
- * no geocoder of its own. It answers `{ results }` already in CERES's shape,
+ * no geocoder of its own. It answers `{ results }` already in VESPER's shape,
  * under the same cache, queue and rest as the geocoder. Resolves null when it
  * is off, refused or did not answer.
  */
@@ -219,7 +219,7 @@ async function ask<T>(url: string, key: string): Promise<T | null> {
     } catch (error) {
       stats.failed++;
       downUntil = Date.now() + BACKOFF_MS;
-      console.warn('[CERES] Place search failed:', error instanceof Error ? error.message : error);
+      console.warn('[VESPER] Place search failed:', error instanceof Error ? error.message : error);
       return null;
     } finally {
       release();

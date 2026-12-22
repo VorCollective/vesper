@@ -98,10 +98,10 @@ describe('Singapore cameras', () => {
   it('redirects to the current picture, and answers 404 when there is none', async () => {
     vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
     serve(body(row('2701', pic('first'))));
-    const hit = await GET(new Request('https://ceres.vorcollective.dev/api/cctv/singapore?id=2701&_t=1'));
+    const hit = await GET(new Request('https://vesper.vorcollective.dev/api/cctv/singapore?id=2701&_t=1'));
     expect(hit.status).toBe(302);
     expect(hit.headers.get('location')).toBe(pic('first'));
-    const miss = await GET(new Request('https://ceres.vorcollective.dev/api/cctv/singapore?id=4799'));
+    const miss = await GET(new Request('https://vesper.vorcollective.dev/api/cctv/singapore?id=4799'));
     expect(miss.status).toBe(404);
   });
 

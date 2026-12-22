@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 /**
- * CERES — Global Infrastructure API
+ * VESPER — Global Infrastructure API
  * Tracks critical global infrastructure: Nuclear Power Plants worldwide
  * Comprehensive coverage including all Russian, Chinese, and strategically important facilities
  */

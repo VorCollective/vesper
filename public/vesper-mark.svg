@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Vesper OSINT orbital lattice mark</title>
+  <desc id="desc">A dimensional midnight sphere wrapped in cyan and amber intelligence orbit lines with a central signal aperture.</desc>
+  <defs>
+    <radialGradient id="core" cx="35%" cy="28%" r="78%"><stop offset="0" stop-color="#31495c"/><stop offset=".35" stop-color="#152936"/><stop offset=".8" stop-color="#07141e"/><stop offset="1" stop-color="#02070b"/></radialGradient>
+    <linearGradient id="rim" x1="80" y1="52" x2="432" y2="468" gradientUnits="userSpaceOnUse"><stop stop-color="#9bf4ff"/><stop offset=".32" stop-color="#32c7dc"/><stop offset=".66" stop-color="#e9b84b"/><stop offset="1" stop-color="#8d4d20"/></linearGradient>
+    <linearGradient id="orbit" x1="78" y1="128" x2="440" y2="386" gradientUnits="userSpaceOnUse"><stop stop-color="#d7ffff"/><stop offset=".28" stop-color="#35d2e7"/><stop offset=".72" stop-color="#f2c45d"/><stop offset="1" stop-color="#b7662d"/></linearGradient>
+    <linearGradient id="aperture" x1="185" y1="178" x2="338" y2="343" gradientUnits="userSpaceOnUse"><stop stop-color="#efffff"/><stop offset=".35" stop-color="#5ae0eb"/><stop offset="1" stop-color="#c07a31"/></linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#000" flood-opacity=".65"/></filter>
+    <clipPath id="globeClip"><circle cx="256" cy="256" r="164"/></clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="207" fill="#02080d" opacity=".8" filter="url(#shadow)"/>
+  <circle cx="256" cy="256" r="171" fill="url(#core)" stroke="url(#rim)" stroke-width="9"/>
+  <g clip-path="url(#globeClip)" fill="none" stroke-linecap="round">
+    <ellipse cx="256" cy="256" rx="164" ry="57" stroke="#46c9dc" stroke-opacity=".35" stroke-width="2"/>
+    <ellipse cx="256" cy="256" rx="164" ry="108" stroke="#46c9dc" stroke-opacity=".22" stroke-width="2"/>
+    <ellipse cx="256" cy="256" rx="66" ry="164" stroke="#e2b34c" stroke-opacity=".28" stroke-width="2"/>
+    <ellipse cx="256" cy="256" rx="116" ry="164" stroke="#e2b34c" stroke-opacity=".18" stroke-width="2"/>
+    <path d="M91 219 Q256 174 421 219 M91 294 Q256 338 421 294" stroke="#9bf4ff" stroke-opacity=".18" stroke-width="2"/>
+    <path d="M153 105 Q256 256 359 407 M359 105 Q256 256 153 407" stroke="#f2c45d" stroke-opacity=".12" stroke-width="2"/>
+  </g>
+  <g fill="none" stroke="url(#orbit)" stroke-linecap="round" filter="url(#glow)">
+    <ellipse cx="256" cy="256" rx="224" ry="76" transform="rotate(-18 256 256)" stroke-width="8"/>
+    <path d="M50 314 C112 392 355 435 449 235" stroke-width="5" opacity=".92"/>
+    <path d="M77 182 C164 78 394 82 441 254" stroke-width="3" opacity=".7"/>
+  </g>
+  <g fill="#d9ffff" filter="url(#glow)"><circle cx="77" cy="182" r="7"/><circle cx="449" cy="235" r="8"/><circle cx="153" cy="407" r="5"/></g>
+  <g transform="translate(256 256)" filter="url(#shadow)">
+    <path d="M0-91 L58-57 L58 26 L0 91 L-58 26 L-58-57 Z" fill="#07141e" stroke="url(#aperture)" stroke-width="7"/>
+    <path d="M0-56 L34-35 L34 17 L0 57 L-34 17 L-34-35 Z" fill="url(#aperture)" opacity=".92"/>
+    <path d="M-13-27 L0-37 L13-27 L13 18 L0 30 L-13 18 Z" fill="#061019"/>
+    <circle cx="0" cy="-3" r="8" fill="#eaffff" filter="url(#glow)"/>
+    <path d="M-91 0 H-48 M48 0 H91 M0-91 V-57 M0 57 V91" stroke="#9bf4ff" stroke-width="3" opacity=".8"/>
+  </g>
+  <path d="M140 428 Q256 470 372 428" fill="none" stroke="#e9b84b" stroke-width="3" opacity=".65"/>
+</svg>

@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const BASE = 'https://www.mdottraffic.com';
 const OUT = fileURLToPath(new URL('../src/app/api/cctv/mississippi.generated.ts', import.meta.url));
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 const TIMEOUT_MS = 20_000;
 const CONCURRENCY = 4;
 /** Mississippi, padded; a site outside it is mis-geocoded. */
@@ -145,7 +145,7 @@ async function main() {
   writeFileSync(OUT, `import type { CctvCamera } from './types';
 
 /**
- * CERES — Mississippi DOT (MDOTtraffic) cameras (GENERATED).
+ * VESPER — Mississippi DOT (MDOTtraffic) cameras (GENERATED).
  *
  * Written by tools/generate-mississippi-catalogue.mjs from mdottraffic.com — do
  * not edit by hand. One camera per site; each stream_url leads to that

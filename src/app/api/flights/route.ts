@@ -39,7 +39,7 @@ const REGIONS = [
   // Australia
   { lat:-25.0,  lon: 133.0 }, // Central Australia
   { lat:-33.0,  lon: 151.0 }, // Eastern Australia (Sydney)
-  // Africa — CERES expanded this from two points to a grid over every major
+  // Africa — VESPER expanded this from two points to a grid over every major
   // hub, because the continent was the emptiest part of the map.
   { lat:  0.0,  lon:  20.0 }, // Central Africa (Congo basin)
   { lat:-26.0,  lon:  28.0 }, // South Africa (JNB)
@@ -64,7 +64,7 @@ const REGIONS = [
   { lat:-23.0,  lon: -46.0 }, // São Paulo / Rio
 ];
 
-/* ── CERES — Africa coverage pass ──
+/* ── VESPER — Africa coverage pass ──
    OpenSky's community receivers are thin over most of the continent (live
    check: ~217 of 11,241 global states were over Africa), while adsb.fi's
    network had far more over Kenya alone. So on top of the global snapshot,
@@ -355,17 +355,17 @@ async function getOpenSkyToken(): Promise<string | null> {
         signal: AbortSignal.timeout(10000),
       }
     );
-    if (!res.ok) { console.warn('[CERES] OpenSky token failed:', res.status); return null; }
+    if (!res.ok) { console.warn('[VESPER] OpenSky token failed:', res.status); return null; }
     const data = await res.json();
     if (!data.access_token) {
-      console.warn('[CERES] OpenSky token response missing access_token');
+      console.warn('[VESPER] OpenSky token response missing access_token');
       return null;
     }
     osToken = data.access_token;
     osTokenExpiry = Date.now() + ((data.expires_in || 1800) - 60) * 1000;
     return osToken;
   } catch (e) {
-    console.warn('[CERES] OpenSky token error:', e);
+    console.warn('[VESPER] OpenSky token error:', e);
     return null;
   }
 }
@@ -419,7 +419,7 @@ export async function GET() {
 
     const [milRes, africaSweep, osRes] = await Promise.allSettled([
       stealthFetch(`${ADSBFI_BASE}/mil`, { signal: AbortSignal.timeout(15000) }),
-      // CERES: the Africa hub pass runs alongside the global sources.
+      // VESPER: the Africa hub pass runs alongside the global sources.
       sweepAfrica(),
       skipOpenSky
         ? Promise.reject(new Error('OpenSky in cooldown'))
@@ -437,19 +437,19 @@ export async function GET() {
           const data = await milRes.value.json();
           ingestAc(data.ac || [], allRaw, seenHex);
         } catch (e) {
-          console.warn('[CERES] adsb.fi mil parse error:', e);
+          console.warn('[VESPER] adsb.fi mil parse error:', e);
         }
       } else {
-        console.warn('[CERES] adsb.fi mil feed returned', milRes.value.status);
+        console.warn('[VESPER] adsb.fi mil feed returned', milRes.value.status);
         await milRes.value.body?.cancel();
       }
     }
     const milCount = allRaw.length;
 
-    // CERES: merge the Africa hub pass. Aircraft already in the global
+    // VESPER: merge the Africa hub pass. Aircraft already in the global
     // snapshot or the military feed are skipped by hex.
     const africaRaw = africaSweep.status === 'fulfilled' ? africaSweep.value.raw : [];
-    if (africaSweep.status === 'rejected') console.warn('[CERES] Africa sweep failed:', africaSweep.reason);
+    if (africaSweep.status === 'rejected') console.warn('[VESPER] Africa sweep failed:', africaSweep.reason);
     const africaBefore = allRaw.length;
     ingestAc(africaRaw, allRaw, seenHex);
     const africaCount = allRaw.length - africaBefore;
@@ -459,7 +459,7 @@ export async function GET() {
     if (osRes.status === 'fulfilled') {
       if (osRes.value.status === 429) {
         openSkyCooldownUntil = Date.now() + OPENSKY_COOLDOWN;
-        console.warn('[CERES] OpenSky 429 — cooling down 15 min');
+        console.warn('[VESPER] OpenSky 429 — cooling down 15 min');
         await osRes.value.body?.cancel();
       } else if (osRes.value.ok) {
         try {
@@ -480,11 +480,11 @@ export async function GET() {
             osSnapshotTime = Date.now();
           }
         } catch (e) {
-          console.warn('[CERES] OpenSky parse error:', e);
+          console.warn('[VESPER] OpenSky parse error:', e);
         }
       } else {
         // A rejected token surfaces here as a 401 — previously discarded silently.
-        console.warn('[CERES] OpenSky returned', osRes.value.status);
+        console.warn('[VESPER] OpenSky returned', osRes.value.status);
         await osRes.value.body?.cancel();
       }
     }
@@ -501,7 +501,7 @@ export async function GET() {
     // 60s maxDuration above.
     if (!openSkyWorked) {
       source = 'regional';
-      console.warn('[CERES] no OpenSky snapshot — falling back to adsb.fi regional sweep');
+      console.warn('[VESPER] no OpenSky snapshot — falling back to adsb.fi regional sweep');
 
       for (const r of REGIONS) {
         ingestAc(await fetchAdsbFiRegion(r.lat, r.lon), allRaw, seenHex);
@@ -510,7 +510,7 @@ export async function GET() {
 
       if (allRaw.length === 0) {
         console.error(
-          '[CERES] every flight provider returned zero aircraft — ' +
+          '[VESPER] every flight provider returned zero aircraft — ' +
           'set OPENSKY_CLIENT_ID/OPENSKY_CLIENT_SECRET (free at opensky-network.org); ' +
           'the anonymous 400 credits/day pool cannot sustain a live map'
         );
@@ -560,7 +560,7 @@ export async function GET() {
         opensky_auth:    hasOpenSkyCreds(),
         opensky_age_s:   osSnapshotTime ? Math.round((Date.now() - osSnapshotTime) / 1000) : null,
       },
-      // How much of the feed sits over Africa: the number CERES's coverage
+      // How much of the feed sits over Africa: the number VESPER's coverage
       // work exists to move.
       coverage: {
         africa: allRaw.filter(a => isOverAfrica(a.lat, a.lon)).length,
@@ -581,11 +581,11 @@ export async function GET() {
       },
     });
   } catch (error) {
-    console.error('[CERES] Flight fetch error:', error);
+    console.error('[VESPER] Flight fetch error:', error);
     fetchPromise = null;
     // Stale-cache fallback: return last known good data instead of blank map
     if (cachedData) {
-      console.warn('[CERES] Returning stale flight cache as fallback');
+      console.warn('[VESPER] Returning stale flight cache as fallback');
       return NextResponse.json({ ...cachedData, source: (cachedData.source || 'unknown') + '+stale' }, {
         headers: { 'Cache-Control': 'no-store, max-age=0' },
       });

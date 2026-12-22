@@ -1,35 +1,35 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // No snapshot file is written or read during tests.
-process.env.CERES_GEOCODER_CACHE = 'off';
+process.env.VESPER_GEOCODER_CACHE = 'off';
 
 const httpJson = vi.fn();
 vi.mock('@/lib/httpJson', () => ({
   httpJson: (...args: unknown[]) => httpJson(...args),
-  CERES_UA: 'test',
+  VESPER_UA: 'test',
 }));
 
 const { geocoder, geocoderStats, clearGeocoderCache, sharedSearch, sharedSearchConfigured } = await import('./geocoder');
 
 beforeEach(() => {
-  process.env.CERES_GEOCODER_URL = 'http://geocoder.test:2322/';
+  process.env.VESPER_GEOCODER_URL = 'http://geocoder.test:2322/';
   delete process.env.SHARED_SEARCH_URL;
   clearGeocoderCache();
   httpJson.mockReset();
 });
 
 describe('sharedSearch', () => {
-  it('asks ceres.vorcollective.dev by default, so a copy needs nothing set up', async () => {
+  it('asks vesper.vorcollective.dev by default, so a copy needs nothing set up', async () => {
     httpJson.mockResolvedValue({ results: [] });
     await sharedSearch({ q: 'Lviv', lat: '49.8', lng: '24' });
-    expect(httpJson.mock.calls[0][0]).toBe('https://ceres.vorcollective.dev/api/geosearch/shared?q=Lviv&lat=49.8&lng=24');
+    expect(httpJson.mock.calls[0][0]).toBe('https://vesper.vorcollective.dev/api/geosearch/shared?q=Lviv&lat=49.8&lng=24');
   });
 
   it('asks another deployment when told to, and nothing when it is off', async () => {
-    process.env.SHARED_SEARCH_URL = 'https://ceres.example/api/geosearch/shared';
+    process.env.SHARED_SEARCH_URL = 'https://vesper.example/api/geosearch/shared';
     httpJson.mockResolvedValue({ results: [] });
     await sharedSearch({ q: 'Lviv' });
-    expect(httpJson.mock.calls[0][0]).toBe('https://ceres.example/api/geosearch/shared?q=Lviv');
+    expect(httpJson.mock.calls[0][0]).toBe('https://vesper.example/api/geosearch/shared?q=Lviv');
 
     process.env.SHARED_SEARCH_URL = 'off';
     expect(sharedSearchConfigured()).toBe(false);
@@ -47,7 +47,7 @@ describe('sharedSearch', () => {
 
 describe('geocoder', () => {
   it('asks nothing at all when no geocoder is configured', async () => {
-    delete process.env.CERES_GEOCODER_URL;
+    delete process.env.VESPER_GEOCODER_URL;
     expect(await geocoder({ q: 'Sumy' })).toBeNull();
     expect(httpJson).not.toHaveBeenCalled();
     expect(geocoderStats().configured).toBe(false);

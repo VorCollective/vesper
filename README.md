@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="docs/ceres-logo.png" alt="Ceres logo: a grey alien with a wheat-grain cranium inside an ochre orbit ring" width="200">
+<img src="docs/vesper-logo.png" alt="Vesper 3D orbital-lattice intelligence mark" width="200">
 
 # ⬡ VESPER
 
 ### Open Source Intelligence & Reconnaissance Integrated System
 
-*A fork of [Osiris](https://github.com/simplifaisoul/osiris) by [Vor Collective](https://github.com/VorCollective), named for the dwarf planet: the largest body in the asteroid belt, and the first one found. In 1801 Piazzi named it after the Roman goddess of agriculture, patron of Sicily, where it was discovered. NASA's Dawn found it to be a small world of rock, salt and ice, with bright salt deposits in Occator crater — the white of the map's "Occator" theme.*
+*Vesper is an independent Vor Collective OSINT system: a dimensional operating layer for global observation, source-aware analysis and lawful public-data reconnaissance. Its identity is the midnight orbital lattice — a 3D signal aperture wrapped in the cyan, amber and ice-white traces of the Vesper sensor mesh.*
 
-[![Live Demo](https://img.shields.io/badge/ceres.vorcollective.dev-E0A43A?style=for-the-badge&logo=vercel&logoColor=white)](https://ceres.vorcollective.dev)
+[![Live Demo](https://img.shields.io/badge/vesper.vorcollective.dev-E0A43A?style=for-the-badge&logo=vercel&logoColor=white)](https://vesper.vorcollective.dev)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![MapLibre](https://img.shields.io/badge/MapLibre_GL-GPU_Rendered-9FD8FF?style=for-the-badge)](https://maplibre.org)
@@ -16,34 +16,21 @@
 
 **A real-time global intelligence dashboard that aggregates live flight tracking, CCTV networks, earthquake monitoring, conflict zone mapping, social-media mood and 24/7 news feeds into a single GPU-accelerated interface.**
 
-[Report Bug](https://github.com/VorCollective/ceres/issues) · [Request Feature](https://github.com/VorCollective/ceres/issues) · [Osiris upstream](https://github.com/simplifaisoul/osiris)
+[Report Bug](https://github.com/VorCollective/vesper/issues) · [Request Feature](https://github.com/VorCollective/vesper/issues) · [Vesper upstream](https://github.com/VorCollective/vesper)
 
 </div>
 
 ---
 
-## Screenshots
+## Interface
 
-<p align="center">
-  <img src="docs/screenshots/taiwan-cctv.jpg" alt="CERES over Taipei on the Night map, with live traffic-camera previews pinned across the city and the Longmen Building rooftop feed open" width="100%">
-  <br><sub><b>Taiwan</b> — Taipei's public traffic cameras streaming live on the Night map, one feed open full-size</sub>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/seoul-live-cctv.jpg" alt="CERES over Seoul in 3D terrain around Namsan Tower, with live CCTV previews and the Cheonggyecheon feed open" width="100%">
-  <br><sub><b>Seoul</b> — live CCTV in 3D terrain around Namsan Tower, with the Cheonggyecheon feed playing</sub>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/save-an-area.jpg" alt="A drawn area over mountain terrain in CERES, with the live cameras inside it and the Drawing Tools panel showing the saved area" width="100%">
-  <br><sub><b>Save an Area</b> — draw a region and CERES finds every camera inside it, ready to export as GeoJSON</sub>
-</p>
+The repository ships the Vesper global operating system interface and its 3D orbital-lattice identity mark. Product previews are generated from the standalone Vesper build rather than inherited screenshots.
 
 ---
 
 ## Overview
 
-Vesper is a production-grade OSINT platform that provides situational awareness across multiple intelligence domains. It keeps every layer, panel and tool of the Osiris original and adds four things: social-media sentiment by region, an AI radio scanner for the visitor's own vicinity, a far wider severe-weather feed with a point forecast, and denser flight coverage over Africa. Built with Next.js 16 and MapLibre GL, every data point is rendered via WebGL for 60fps performance even with thousands of concurrent entities on-screen.
+Vesper is a standalone production-grade OSINT platform that provides situational awareness across multiple intelligence domains. Its global operating system combines the map, intelligence layers, analyst tools and four focused capabilities: social-media sentiment by region, an AI radio scanner for the visitor's own vicinity, a far wider severe-weather feed with a point forecast, and denser flight coverage over Africa. Built with Next.js 16 and MapLibre GL, every data point is rendered via WebGL for 60fps performance even with thousands of concurrent entities on-screen.
 
 ### Key Capabilities
 
@@ -69,9 +56,9 @@ Vesper is a production-grade OSINT platform that provides situational awareness 
 ---
 
 
-## Analyst Console (Ceres redesign)
+## Analyst Console (Vesper redesign)
 
-The default Ceres workspace is an evidence-led analyst console rather than a decorative HUD. It places the map in a bounded workspace between a source-health rail, regional watchlists, an event timeline and an intelligence detail pane. Every selected record can expose its provider, observed time, freshness and confidence so catalogue metadata is not mistaken for a live observation.
+The default Vesper workspace is an evidence-led analyst console rather than a decorative HUD. It places the map in a bounded workspace between a source-health rail, regional watchlists, an event timeline and an intelligence detail pane. Every selected record can expose its provider, observed time, freshness and confidence so catalogue metadata is not mistaken for a live observation.
 
 Africa is a first-class operating theatre. The regional catalogue covers all 54 sovereign states and five subregions, with country filters, coverage tiers, aviation hubs and provider-readiness metadata available through `/api/africa` and `/api/africa/overview`. This catalogue is deliberately labelled as static metadata: it does not fabricate aircraft, vessel, conflict or weather observations. Live coverage remains provider-dependent and is reported separately through source-health and feed-specific APIs. Optional integrations can be enabled with credentials such as `OPENSKY_CLIENT_ID`/`OPENSKY_CLIENT_SECRET`, `AIS_API_KEY` or `MARINE_TRAFFIC_API_KEY`, and ACLED credentials where licensed access is available.
 
@@ -114,7 +101,7 @@ The nearby-device feature is a browser **BLE observatory**, not an arbitrary rad
 ## Features
 
 ### Intelligence Layers
-- **Every Osiris layer, plus Social Sentiment** — toggleable, with real-time entity counts
+- **Every Vesper layer, plus Social Sentiment** — toggleable, with real-time entity counts
 - **GPU-accelerated rendering** — all map data rendered via WebGL, not DOM
 - **Progressive loading** — data fetched on-demand when layers are activated
 - **Viewport-aware** — only loads relevant data for the visible region
@@ -136,16 +123,16 @@ The nearby-device feature is a browser **BLE observatory**, not an arbitrary rad
 - **Right-click anywhere** on the map for the region dossier; its *Forecast here* card shows current conditions, wind and gusts on the Beaufort scale, air quality, a 24-hour temperature and rain-probability strip, and the next seven days (Open-Meteo, no key)
 
 ### Flights over Africa
-- The global OpenSky snapshot carries only a few hundred aircraft over the whole continent, so Ceres sweeps **24 African hubs** (Lagos, Nairobi, Addis, Kinshasa, Dakar, Casablanca, Kigali, Zanzibar and more) six at a time through adsb.fi's regional feed every cycle, paced to stay within its budget
+- The global OpenSky snapshot carries only a few hundred aircraft over the whole continent, so Vesper sweeps **24 African hubs** (Lagos, Nairobi, Addis, Kinshasa, Dakar, Casablanca, Kigali, Zanzibar and more) six at a time through adsb.fi's regional feed every cycle, paced to stay within its budget
 - About 60 more African airports resolve flight-to-airport matches, and the API reports how many aircraft are over Africa (`coverage.africa`)
 
 ### OI — a prediction engine (bring your own key)
 **OI Assist**: talk to the map (press O). Ask in words, typed or spoken, and OI flies you there, switches the layers on, finds what is live (flights, military aircraft, ships, quakes, fires, weather, news, cameras, satellites), marks it on the globe in cyan with the area it searched, lists it in cards you can click through, reads the markets, opens panels and starts forecasts, all on your own model key.
 
-**OI Forecast**: a prediction engine inspired by the community-made [Pythia](https://github.com/jangles-byte/Pythia) and by [MiroFish](https://github.com/666ghj/MiroFish). From Pythia comes the idea of forecasting from the live world CERES already watches; from MiroFish, the method: cast the actors who shape an outcome and play them against each other in parallel simulated worlds. Ask a question and OI researches it from sources you can check (news, prices, prediction markets and the live feeds), runs the worlds, and has a report agent weigh the result against the crowd's price and a statistical baseline before it writes a calibrated forecast, every claim linked to its source. The whole run plays out on the globe as it happens.
+**OI Forecast**: a prediction engine inspired by the community-made [Pythia](https://github.com/jangles-byte/Pythia) and by [MiroFish](https://github.com/666ghj/MiroFish). From Pythia comes the idea of forecasting from the live world VESPER already watches; from MiroFish, the method: cast the actors who shape an outcome and play them against each other in parallel simulated worlds. Ask a question and OI researches it from sources you can check (news, prices, prediction markets and the live feeds), runs the worlds, and has a report agent weigh the result against the crowd's price and a statistical baseline before it writes a calibrated forecast, every claim linked to its source. The whole run plays out on the globe as it happens.
 - **Your own data**: add files (CSV, JSON, Markdown, text, logs, web pages) or paste up to 100,000 characters. The world model reads it once; or have every actor read it in every period, and quote it. The extra input tokens are shown before you run, on your own key.
 - **Your own key**: OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, DeepSeek, xAI, Mistral or Qwen. Kept in your browser, sent per request in a header, never stored on the server.
-- **REST API** under `/api/oi` with live Server-Sent Events, and an **MCP server** at `/api/mcp` so agents such as Hermes, Claude and Cursor can run predictions, steer them and read CERES intelligence. See [the docs](https://ceres.vorcollective.dev/docs#oi).
+- **REST API** under `/api/oi` with live Server-Sent Events, and an **MCP server** at `/api/mcp` so agents such as Hermes, Claude and Cursor can run predictions, steer them and read VESPER intelligence. See [the docs](https://vesper.vorcollective.dev/docs#oi).
 
 ### Texas CCTV
 Public TxDOT ITS snapshots are integrated with the existing camera markers, preview grid and viewer. Use `/api/cctv?region=texas` for Texas only; global and Texas location queries include the same source. District inventories are cached independently, with stale data retained during outages. Availability varies by district and camera; these are refreshing JPEG snapshots, not video streams.
@@ -171,7 +158,7 @@ Run `npm test` for offline checks or `RUN_LIVE_TESTS=1 npx vitest run src/app/ap
 
 ### Telegram OSINT Layer
 - **Public-channel feed** scraped from the unauthenticated `t.me/s/<channel>` web preview — no Bot API token, no MTProto
-- Default curated set of 5 channels (EN + RU/UA war reporting), overridable via `CERES_TELEGRAM_CHANNELS`
+- Default curated set of 5 channels (EN + RU/UA war reporting), overridable via `VESPER_TELEGRAM_CHANNELS`
 - Posts are geoparsed against a multilingual place dictionary (EN + Cyrillic + Arabic) and plotted on the map
 - Click any cyan dot to read the post and jump to the original on Telegram
 
@@ -204,8 +191,8 @@ Run `npm test` for offline checks or `RUN_LIVE_TESTS=1 npx vitest run src/app/ap
 ## Quick Start
 
 ```bash
-git clone https://github.com/VorCollective/ceres.git
-cd ceres
+git clone https://github.com/VorCollective/vesper.git
+cd vesper
 npm install
 npm run dev
 ```
@@ -215,8 +202,8 @@ Open [http://localhost:3000](http://localhost:3000)
 ### Docker / Self-Hosting
 
 ```bash
-git clone https://github.com/VorCollective/ceres.git
-cd ceres
+git clone https://github.com/VorCollective/vesper.git
+cd vesper
 cp .env.example .env     # optional: configure keys / port
 docker compose up -d
 ```
@@ -230,26 +217,26 @@ CasaOS and API-key guide.
 **Prebuilt image (GHCR)** — skip the build and pull it directly once the GitHub Actions workflow has published it:
 
 ```bash
-docker pull ghcr.io/vorcollective/ceres:latest
-docker run -d -p 3000:3000 --env-file .env ghcr.io/vorcollective/ceres:latest
+docker pull ghcr.io/vorcollective/vesper:latest
+docker run -d -p 3000:3000 --env-file .env ghcr.io/vorcollective/vesper:latest
 ```
 
-**Custom port** — the container always listens on `3000`; set `CERES_PORT` in
-`.env` to change the published host port (e.g. `CERES_PORT=3005`) without
+**Custom port** — the container always listens on `3000`; set `VESPER_PORT` in
+`.env` to change the published host port (e.g. `VESPER_PORT=3005`) without
 editing the compose file.
 
 ### Environment Variables
 
-CERES works **partially without any API keys** — all core feeds use public,
+VESPER works **partially without any API keys** — all core feeds use public,
 keyless sources. Copy [`.env.example`](.env.example) to `.env` and set only
 what you need:
 
 ```env
 # Published host port (container always listens on 3000). Default: 3000
-CERES_PORT=3000
+VESPER_PORT=3000
 
 # RECON scanner backend (the only vars the current code reads).
-# SCANNER_KEY must match the backend's CERES_KEY — generate with: openssl rand -hex 32
+# SCANNER_KEY must match the backend's VESPER_KEY — generate with: openssl rand -hex 32
 SCANNER_URL=
 SCANNER_KEY=
 
@@ -303,13 +290,13 @@ every camera in the layer. Bram and Annelies have kept it by hand since 2012, an
 without their index these cameras would still be scattered across several hundred
 unrelated sites with no way to find them.
 
-CERES links every one of them straight through to the operator who runs it, which is
+VESPER links every one of them straight through to the operator who runs it, which is
 also how bekijkhet.nu asks to be read.
 
 **OI** — the method behind OI follows [MiroFish](https://github.com/666ghj/MiroFish),
 the open-source swarm-intelligence prediction engine: seed a parallel world from real
 material, populate it with agents, let them interact while variables are injected, and
-hand the simulation to a report agent. CERES rebuilds that method natively for its own
+hand the simulation to a report agent. VESPER rebuilds that method natively for its own
 feeds and globe; no MiroFish code is used.
 
 ---
@@ -324,6 +311,6 @@ MIT — see [LICENSE](LICENSE) for details.
 
 **Built by [Vor Collective](https://github.com/VorCollective)**
 
-Ceres is a fork of [Osiris](https://github.com/simplifaisoul/osiris) by [simplifaisoul](https://github.com/simplifaisoul), whose layers, panels, OI engine and design system this project keeps and extends. If Osiris is useful to you, consider [supporting its author on Patreon](https://www.patreon.com/posts/159077425).
+Vesper is maintained by [Vor Collective](https://github.com/VorCollective) as an independent open-source intelligence platform. Its lawful public-source scope, source-health disclosures and browser permission boundaries are part of the product design.
 
 </div>

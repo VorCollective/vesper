@@ -1,5 +1,5 @@
 /**
- * CERES — following one aircraft live
+ * VESPER — following one aircraft live
  *
  * The flights layer is a snapshot refreshed every few minutes, which is fine
  * for a map of thousands of aircraft and no good for following one. The card

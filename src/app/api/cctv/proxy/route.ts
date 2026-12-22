@@ -12,8 +12,8 @@ export const maxDuration = 15;
  * Whitelisted domains only to prevent open-proxy abuse.
  *
  * Never list a shared host here — a cloud storage endpoint, a CDN anyone can
- * publish to. This route answers on CERES's own origin, so anyone able to put
- * a file on an allowed host can have CERES serve it.
+ * publish to. This route answers on VESPER's own origin, so anyone able to put
+ * a file on an allowed host can have VESPER serve it.
  */
 const ALLOWED_HOSTS = [
   'cdn.skylinewebcams.com',
@@ -62,8 +62,8 @@ const RASTER_TYPE = /^image\/(jpeg|pjpeg|png|gif|webp|avif|bmp)\s*(;|$)/i;
  * file say what it is; a declared raster type is taken at its word.
  *
  * Anything else is refused: HTML, and SVG too, which can carry script. This
- * route answers on CERES's own origin, so a page relayed through it would run
- * as CERES and could read what visitors keep in its storage.
+ * route answers on VESPER's own origin, so a page relayed through it would run
+ * as VESPER and could read what visitors keep in its storage.
  */
 export function imageType(data: Buffer, declared: string): string | null {
   if (RASTER_TYPE.test(declared)) return declared;

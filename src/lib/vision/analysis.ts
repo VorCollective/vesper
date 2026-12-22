@@ -1,5 +1,5 @@
 /**
- * CERES vision: what a camera frame, or a few seconds of one, comes to.
+ * VESPER vision: what a camera frame, or a few seconds of one, comes to.
  *
  * The detector finds boxes; this turns them into what a reader or a model can
  * use: how many of each thing are in view, whether it is light enough to see,
@@ -192,6 +192,6 @@ export function forModel(a: FrameAnalysis, watch?: WatchSummary) {
       seconds: watch.seconds, frames: watch.frames, changed: watch.changed, vehicles: watch.vehicles, counts: watch.counts, motion: watch.motion, trend: watch.trend,
       ...(watch.seen ? { seen_over_the_watch: { vehicles: watch.seen.vehicles, moving: watch.seen.moving, standing: watch.seen.standing, people: watch.seen.people, by_kind: watch.seen.counts } } : {}),
     } } : {}),
-    detector: 'CERES built-in detector (YOLOX-nano). Counts what is clearly visible; small, distant, dark or hidden objects are missed, so treat counts as a floor.',
+    detector: 'VESPER built-in detector (YOLOX-nano). Counts what is clearly visible; small, distant, dark or hidden objects are missed, so treat counts as a floor.',
   };
 }

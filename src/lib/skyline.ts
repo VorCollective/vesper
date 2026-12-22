@@ -1,5 +1,5 @@
 /**
- * CERES — SkylineWebcams feed resolution
+ * VESPER — SkylineWebcams feed resolution
  *
  * SkylineWebcams cameras arrive in our dataset carrying only an `external_url`,
  * so the viewer would render them as "this feed requires external clearance"

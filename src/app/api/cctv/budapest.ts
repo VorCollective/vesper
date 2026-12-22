@@ -2,7 +2,7 @@ import { cachedSource } from '@/lib/sourceCache';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Budapest's traffic cameras (Budapest Közút, the city's road
+ * VESPER — Budapest's traffic cameras (Budapest Közút, the city's road
  * operator).
  *
  * About 280 cameras at the city's junctions and bridges, the ones its public
@@ -20,7 +20,7 @@ import type { CctvCamera } from './types';
  */
 
 const API = 'https://kozutfigyelo-back.budapestkozut.hu/api';
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 /** The API refuses a page larger than this. */
 const PAGE_SIZE = 100;
 /** Ten pages is 1,000 cameras, well past the ~280 there are; a guard against a runaway page count. */
@@ -114,6 +114,6 @@ export const fetchBudapestCameras = cachedSource('budapest', async (): Promise<C
     pages = Number(answer.data.pages) || 1;
   }
   const cams = workingCameras(rows);
-  console.log(`[CERES] Budapest cameras — Budapest Közút: ${cams.length} junctions from ${rows.length} cameras`);
+  console.log(`[VESPER] Budapest cameras — Budapest Közút: ${cams.length} junctions from ${rows.length} cameras`);
   return cams;
 });

@@ -32,7 +32,7 @@ const PointForecastCard = dynamic(() => import('@/components/PointForecastCard')
 /* The radio scanner owns Web Bluetooth objects, so it never renders on the server. */
 const RadioScanner = dynamic(() => import('@/components/RadioScanner'), { ssr: false });
 import type { RadioDevice } from '@/lib/radio';
-const CeresMap = dynamic(() => import('@/components/CeresMap'), { ssr: false });
+const VesperMap = dynamic(() => import('@/components/VesperMap'), { ssr: false });
 const LayerPanel = dynamic(() => import('@/components/LayerPanel'));
 const SpaceCam = dynamic(() => import('@/components/SpaceCam'), { ssr: false });
 const CameraWall = dynamic(() => import('@/components/CameraWall'));
@@ -212,7 +212,7 @@ export default function Dashboard() {
   }, []);
 
   const [backendStatus, setBackendStatus] = useState<'connecting' | 'connected' | 'error'>('connecting');
-  // Vesper keeps the proven Osiris global operating system as its primary
+  // Vesper keeps the proven Vesper global operating system as its primary
   // experience. The analyst console remains available in the source for a
   // later workspace toggle, but should not replace the global command view.
   const [consoleMode, setConsoleMode] = useState<'analyst' | 'classic'>('classic');
@@ -365,7 +365,7 @@ export default function Dashboard() {
 
   // The popup lives in raw map HTML, so it hands aircraft over through a global.
   useEffect(() => {
-    (window as unknown as { ceresWatchFlight?: (f: WatchedFlight) => void }).ceresWatchFlight = (f) => {
+    (window as unknown as { vesperWatchFlight?: (f: WatchedFlight) => void }).vesperWatchFlight = (f) => {
       if (!f?.icao24) return;
       setWatchedFlights((prev) =>
         prev.some((w) => w.icao24 === f.icao24) ? prev : [...prev, f].slice(-6));
@@ -548,11 +548,11 @@ export default function Dashboard() {
   const [scanTargets, setScanTargets] = useState<any[]>([]);
   const [drawnPolygons, setDrawnPolygons] = useState<DrawnShape[]>([]);
   const [demoMode, setDemoMode] = useState(false);
-  const [ceresTheme, setCeresTheme] = useState<'core'|'ghost'>('core');
+  const [vesperTheme, setVesperTheme] = useState<'core'|'ghost'>('core');
 
   useEffect(() => {
-    document.body.className = ceresTheme === 'core' ? '' : `theme-${ceresTheme}`;
-  }, [ceresTheme]);
+    document.body.className = vesperTheme === 'core' ? '' : `theme-${vesperTheme}`;
+  }, [vesperTheme]);
 
   /* Style Studio overrides are inline on <body>, so they survive the theme
      swap above and only need reapplying once per load. */
@@ -633,10 +633,10 @@ export default function Dashboard() {
   // layers, the panels, the live data, and what it marks on the map. It lives
   // here, so closing the panel keeps the conversation and its marks.
   const [oiHighlight, setOiHighlight] = useState<Highlight | null>(null);
-  const [oiVoice, setOiVoice] = useState(() => typeof window !== 'undefined' && localStorage.getItem('ceres.oi.voice') === '1');
+  const [oiVoice, setOiVoice] = useState(() => typeof window !== 'undefined' && localStorage.getItem('vesper.oi.voice') === '1');
   const setOiVoicePersist = useCallback((on: boolean) => {
     setOiVoice(on);
-    try { localStorage.setItem('ceres.oi.voice', on ? '1' : '0'); } catch { /* storage blocked */ }
+    try { localStorage.setItem('vesper.oi.voice', on ? '1' : '0'); } catch { /* storage blocked */ }
     if (!on && typeof window !== 'undefined') window.speechSynthesis?.cancel();
   }, []);
   const assistView = useRef<ReturnType<Site['view']>>({ lat: 20, lng: 0, zoom: 2.5, projection: 'globe', style: 'dark' });
@@ -992,7 +992,7 @@ export default function Dashboard() {
         geocodeCache.current.set(gk, label);
         setLocationLabel(label);
         lastGeocodedPos.current = coords;
-      } catch (e) { console.warn('[CERES] Suppressed error:', e instanceof Error ? e.message : e); }
+      } catch (e) { console.warn('[VESPER] Suppressed error:', e instanceof Error ? e.message : e); }
     }, 3000); // 3s debounce (was 1.5s)
   }, []);
 
@@ -1002,7 +1002,7 @@ export default function Dashboard() {
     try {
       const res = await fetch(`/api/region-dossier?lat=${coords.lat}&lng=${coords.lng}`);
       if (res.ok) setRegionDossier(await res.json());
-    } catch (e) { console.warn('[CERES] Suppressed error:', e instanceof Error ? e.message : e); } finally { setDossierLoading(false); }
+    } catch (e) { console.warn('[VESPER] Suppressed error:', e instanceof Error ? e.message : e); } finally { setDossierLoading(false); }
   }, []);
   // Entity click handler (hoisted from JSX to comply with Rules of Hooks - Fixes #113)
   const handleEntityClick = useCallback((entity: any) => {
@@ -1015,7 +1015,7 @@ export default function Dashboard() {
   }, [openCameras]);
 
   // ── Drawing / AOI ──
-  // CeresMap already owns the draw interaction and the polygon rendering;
+  // VesperMap already owns the draw interaction and the polygon rendering;
   // this only turns a finished ring into a measured, named, coloured record.
   // Restore drawn areas on load. Work that vanishes on refresh is work the
   // operator will not trust the tool with.
@@ -1087,7 +1087,7 @@ export default function Dashboard() {
 
   const handleExportGeoJSON = useCallback(() => {
     downloadFile(
-      `ceres-aoi-${new Date().toISOString().slice(0, 10)}.geojson`,
+      `vesper-aoi-${new Date().toISOString().slice(0, 10)}.geojson`,
       JSON.stringify(shapesToGeoJSON(drawnPolygons), null, 2),
       'application/geo+json',
     );
@@ -1118,7 +1118,7 @@ export default function Dashboard() {
       }
       return false;
     } catch (e) {
-      console.warn('[CERES] Suppressed error:', e instanceof Error ? e.message : e);
+      console.warn('[VESPER] Suppressed error:', e instanceof Error ? e.message : e);
       setBackendStatus('error');
       return false;
     }
@@ -1153,7 +1153,7 @@ export default function Dashboard() {
       try {
         const r = await fetch('/api/space-weather');
         if (r.ok) setSpaceWeather(await r.json());
-      } catch (e) { console.warn('[CERES] Suppressed error:', e instanceof Error ? e.message : e); }
+      } catch (e) { console.warn('[VESPER] Suppressed error:', e instanceof Error ? e.message : e); }
     }, 5000);
 
     // Polling — OPTIMIZED intervals to minimize edge requests
@@ -1184,7 +1184,7 @@ export default function Dashboard() {
       };
       setDataVersion(value => value + 1);
       setBackendStatus('connected');
-    }, () => console.warn('[CERES] Camera catalogue load failed; bounded retry scheduled'));
+    }, () => console.warn('[VESPER] Camera catalogue load failed; bounded retry scheduled'));
   }, [activeLayers.cctv]);
 
   useEffect(() => {
@@ -1450,7 +1450,7 @@ export default function Dashboard() {
 
   // Reactive layer fetch: handled by layerFetchedRef above (no duplicate)
 
-  // ── CERES SDK — Intelligence Fusion Layer ──
+  // ── VESPER SDK — Intelligence Fusion Layer ──
   // Produces node coordinates for the SDK network mesh visualization.
   // Does NOT duplicate existing layer visuals — SDK layer is LINES ONLY.
   // Cameras are excluded — they have their own dedicated layer.
@@ -1534,7 +1534,7 @@ export default function Dashboard() {
   ), [data.commercial_flights, data.private_flights, data.private_jets, data.military_flights]);
 
 
-  // CERES: the sentiment panel is mounted from one place and shown twice —
+  // VESPER: the sentiment panel is mounted from one place and shown twice —
   // in the right tool strip on desktop, and as a floating panel on phones.
   const sentimentPanel = (
             <SentimentPanel
@@ -1571,7 +1571,7 @@ export default function Dashboard() {
   ], [africaOverview, dataVersion]);
   const analystTimeline: TimelineEvent[] = useMemo(() => {
     const events = Array.isArray(data.news) ? data.news.slice(0, 6) : [];
-    return events.map((event: any, index: number) => ({ id: String(event.id ?? index), time: event.published_at ?? event.publishedAt ?? 'Recent', title: event.title ?? event.name ?? 'Intelligence event', detail: event.place?.display_name ?? event.description ?? 'Public-source event', source: event.source ?? event.outlet ?? 'Ceres feed', tone: index < 2 ? 'amber' : 'ice', confidence: 'unassessed' }));
+    return events.map((event: any, index: number) => ({ id: String(event.id ?? index), time: event.published_at ?? event.publishedAt ?? 'Recent', title: event.title ?? event.name ?? 'Intelligence event', detail: event.place?.display_name ?? event.description ?? 'Public-source event', source: event.source ?? event.outlet ?? 'Vesper feed', tone: index < 2 ? 'amber' : 'ice', confidence: 'unassessed' }));
   }, [dataVersion]);
   const analystDetail: IntelligenceDetail = selectedIntel ?? {
     eyebrow: 'Regional operations', title: 'Africa intelligence theatre',
@@ -1585,13 +1585,13 @@ export default function Dashboard() {
     ], tags: ['Africa', 'Public source', 'Coverage aware'],
   };
   const analystMap = (
-    <ErrorBoundary name="Map"><CeresMap
+    <ErrorBoundary name="Map"><VesperMap
       radioDevices={radioDevices} data={data} activeLayers={activeLayers}
       projection={mapProjection === 'mercator' ? 'mercator' : 'globe'} mapStyle={mapStyle === 'satellite' ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' : 'dark'}
       terrainEnabled={activeLayers.terrain_elevation && mapProjection === 'globe'} terrainFocus={terrainFocus} terrainRetry={terrainRetry}
       onTerrainStatusChange={setTerrainStatus} onLayerOff={key => setActiveLayers(prev => ({ ...prev, [key]: false }))}
       onEntityClick={handleEntityClick} onMouseCoords={handleMouseCoords} onRightClick={handleRightClick} onViewStateChange={setMapView} onReady={() => setMapReady(true)} flyToLocation={flyToLocation} alertPinIds={pinnedAlertIds}
-      sweepData={sweepData} scanTargets={scanTargets} demoMode={demoMode} theme={ceresTheme} drawnPolygons={drawnPolygons}
+      sweepData={sweepData} scanTargets={scanTargets} demoMode={demoMode} theme={vesperTheme} drawnPolygons={drawnPolygons}
       onMapCenter={setMapCenter} onTransitStatus={setTransitStatus} route={activeRoute}
       userLocation={navSession && navProgress ? { lat: navProgress.snapped[1], lng: navProgress.snapped[0], accuracy: liveLocation?.accuracy, heading: liveLocation?.heading } : liveLocation}
       followUser={followUser} onFollowInterrupt={() => setFollowUser(false)} navigating={Boolean(navSession)} aircraftAirports={aircraftAirports}
@@ -1599,7 +1599,7 @@ export default function Dashboard() {
     /></ErrorBoundary>
   );
   return consoleMode === 'analyst' ? (
-    <AnalystConsoleShell eyebrow="VESPER / PUBLIC-SOURCE INTELLIGENCE" title="Operations console" subtitle="Evidence-led regional monitoring, source health and entity triage." sources={analystSources} watchlist={analystWatchlist} timeline={analystTimeline} detail={analystDetail} onRefresh={() => setDataVersion(v => v + 1)} onSourceSelect={(source) => setSelectedIntel({ eyebrow: source.kind, title: source.name, summary: source.note ?? 'Source selected for analyst review.', source: source.name, confidence: source.health === 'green' ? 'high' : source.health === 'amber' ? 'medium' : 'unassessed', freshness: source.health === 'green' ? 'current' : source.health === 'amber' ? 'delayed' : 'unknown', fields: [{ label: 'Observed records', value: source.count?.toLocaleString() ?? '—' }, { label: 'Health', value: source.health ?? 'unknown' }] })} onWatchlistSelect={(item) => setSelectedIntel({ eyebrow: 'Watchlist', title: item.label, summary: item.detail, source: 'Ceres watchlist', confidence: 'medium', freshness: 'current', tags: [item.id, 'monitoring'] })}>
+    <AnalystConsoleShell eyebrow="VESPER / PUBLIC-SOURCE INTELLIGENCE" title="Operations console" subtitle="Evidence-led regional monitoring, source health and entity triage." sources={analystSources} watchlist={analystWatchlist} timeline={analystTimeline} detail={analystDetail} onRefresh={() => setDataVersion(v => v + 1)} onSourceSelect={(source) => setSelectedIntel({ eyebrow: source.kind, title: source.name, summary: source.note ?? 'Source selected for analyst review.', source: source.name, confidence: source.health === 'green' ? 'high' : source.health === 'amber' ? 'medium' : 'unassessed', freshness: source.health === 'green' ? 'current' : source.health === 'amber' ? 'delayed' : 'unknown', fields: [{ label: 'Observed records', value: source.count?.toLocaleString() ?? '—' }, { label: 'Health', value: source.health ?? 'unknown' }] })} onWatchlistSelect={(item) => setSelectedIntel({ eyebrow: 'Watchlist', title: item.label, summary: item.detail, source: 'Vesper watchlist', confidence: 'medium', freshness: 'current', tags: [item.id, 'monitoring'] })}>
       {analystMap}
     </AnalystConsoleShell>
   ) : (
@@ -1673,10 +1673,10 @@ export default function Dashboard() {
               </motion.div>
 
               {/* Core circle + crosshair */}
-              {/* ── The Ceres mark: an alien head crowned with wheat, the bright
+              {/* ── The Vesper mark: an alien head crowned with wheat, the bright
                 salt spots of Occator crater for eyes ── */}
             <motion.img
-              src="/ceres-mark.svg"
+              src="/vesper-mark.svg"
               alt=""
               aria-hidden
               initial={{ opacity: 0, scale: 0.4, rotate: -12 }}
@@ -1790,9 +1790,9 @@ export default function Dashboard() {
 
       {/* ── MAP ── */}
       <ErrorBoundary name="Map">
-        <CeresMap 
+        <VesperMap 
           radioDevices={radioDevices}
-          key={ceresTheme}
+          key={vesperTheme}
           data={data} 
           activeLayers={activeLayers} 
           projection={mapProjection === 'mercator' ? 'mercator' : 'globe'}
@@ -1814,7 +1814,7 @@ export default function Dashboard() {
           sweepData={sweepData}
           scanTargets={scanTargets}
           demoMode={demoMode}
-          theme={ceresTheme}
+          theme={vesperTheme}
           arcgisLayers={arcgisLayers.filter(l => l.visible).map(l => ({ id: l.id, title: l.title, geojson: l.geojson, color: l.color, opacity: l.opacity }))}
           onMapCenter={setMapCenter}
           onTransitStatus={setTransitStatus}
@@ -1983,7 +1983,7 @@ export default function Dashboard() {
       <motion.div data-hud initial={{ opacity: 0, y: -20 }} animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }} transition={hudIn(0.15)} className={`absolute top-4 z-[200] pointer-events-none flex flex-col`} style={{ left: isMobile ? '24px' : '64px', right: '24px' }}>
         <div className="flex items-center gap-3 w-fit">
           <img
-            src="/ceres-mark.svg"
+            src="/vesper-mark.svg"
             alt=""
             aria-hidden
             className="w-9 h-9 md:w-11 md:h-11 shrink-0 select-none"
@@ -2046,7 +2046,7 @@ export default function Dashboard() {
 
 
       {/* ── NEW SIDEBAR (Root Level) ── */}
-      {showLayers && !isMobile && <div data-hud><LayerPanel {...terrainPanelProps} revealed={revealed} data={data} activeLayers={activeLayers} setActiveLayers={setActiveLayers} theme={ceresTheme} setTheme={setCeresTheme} capabilities={capabilities} liveStatus={layerLiveStatus} /></div>}
+      {showLayers && !isMobile && <div data-hud><LayerPanel {...terrainPanelProps} revealed={revealed} data={data} activeLayers={activeLayers} setActiveLayers={setActiveLayers} theme={vesperTheme} setTheme={setVesperTheme} capabilities={capabilities} liveStatus={layerLiveStatus} /></div>}
 
 
 
@@ -2352,7 +2352,7 @@ export default function Dashboard() {
               {/* Header */}
               <div className="flex items-center justify-between px-4 py-2.5 bg-[#111] border-b border-[var(--border-primary)]">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-[#FF4081] animate-ceres-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-[#FF4081] animate-vesper-pulse" />
                   <span className="text-[11px] font-mono font-bold text-white tracking-wider">{liveFeedName}</span>
                   <span className="px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 font-mono text-[10px] font-bold">LIVE STREAM</span>
                   {!liveFeedEmbedAllowed && (
@@ -2450,7 +2450,7 @@ export default function Dashboard() {
                 // because both answer "take me somewhere".
                 { id: 'route' as const, icon: Route, label: 'ROUTE' },
                 { id: 'remote' as const, icon: Bluetooth, label: 'REMOTE' },
-                // CERES: the two floating panels get phone entry points too.
+                // VESPER: the two floating panels get phone entry points too.
                 // They open over the map rather than in the drawer — the
                 // scanner needs the screen, and the sentiment list is tall.
                 { id: 'sentiment' as const, icon: MessagesSquare, label: 'MOOD', floating: true },
@@ -2528,7 +2528,7 @@ export default function Dashboard() {
                           <div><div className="hud-label" style={{fontSize:'9px'}}>NUC</div><div className="hud-value text-[10px]" style={{color:'var(--accent-nuclear)'}}>{(data.infrastructure?.length||0)}</div></div>
                         </div>
                       </div>
-                      <LayerPanel {...terrainPanelProps} data={data} activeLayers={activeLayers} setActiveLayers={setActiveLayers} isMobile={true} theme={ceresTheme} setTheme={setCeresTheme} capabilities={capabilities} liveStatus={layerLiveStatus} />
+                      <LayerPanel {...terrainPanelProps} data={data} activeLayers={activeLayers} setActiveLayers={setActiveLayers} isMobile={true} theme={vesperTheme} setTheme={setVesperTheme} capabilities={capabilities} liveStatus={layerLiveStatus} />
                       <div className="mt-8">
                         <ViewPresets onNavigate={(lat, lng, zoom) => { setFlyToLocation({ lat, lng, zoom, ts: Date.now() }); setMobilePanel(null); }} />
                       </div>
@@ -2596,7 +2596,7 @@ export default function Dashboard() {
       {/* ── Region Dossier ── */}
       {(regionDossier || dossierLoading) && (
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="absolute top-16 md:top-20 left-2 right-2 md:left-1/2 md:right-auto md:-translate-x-1/2 z-[300] md:w-[480px] max-h-[65vh] overflow-y-auto styled-scrollbar">
-          <div className="glass-panel p-5 ceres-glow">
+          <div className="glass-panel p-5 vesper-glow">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-sm font-mono font-bold text-[var(--gold-primary)] tracking-wider">REGION DOSSIER</h2>
               <button onClick={() => { setRegionDossier(null); setDossierLoading(false); }} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] text-xs">✕</button>

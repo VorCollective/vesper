@@ -4,7 +4,7 @@ import { playingOnly } from './playing';
 import type { CctvCamera } from './types';
 
 /**
- * CERES — Yogyakarta city cameras (Pemerintah Kota Yogyakarta, Jogja Smart
+ * VESPER — Yogyakarta city cameras (Pemerintah Kota Yogyakarta, Jogja Smart
  * Service)
  *
  * The city government's public camera map, cctv.jogjakota.go.id, keyless:
@@ -21,7 +21,7 @@ import type { CctvCamera } from './types';
  * Cameras that share a point get one pin (see ./norway).
  */
 
-const UA = 'CERES/5.0 (+https://ceres.vorcollective.dev)';
+const UA = 'VESPER/5.0 (+https://vesper.vorcollective.dev)';
 export const LIST_URL = 'https://cctv.jogjakota.go.id/home/getdata';
 const REFRESH_MS = 2 * 60 * 60_000;
 const PUBLIC = '0';
@@ -76,6 +76,6 @@ export const fetchYogyakartaCameras = cachedSource('yogyakarta', async (): Promi
     .filter((c): c is CctvCamera => !!c && !seen.has(c.id) && !seen.has(c.stream_url!) && !!seen.add(c.id).add(c.stream_url!));
   const playing = await playingOnly(listed, 6);
   const cams = onePerSite(playing);
-  console.log(`[CERES] Yogyakarta cameras: ${cams.length} sites (${listed.length - playing.length} not playing)`);
+  console.log(`[VESPER] Yogyakarta cameras: ${cams.length} sites (${listed.length - playing.length} not playing)`);
   return cams;
 }, REFRESH_MS);
