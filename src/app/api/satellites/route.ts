@@ -151,6 +151,10 @@ function loadFromDisk(): { sats: any[]; time: number } | null {
 
 let globalCachedSats: any[] = [];
 let globalCacheTime = 0;
+let lastCatalogueAttemptAt = 0;
+let lastCatalogueSource = 'memory-cache';
+const LOW_CATALOGUE_RETRY_MS = 15 * 60_000;
+const FULL_CATALOGUE_REFRESH_MS = 60 * 60_000;
 
 // On module load, try to restore from disk immediately
 const diskCache = loadFromDisk();
@@ -214,18 +218,34 @@ let refreshing: Promise<string> | null = null;
 
 /** Refresh the TLE catalogue from CelesTrak (SatNOGS as fallback); returns the source label. */
 async function refreshCatalogue(nowTime: number): Promise<string> {
+  lastCatalogueAttemptAt = nowTime;
   let allSats: unknown[] = globalCachedSats;
   let source = 'memory-cache';
 
-  // Primary: Fetch multiple CelesTrak groups in parallel
+  // Fetch the full active catalog alone first. A burst of every group together
+  // can get the provider's shared IP rate-limited before this large feed lands.
+  const activeSats = CELESTRAK_GROUPS.length > 0
+    ? await fetchCelesTrakGroup(CELESTRAK_GROUPS[0])
+    : [];
+
+  // Supplement the primary catalog with the smaller specialized groups.
   const groupResults = await Promise.allSettled(
-    CELESTRAK_GROUPS.map(url => fetchCelesTrakGroup(url))
+    CELESTRAK_GROUPS.slice(1).map(url => fetchCelesTrakGroup(url))
   );
   
   const seen = new Set<string>();
   const merged: { name: string; line1: string; line2: string }[] = [];
   
-  // 1. Add all newly fetched satellites
+  // 1. Add the full active catalog first, then specialized groups.
+  for (const sat of activeSats) {
+    const noradId = sat.line1.substring(2, 7).trim();
+    if (!seen.has(noradId)) {
+      seen.add(noradId);
+      merged.push(sat);
+    }
+  }
+
+  // 2. Add newly fetched satellites from specialized groups.
   for (const result of groupResults) {
     if (result.status === 'fulfilled') {
       for (const sat of result.value) {
@@ -238,7 +258,7 @@ async function refreshCatalogue(nowTime: number): Promise<string> {
     }
   }
   
-  // 2. Backfill with cached satellites that failed to fetch this time (due to rate limits)
+  // 3. Backfill with cached satellites that failed to fetch this time (due to rate limits)
   let backfilled = 0;
   for (const sat of globalCachedSats) {
     const noradId = sat.line1.substring(2, 7).trim();
@@ -296,6 +316,7 @@ async function refreshCatalogue(nowTime: number): Promise<string> {
       console.error('SatNOGS fetch error:', err);
     }
   }
+  lastCatalogueSource = source;
   return source;
 }
 
@@ -304,8 +325,13 @@ export async function GET() {
     const cached = freshBuild();
     if (cached) return respond(cached);
 
-    let source = 'memory-cache';
-    if (globalCachedSats.length === 0 || globalCachedSats.length < 5000 || Date.now() - globalCacheTime > 3600000) { // refresh if empty, too few, or stale
+    let source = lastCatalogueSource;
+    const now = Date.now();
+    const retryInterval = globalCachedSats.length < 5000
+      ? LOW_CATALOGUE_RETRY_MS
+      : FULL_CATALOGUE_REFRESH_MS;
+    const lastAttempt = Math.max(globalCacheTime, lastCatalogueAttemptAt);
+    if (refreshing || now - lastAttempt >= retryInterval) {
       refreshing ??= refreshCatalogue(Date.now()).finally(() => { refreshing = null; });
       source = await refreshing;
       // Whoever was first after the refresh has already built the answer.
@@ -384,4 +410,3 @@ export async function GET() {
     return NextResponse.json({ satellites: [], error: 'Failed to fetch satellite data' }, { status: 500 });
   }
 }
-

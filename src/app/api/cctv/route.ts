@@ -121,6 +121,15 @@ import { fetchAnsanCameras } from './ansan';
 import { fetchYogyakartaCameras } from './yogyakarta';
 import { fetchBusanCameras } from './busan';
 import { fetchAsanCameras } from './asan';
+import { fetchGeojeCameras } from './geoje';
+import { fetchJecheonCameras, fetchYeosuCameras } from './itcous';
+import { fetchChileCameras } from './chile';
+import { fetchSejongCameras } from './sejong';
+import { fetchMagelangCameras } from './magelang';
+import { fetchMeteoSwissCameras } from './meteoswiss';
+import { fetchGlerlCameras } from './glerl';
+import { fetchNpsCameras } from './nps';
+import { fetchEsoCameras } from './eso';
 import { fetchHorizonsCameras } from './horizons';
 import {
   fetchLatamLiveCameras,
@@ -600,6 +609,16 @@ const RAW_REGION_FETCHERS: Record<string, RegionFetcher> = {
      (South Korea), of mixed quality. */
   'busan': fetchBusanCameras,
   'asan': fetchAsanCameras,
+  'geoje': fetchGeojeCameras,
+  'yeosu': fetchYeosuCameras,
+  'jecheon': fetchJecheonCameras,
+  'chile': fetchChileCameras,
+  'sejong': fetchSejongCameras,
+  'magelang': fetchMagelangCameras,
+  'meteoswiss': fetchMeteoSwissCameras,
+  'glerl': fetchGlerlCameras,
+  'nps': fetchNpsCameras,
+  'eso': fetchEsoCameras,
   'eastasia': fetchEastAsiaCameras,
   'seasia': fetchSeAsiaCameras,
   'westasia': fetchWestAsiaCameras,
@@ -651,7 +670,7 @@ const PAGED_REGION_BUDGET_MS = 30_000;
    each of their ~55 and ~150 playlists, and Ansan reads each of its ~90
    cameras' details before asking for their playlists. Busan and Asan ask for
    each of their ~355 and ~125 playlists. */
-const SLOW_REGIONS = new Set(['florida', 'georgia', 'queensland', 'japan-rivers', 'austin', 'missouri', 'madrid', 'seattle', 'semarang', 'croatia', 'chungju', 'ansan', 'yogyakarta', 'busan', 'asan']);
+const SLOW_REGIONS = new Set(['florida', 'georgia', 'queensland', 'japan-rivers', 'austin', 'missouri', 'madrid', 'seattle', 'semarang', 'croatia', 'chungju', 'ansan', 'yogyakarta', 'busan', 'asan', 'geoje', 'yeosu', 'chile', 'sejong', 'magelang']);
 
 /**
  * Regions are fetched a few at a time, not all forty-eight at once.
@@ -1100,6 +1119,18 @@ function getRegionsForBounds(lat: number, lng: number, radius: number): string[]
   // Busan and Asan
   if (lat > 34.95 && lat < 35.45 && lng > 128.75 && lng < 129.35) regions.push('busan');
   if (lat > 36.55 && lat < 37.05 && lng > 126.75 && lng < 127.25) regions.push('asan');
+
+  // Geoje, Yeosu and Jecheon (South Korea); Chile and regional webcams.
+  if (lat > 34.6 && lat < 35.1 && lng > 128.35 && lng < 128.85) regions.push('geoje');
+  if (lat > 34.4 && lat < 35.05 && lng > 127.4 && lng < 127.95) regions.push('yeosu');
+  if (lat > 36.9 && lat < 37.3 && lng > 127.9 && lng < 128.5) regions.push('jecheon');
+  if (lat < -17 && lng > -110 && lng < -53) regions.push('chile');
+  if (lat > 36.4 && lat < 36.75 && lng > 127.15 && lng < 127.45) regions.push('sejong');
+  if (lat > -7.56 && lat < -7.39 && lng > 110.17 && lng < 110.27) regions.push('magelang');
+  if (lat > 45.75 && lat < 47.9 && lng > 5.9 && lng < 10.6) regions.push('meteoswiss');
+  if (lat > 41.3 && lat < 49.1 && lng > -92.3 && lng < -82.3) regions.push('glerl');
+  if (lat > 18.8 && lat < 49.5 && lng > -160.5 && lng < -66.5) regions.push('nps');
+  if (lat > -25.2 && lat < -24.1 && lng > -70.9 && lng < -69.9) regions.push('eso');
 
   // Live webcams for regions with no traffic-authority feed of their own
   // Latin America + Caribbean (incl. Bermuda at 32.3N)

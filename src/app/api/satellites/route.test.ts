@@ -82,4 +82,19 @@ describe('GET /api/satellites', () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(propagateTLE).toHaveBeenCalledTimes(SATS);
   });
+
+  it('backs off on an incomplete catalog rather than re-fetching every build', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const oneSatellite = `ISS\n${ISS_1}\n${ISS_2}`;
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+      new Response(String(input).includes('GROUP=active') ? oneSatellite : '', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const GET = await freshGet();
+
+    expect((await (await GET()).json()).raw_count).toBe(1);
+    const downloads = fetchMock.mock.calls.length;
+    vi.setSystemTime(Date.now() + 11_000);
+    await GET();
+    expect(fetchMock).toHaveBeenCalledTimes(downloads);
+  });
 });
