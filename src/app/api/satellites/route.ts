@@ -184,18 +184,37 @@ function parseTLEText(text: string): { name: string; line1: string; line2: strin
 }
 
 async function fetchCelesTrakGroup(url: string): Promise<{ name: string; line1: string; line2: string }[]> {
+  const group = (() => {
+    try {
+      const parsed = new URL(url);
+      return parsed.searchParams.get('GROUP') ?? parsed.searchParams.get('FILE') ?? 'unknown';
+    } catch { return 'unknown'; }
+  })();
+  const isActiveFeed = group === 'active';
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(30000),
       cache: 'no-store',
       headers: { 'User-Agent': 'VESPER/4.2 (satellite-tracker)' },
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      if (isActiveFeed) console.warn(`[VESPER] CelesTrak active returned HTTP ${res.status}`);
+      return [];
+    }
     const text = await res.text();
     // CelesTrak returns an error message (not TLE) if rate-limited
-    if (text.includes('has not updated since') || text.length < 100) return [];
-    return parseTLEText(text);
-  } catch {
+    if (text.includes('has not updated since') || text.length < 100) {
+      if (isActiveFeed) console.warn(`[VESPER] CelesTrak active returned a non-TLE response (${text.length} bytes)`);
+      return [];
+    }
+    const sats = parseTLEText(text);
+    if (isActiveFeed) console.info(`[VESPER] CelesTrak active feed: ${sats.length} TLEs (${text.length} bytes)`);
+    return sats;
+  } catch (error) {
+    if (isActiveFeed) {
+      const detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+      console.warn(`[VESPER] CelesTrak active request failed: ${detail}`);
+    }
     return [];
   }
 }
@@ -232,6 +251,11 @@ async function refreshCatalogue(nowTime: number): Promise<string> {
   const groupResults = await Promise.allSettled(
     CELESTRAK_GROUPS.slice(1).map(url => fetchCelesTrakGroup(url))
   );
+  const specializedCount = groupResults.reduce(
+    (count, result) => count + (result.status === 'fulfilled' ? result.value.length : 0),
+    0,
+  );
+  console.info(`[VESPER] CelesTrak refresh counts — active: ${activeSats.length}, specialized: ${specializedCount}`);
   
   const seen = new Set<string>();
   const merged: { name: string; line1: string; line2: string }[] = [];

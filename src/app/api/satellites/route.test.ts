@@ -97,4 +97,14 @@ describe('GET /api/satellites', () => {
     await GET();
     expect(fetchMock).toHaveBeenCalledTimes(downloads);
   });
+
+  it('logs the primary CelesTrak HTTP status when the active feed is unavailable', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('rate limited', { status: 429 })));
+    const GET = await freshGet();
+
+    await GET();
+
+    expect(warn).toHaveBeenCalledWith('[VESPER] CelesTrak active returned HTTP 429');
+  });
 });
