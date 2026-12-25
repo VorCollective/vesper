@@ -113,6 +113,9 @@ const CELESTRAK_GROUPS = [
 
 // SatNOGS Open API - Fallback source
 const SATNOGS_API = 'https://db.satnogs.org/api/tle/?format=json';
+// Osiris exposes the same satellite payload from a warm service. Use it only
+// when this Render instance cannot obtain a sufficiently large TLE catalogue.
+const OSIRIS_SATELLITES_API = process.env.OSIRIS_SATELLITES_API || 'https://osirisai.live/api/satellites';
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
@@ -153,6 +156,7 @@ let globalCachedSats: any[] = [];
 let globalCacheTime = 0;
 let lastCatalogueAttemptAt = 0;
 let lastCatalogueSource = 'memory-cache';
+let osirisSatellitePayload: { satellites: any[]; total: number; raw_count?: number; category_counts?: Record<string, number>; timestamp?: string } | null = null;
 const LOW_CATALOGUE_RETRY_MS = 15 * 60_000;
 const FULL_CATALOGUE_REFRESH_MS = 60 * 60_000;
 
@@ -235,6 +239,29 @@ const respond = (build: { body: string; cacheControl: string }) =>
    refresh instead of each starting ~44 CelesTrak downloads of their own. */
 let refreshing: Promise<string> | null = null;
 
+async function fetchOsirisSatellitePayload() {
+  try {
+    const res = await fetch(OSIRIS_SATELLITES_API, {
+      signal: AbortSignal.timeout(20_000),
+      cache: 'no-store',
+      headers: { 'Accept': 'application/json', 'User-Agent': 'VESPER/4.2 (satellite-tracker)' },
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data?.satellites) || data.satellites.length < 5000) return null;
+    return {
+      satellites: data.satellites,
+      total: data.satellites.length,
+      raw_count: data.raw_count,
+      category_counts: data.category_counts,
+      timestamp: data.timestamp,
+    };
+  } catch (error) {
+    console.warn('[VESPER] Osiris satellite fallback failed:', error instanceof Error ? error.message : String(error));
+    return null;
+  }
+}
+
 /** Refresh the TLE catalogue from CelesTrak (SatNOGS as fallback); returns the source label. */
 async function refreshCatalogue(nowTime: number): Promise<string> {
   lastCatalogueAttemptAt = nowTime;
@@ -302,7 +329,19 @@ async function refreshCatalogue(nowTime: number): Promise<string> {
   }
 
 
-  // Fallback: SatNOGS if nothing yielded enough
+  // Osiris fallback: use its already-propagated catalogue when Render cannot
+  // obtain a sufficiently large CelesTrak catalogue from its egress IP.
+  if (allSats.length < 5000) {
+    const remote = await fetchOsirisSatellitePayload();
+    if (remote) {
+      osirisSatellitePayload = remote;
+      source = 'osiris-api';
+      lastCatalogueSource = source;
+      return source;
+    }
+  }
+
+  // Final fallback: SatNOGS if neither CelesTrak nor Osiris yielded enough.
   if (allSats.length < 500) {
     try {
       const res = await stealthFetch(SATNOGS_API, {
@@ -358,12 +397,29 @@ export async function GET() {
     if (refreshing || now - lastAttempt >= retryInterval) {
       refreshing ??= refreshCatalogue(Date.now()).finally(() => { refreshing = null; });
       source = await refreshing;
+      if (osirisSatellitePayload && globalCachedSats.length < 5000) {
+        lastBuild = {
+          at: Date.now(),
+          body: JSON.stringify({ ...osirisSatellitePayload, source: 'osiris-api' }),
+          cacheControl: 'public, s-maxage=120, stale-while-revalidate=300',
+        };
+        return respond(lastBuild);
+      }
       // Whoever was first after the refresh has already built the answer.
       const built = freshBuild();
       if (built) return respond(built);
     }
 
     let allSats: any[] = globalCachedSats;
+
+    if (osirisSatellitePayload && allSats.length < 5000) {
+      lastBuild = {
+        at: Date.now(),
+        body: JSON.stringify({ ...osirisSatellitePayload, source: 'osiris-api' }),
+        cacheControl: 'public, s-maxage=120, stale-while-revalidate=300',
+      };
+      return respond(lastBuild);
+    }
 
     // Emergency Fallback if cache is totally empty
     if (allSats.length === 0) {
