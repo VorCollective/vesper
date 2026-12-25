@@ -1195,7 +1195,7 @@ export default function Dashboard() {
     if (activeLayers.flights || activeLayers.military || activeLayers.jets || activeLayers.private) {
       if (!layerFetchedRef.current.has('flights')) {
         layerFetchedRef.current.add('flights');
-        fetchEndpoint('/api/flights', undefined, { signal: AbortSignal.timeout(25_000) }).then(ok => {
+        fetchEndpoint('/api/flights', undefined, { signal: AbortSignal.timeout(55_000) }).then(ok => {
           if (!ok) layerFetchedRef.current.delete('flights');
         });
       }
@@ -1329,7 +1329,7 @@ export default function Dashboard() {
     const intervals: ReturnType<typeof setInterval>[] = [];
     const stopFns: (() => void)[] = [];
     if (activeLayers.flights || activeLayers.military || activeLayers.jets || activeLayers.private) {
-      intervals.push(setInterval(() => fetchEndpoint('/api/flights', undefined, { signal: AbortSignal.timeout(25_000) }), 90000));
+      intervals.push(setInterval(() => fetchEndpoint('/api/flights', undefined, { signal: AbortSignal.timeout(55_000) }), 90000));
     }
 
     const anySatLayer = activeLayers.satellites || activeLayers.sat_comms || activeLayers.sat_military || activeLayers.sat_navigation || activeLayers.sat_earth || activeLayers.sat_science;

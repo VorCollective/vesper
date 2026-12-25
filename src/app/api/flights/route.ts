@@ -369,7 +369,7 @@ let osTokenExpiry = 0;
 async function fetchOsirisFlights(): Promise<any | null> {
   try {
     const res = await fetch(OSIRIS_FLIGHTS_API, {
-      signal: AbortSignal.timeout(20_000),
+      signal: AbortSignal.timeout(50_000),
       cache: 'no-store',
       headers: { Accept: 'application/json', 'User-Agent': 'VESPER/4.2 (flight-tracker)' },
     });
