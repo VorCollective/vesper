@@ -235,9 +235,11 @@ export default function Dashboard() {
   const [splashStage, setSplashStage] = useState(0);
   const [mapReady, setMapReady] = useState(false);
 
-  const revealed = !showSplash;
   /* True once the splash has finished fading out, not merely started to. */
   const [splashGone, setSplashGone] = useState(false);
+  // Do not reveal the header while the splash is still fading: doing so briefly
+  // rendered the same Vesper mark twice during startup.
+  const revealed = splashGone;
   /* Where the viewer is, by IP. Asked for at once; the camera flies there
      once the splash has gone. */
   const [homeLocation, setHomeLocation] = useState<{ lat: number; lng: number } | null>(null);
@@ -1192,8 +1194,10 @@ export default function Dashboard() {
     // Flights
     if (activeLayers.flights || activeLayers.military || activeLayers.jets || activeLayers.private) {
       if (!layerFetchedRef.current.has('flights')) {
-        fetchEndpoint('/api/flights');
         layerFetchedRef.current.add('flights');
+        fetchEndpoint('/api/flights', undefined, { signal: AbortSignal.timeout(25_000) }).then(ok => {
+          if (!ok) layerFetchedRef.current.delete('flights');
+        });
       }
     }
     // Satellites (any satellite sub-layer triggers fetch)
@@ -1205,7 +1209,7 @@ export default function Dashboard() {
          the layer on again tries afresh. */
       layerFetchedRef.current.add('satellites');
       const loadSatellites = (attempt: number) => {
-        fetchEndpoint('/api/satellites', undefined, { signal: AbortSignal.timeout(60_000) })
+        fetchEndpoint('/api/satellites', undefined, { signal: AbortSignal.timeout(25_000) })
           .then(ok => {
             if (ok) return;
             if (attempt < 3) setTimeout(() => loadSatellites(attempt + 1), attempt * 15_000);
@@ -1325,7 +1329,12 @@ export default function Dashboard() {
     const intervals: ReturnType<typeof setInterval>[] = [];
     const stopFns: (() => void)[] = [];
     if (activeLayers.flights || activeLayers.military || activeLayers.jets || activeLayers.private) {
-      intervals.push(setInterval(() => fetchEndpoint('/api/flights'), 300000)); // 5 min (was 2 min)
+      intervals.push(setInterval(() => fetchEndpoint('/api/flights', undefined, { signal: AbortSignal.timeout(25_000) }), 90000));
+    }
+
+    const anySatLayer = activeLayers.satellites || activeLayers.sat_comms || activeLayers.sat_military || activeLayers.sat_navigation || activeLayers.sat_earth || activeLayers.sat_science;
+    if (anySatLayer) {
+      intervals.push(setInterval(() => fetchEndpoint('/api/satellites', undefined, { signal: AbortSignal.timeout(25_000) }), 120000));
     }
 
     if (activeLayers.earthquakes) {

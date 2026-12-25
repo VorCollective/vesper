@@ -240,26 +240,29 @@ const respond = (build: { body: string; cacheControl: string }) =>
 let refreshing: Promise<string> | null = null;
 
 async function fetchOsirisSatellitePayload() {
-  try {
-    const res = await fetch(OSIRIS_SATELLITES_API, {
-      signal: AbortSignal.timeout(20_000),
-      cache: 'no-store',
-      headers: { 'Accept': 'application/json', 'User-Agent': 'VESPER/4.2 (satellite-tracker)' },
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!Array.isArray(data?.satellites) || data.satellites.length < 5000) return null;
-    return {
-      satellites: data.satellites,
-      total: data.satellites.length,
-      raw_count: data.raw_count,
-      category_counts: data.category_counts,
-      timestamp: data.timestamp,
-    };
-  } catch (error) {
-    console.warn('[VESPER] Osiris satellite fallback failed:', error instanceof Error ? error.message : String(error));
-    return null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const retryUrl = `${OSIRIS_SATELLITES_API}${OSIRIS_SATELLITES_API.includes('?') ? '&' : '?'}attempt=${attempt + 1}`;
+      const res = await fetch(retryUrl, {
+        signal: AbortSignal.timeout(15_000),
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json', 'User-Agent': 'VESPER/4.2 (satellite-tracker)' },
+      });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (!Array.isArray(data?.satellites) || data.satellites.length < 5000) continue;
+      return {
+        satellites: data.satellites,
+        total: data.satellites.length,
+        raw_count: data.raw_count,
+        category_counts: data.category_counts,
+        timestamp: data.timestamp,
+      };
+    } catch (error) {
+      if (attempt === 1) console.warn('[VESPER] Osiris satellite fallback failed:', error instanceof Error ? error.message : String(error));
+    }
   }
+  return null;
 }
 
 /** Refresh the TLE catalogue from CelesTrak (SatNOGS as fallback); returns the source label. */

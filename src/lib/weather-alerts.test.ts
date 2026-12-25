@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { capLinksFromRss, collectGlobalAlerts, parseCapAlerts, WEATHER_EVENT_CAP } from './weather-alerts';
 
 const capFixture = `<?xml version="1.0"?>
@@ -83,6 +83,13 @@ describe('CAP alert normalization', () => {
 });
 
 describe('global provider collection', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(now);
+  });
+
+  afterEach(() => vi.useRealTimers());
+
   it('fetches providers in parallel, counts accepted alerts and isolates failed feeds', async () => {
     const mock = vi.fn((url: string, _init?: RequestInit) => Promise.resolve(url.includes('-ukraine')
       ? new Response('Unavailable', { status: 503 })

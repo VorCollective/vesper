@@ -4,6 +4,10 @@ import { stealthFetch } from '@/lib/stealthFetch';
 
 export const maxDuration = 60;
 
+// Osiris keeps a warm, already-normalized global flight catalogue. Prefer it on
+// Render, where a cold ADS-B sweep can exceed the server timeout.
+const OSIRIS_FLIGHTS_API = process.env.OSIRIS_FLIGHTS_API || 'https://osirisai.live/api/flights';
+
 // 30 regions covering every major aviation corridor at 250 nm radius.
 // Focused on high-density airspace: US domestic, North Atlantic, Europe,
 // Middle East hub, India, East Asia, SE Asia, Australia, South America.
@@ -362,6 +366,24 @@ const OPENSKY_COOLDOWN = 15 * 60 * 1000; // 15 min
 let osToken: string | null = null;
 let osTokenExpiry = 0;
 
+async function fetchOsirisFlights(): Promise<any | null> {
+  try {
+    const res = await fetch(OSIRIS_FLIGHTS_API, {
+      signal: AbortSignal.timeout(20_000),
+      cache: 'no-store',
+      headers: { Accept: 'application/json', 'User-Agent': 'VESPER/4.2 (flight-tracker)' },
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const total = ['commercial_flights', 'private_flights', 'private_jets', 'military_flights']
+      .reduce((n, key) => n + (Array.isArray(data?.[key]) ? data[key].length : 0), 0);
+    return total > 0 ? { ...data, source: 'osiris-api', total } : null;
+  } catch (error) {
+    console.warn('[VESPER] Osiris flight fallback failed:', error instanceof Error ? error.message : String(error));
+    return null;
+  }
+}
+
 async function getOpenSkyToken(): Promise<string | null> {
   const id = process.env.OPENSKY_CLIENT_ID;
   const secret = process.env.OPENSKY_CLIENT_SECRET;
@@ -422,6 +444,9 @@ export async function GET() {
   const JAMMING_NACAP_THRESHOLD = 4;
 
   fetchPromise = (async () => {
+    const osiris = await fetchOsirisFlights();
+    if (osiris) return osiris;
+
     const allRaw: any[] = [];
     const seenHex = new Set<string>();
     let source: string;
