@@ -268,6 +268,18 @@ async function refreshCatalogue(nowTime: number): Promise<string> {
   let allSats: unknown[] = globalCachedSats;
   let source = 'memory-cache';
 
+  // Render can spend the entire request budget waiting on CelesTrak's many
+  // group requests. When the local catalogue is already small, use Osiris'
+  // warm, propagated catalogue first; CelesTrak remains the fallback below.
+  if (globalCachedSats.length < 5000) {
+    const remote = await fetchOsirisSatellitePayload();
+    if (remote) {
+      osirisSatellitePayload = remote;
+      lastCatalogueSource = 'osiris-api';
+      return 'osiris-api';
+    }
+  }
+
   // Fetch the full active catalog alone first. A burst of every group together
   // can get the provider's shared IP rate-limited before this large feed lands.
   const activeSats = CELESTRAK_GROUPS.length > 0
