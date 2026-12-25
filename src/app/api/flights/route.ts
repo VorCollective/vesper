@@ -369,9 +369,9 @@ let osTokenExpiry = 0;
 async function fetchOsirisFlights(): Promise<any | null> {
   try {
     const res = await fetch(OSIRIS_FLIGHTS_API, {
-      signal: AbortSignal.timeout(50_000),
+      signal: AbortSignal.timeout(20_000),
       cache: 'no-store',
-      headers: { Accept: 'application/json', 'User-Agent': 'VESPER/4.2 (flight-tracker)' },
+      headers: { Accept: 'application/json', 'Accept-Encoding': 'identity', Connection: 'close', 'User-Agent': 'VESPER/4.2 (flight-tracker)' },
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -548,19 +548,23 @@ export async function GET() {
     // 60s maxDuration above.
     if (!openSkyWorked) {
       source = 'regional';
-      console.warn('[VESPER] no OpenSky snapshot — falling back to adsb.fi regional sweep');
+      if (allRaw.length > 0) {
+        console.warn('[VESPER] no OpenSky snapshot — using the current adsb.fi snapshot');
+      } else {
+        console.warn('[VESPER] no OpenSky snapshot — falling back to adsb.fi regional sweep');
 
-      for (const r of REGIONS) {
-        ingestAc(await fetchAdsbFiRegion(r.lat, r.lon), allRaw, seenHex);
-        await new Promise(resolve => setTimeout(resolve, ADSBFI_GAP_MS));
-      }
+        for (const r of REGIONS) {
+          ingestAc(await fetchAdsbFiRegion(r.lat, r.lon), allRaw, seenHex);
+          await new Promise(resolve => setTimeout(resolve, ADSBFI_GAP_MS));
+        }
 
-      if (allRaw.length === 0) {
-        console.error(
-          '[VESPER] every flight provider returned zero aircraft — ' +
-          'set OPENSKY_CLIENT_ID/OPENSKY_CLIENT_SECRET (free at opensky-network.org); ' +
-          'the anonymous 400 credits/day pool cannot sustain a live map'
-        );
+        if (allRaw.length === 0) {
+          console.error(
+            '[VESPER] every flight provider returned zero aircraft — ' +
+            'set OPENSKY_CLIENT_ID/OPENSKY_CLIENT_SECRET (free at opensky-network.org); ' +
+            'the anonymous 400 credits/day pool cannot sustain a live map'
+          );
+        }
       }
     } else {
       source = hasOpenSkyCreds() ? 'opensky-auth' : 'opensky-anon';
