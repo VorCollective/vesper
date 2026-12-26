@@ -68,15 +68,15 @@ The nearby-device feature is a browser **BLE observatory**, not an arbitrary rad
 
 ```
 ┌─────────────────────────────────────────────────┐
-│                  VESPER CLIENT                   │
-│  ┌──────────┐  ┌──────────┐  ┌───────────────┐ │
-│  │ MapLibre  │  │  HUD     │  │  RECON Toolkit│ │
-│  │  GL (GPU) │  │ Panels   │  │  Port Scan    │ │
-│  │  WebGL    │  │ Layers   │  │  DNS / WHOIS  │ │
-│  │  Render   │  │ Controls │  │  Vuln Scanner │ │
-│  └──────────┘  └──────────┘  └───────────────┘ │
+│                  VESPER CLIENT                  │
+│  ┌──────────┐  ┌──────────┐  ┌───────────────┐  │
+│  │ MapLibre │  │ HUD      │  │RECON Toolkit  │  │
+│  │  GL (GPU)│  │ Panels   │  │Port Scan      │  │
+│  │  WebGL   │  │ Layers   │  │DNS / WHOIS    │  │
+│  │  Render  │  │ Controls │  │Vuln Scanner   │  │
+│  └──────────┘  └──────────┘  └───────────────┘  │
 ├─────────────────────────────────────────────────┤
-│               NEXT.JS API ROUTES                 │
+│               NEXT.JS API ROUTES                │
 │  /api/flights         /api/earthquakes          │
 │  /api/cctv            /api/news                 │
 │  /api/fires           /api/maritime             │
@@ -87,12 +87,12 @@ The nearby-device feature is a browser **BLE observatory**, not an arbitrary rad
 │  /api/osint/*  (whois, dns, ip, cve, sanctions, │
 │                 crypto, sweep, threats, …)      │
 ├─────────────────────────────────────────────────┤
-│              EXTERNAL DATA SOURCES               │
-│  OpenSky · adsb.fi · Open-Meteo · MeteoAlarm   │
-│  USGS · NASA · NOAA · TfL · NVD · Mastodon     │
-│  GDACS · EONET · FIRMS · N2YO · RSS Feeds      │
+│              EXTERNAL DATA SOURCES              │
+│  OpenSky · adsb.fi · Open-Meteo · MeteoAlarm    │
+│  USGS · NASA · NOAA · TfL · NVD · Mastodon      │
+│  GDACS · EONET · FIRMS · N2YO · RSS Feeds       │
 │  blockstream.info · Blockscout · OpenSanctions  │
-│  t.me public previews                            │
+│  t.me public previews                           │
 └─────────────────────────────────────────────────┘
 ```
 
