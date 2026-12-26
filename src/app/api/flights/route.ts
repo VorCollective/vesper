@@ -6,7 +6,9 @@ export const maxDuration = 60;
 
 // Osiris keeps a warm, already-normalized global flight catalogue. Prefer it on
 // Render, where a cold ADS-B sweep can exceed the server timeout.
-const OSIRIS_FLIGHTS_API = process.env.OSIRIS_FLIGHTS_API || 'https://osirisai.live/api/flights';
+const DEFAULT_OSIRIS_FLIGHTS_API = 'https://osirisai.live/api/flights';
+const OSIRIS_FLIGHTS_API = process.env.OSIRIS_FLIGHTS_API?.trim() || DEFAULT_OSIRIS_FLIGHTS_API;
+const OSIRIS_FLIGHTS_APIS = [...new Set([DEFAULT_OSIRIS_FLIGHTS_API, OSIRIS_FLIGHTS_API])];
 
 // 30 regions covering every major aviation corridor at 250 nm radius.
 // Focused on high-density airspace: US domestic, North Atlantic, Europe,
@@ -367,19 +369,37 @@ let osToken: string | null = null;
 let osTokenExpiry = 0;
 
 async function fetchOsirisFlights(): Promise<any | null> {
+  const controllers = OSIRIS_FLIGHTS_APIS.map(() => new AbortController());
+  const requests = OSIRIS_FLIGHTS_APIS.map(async (endpoint, index) => {
+    const controller = controllers[index];
+    const timeout = setTimeout(() => controller.abort(), 20_000);
+    try {
+      const res = await fetch(endpoint, {
+        signal: controller.signal,
+        cache: 'no-store',
+        headers: { Accept: 'application/json', 'Accept-Encoding': 'identity', Connection: 'close', 'User-Agent': 'VESPER/4.2 (flight-tracker)' },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const total = ['commercial_flights', 'private_flights', 'private_jets', 'military_flights']
+        .reduce((n, key) => n + (Array.isArray(data?.[key]) ? data[key].length : 0), 0);
+      if (total === 0) throw new Error('empty catalogue');
+      return { ...data, source: 'osiris-api', total };
+    } finally {
+      clearTimeout(timeout);
+    }
+  });
+
   try {
-    const res = await fetch(OSIRIS_FLIGHTS_API, {
-      signal: AbortSignal.timeout(20_000),
-      cache: 'no-store',
-      headers: { Accept: 'application/json', 'Accept-Encoding': 'identity', Connection: 'close', 'User-Agent': 'VESPER/4.2 (flight-tracker)' },
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const total = ['commercial_flights', 'private_flights', 'private_jets', 'military_flights']
-      .reduce((n, key) => n + (Array.isArray(data?.[key]) ? data[key].length : 0), 0);
-    return total > 0 ? { ...data, source: 'osiris-api', total } : null;
+    const data = await Promise.any(requests);
+    controllers.forEach(controller => controller.abort());
+    return data;
   } catch (error) {
-    console.warn('[VESPER] Osiris flight fallback failed:', error instanceof Error ? error.message : String(error));
+    controllers.forEach(controller => controller.abort());
+    const reasons = error instanceof AggregateError
+      ? error.errors.map(reason => reason instanceof Error ? reason.message : String(reason)).join('; ')
+      : error instanceof Error ? error.message : String(error);
+    console.warn('[VESPER] Osiris flight fallback failed:', reasons);
     return null;
   }
 }
