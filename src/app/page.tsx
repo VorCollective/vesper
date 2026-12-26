@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState, useRef, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Layers, BarChart3, Newspaper, Search, X, Globe, MapPinned, Route, Radar, Satellite, Moon, ExternalLink, AlertTriangle, Activity, Database, Wifi, Play, Network, Crosshair, Bluetooth, Pentagon, Radio , PenLine, Orbit, Mountain, MessagesSquare, RadioTower } from 'lucide-react';
 import { type TerrainStatus } from '@/lib/map-terrain';
 import { loadCameraCatalog, mergeCameraCatalog } from '@/lib/camera-catalog';
@@ -198,6 +198,7 @@ const HUD_EASE = [0.22, 1, 0.36, 1] as const;
 const hudIn = (delay: number) => ({ duration: 0.7, ease: HUD_EASE, delay });
 
 export default function Dashboard() {
+  const reducedMotion = useReducedMotion();
   const dataRef = useRef<any>({});
   const [dataVersion, setDataVersion] = useState(0);
   const data = dataRef.current;
@@ -1629,7 +1630,7 @@ export default function Dashboard() {
             {/* ── Scanline CRT overlay ── */}
             <div className="absolute inset-0 pointer-events-none z-[1]" style={{
               backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(224,164,58,0.015) 2px, rgba(224,164,58,0.015) 4px)',
-              animation: 'splashScanDrift 8s linear infinite',
+              animation: reducedMotion ? 'none' : 'splashScanDrift 8s linear infinite',
             }} />
 
             {/* ── Version badge — top-left ── */}
@@ -1644,13 +1645,72 @@ export default function Dashboard() {
 
 
 
-            {/* ── Geometric tactical logo ── */}
-            <div className="relative w-40 h-40 mb-8 flex items-center justify-center z-[2]">
+            {/* ── Vesper-only animated identity ── */}
+            <div className="relative w-52 h-52 md:w-60 md:h-60 mb-7 flex items-center justify-center z-[2]" aria-label="Vesper is loading">
+              {/* A rotating radar wedge makes the centre feel actively scanned. */}
+              <motion.div
+                aria-hidden="true"
+                className="absolute inset-[-6%] rounded-full pointer-events-none"
+                style={{
+                  background: 'conic-gradient(from 0deg, transparent 0deg 278deg, rgba(159,216,255,0.04) 300deg, rgba(159,216,255,0.42) 358deg, transparent 360deg)',
+                  maskImage: 'radial-gradient(circle, transparent 46%, #000 51%, #000 72%, transparent 78%)',
+                  WebkitMaskImage: 'radial-gradient(circle, transparent 46%, #000 51%, #000 72%, transparent 78%)',
+                }}
+                animate={{ rotate: reducedMotion ? 0 : 360 }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: 'linear' }}
+              />
+
+              {/* Expanding signal rings ripple out from the Vesper mark. */}
+              {[0, 1, 2].map(i => (
+                <motion.div
+                  key={`signal-${i}`}
+                  aria-hidden="true"
+                  className="absolute inset-[9%] rounded-full border pointer-events-none"
+                  style={{ borderColor: i === 1 ? 'rgba(159,216,255,0.34)' : 'rgba(224,164,58,0.27)' }}
+                  initial={{ scale: 0.72, opacity: 0 }}
+                  animate={reducedMotion ? { scale: 1, opacity: 0.12 } : { scale: [0.72, 1.2], opacity: [0, 0.42, 0] }}
+                  transition={{ duration: 3.2, delay: i * 1.05, repeat: Infinity, ease: 'easeOut' }}
+                />
+              ))}
+
+              {/* Elliptical orbit and its bright moving relay. */}
+              <motion.div
+                aria-hidden="true"
+                className="absolute w-[118%] h-[42%] rounded-[50%] border pointer-events-none"
+                style={{ borderColor: 'rgba(159,216,255,0.33)', boxShadow: '0 0 16px rgba(159,216,255,0.08)' }}
+                animate={{ rotate: reducedMotion ? -24 : 336 }}
+                transition={{ duration: 11, repeat: Infinity, ease: 'linear' }}
+              >
+                <motion.span
+                  className="absolute left-[18%] top-[-4px] h-2 w-2 rounded-full"
+                  style={{ background: 'var(--cyan-primary)', boxShadow: '0 0 8px var(--cyan-primary), 0 0 18px rgba(159,216,255,0.6)' }}
+                  animate={reducedMotion ? { opacity: 0.8 } : { scale: [0.75, 1.35, 0.75], opacity: [0.55, 1, 0.55] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                />
+              </motion.div>
+
+              {/* Small moving telemetry points orbit the mark like live signal returns. */}
+              {[
+                { left: '12%', top: '36%' }, { left: '82%', top: '22%' },
+                { left: '76%', top: '78%' }, { left: '24%', top: '84%' },
+                { left: '48%', top: '7%' }, { left: '91%', top: '53%' },
+                { left: '8%', top: '64%' }, { left: '61%', top: '92%' },
+              ].map((point, i) => (
+                <motion.span
+                  key={`telemetry-${i}`}
+                  aria-hidden="true"
+                  className="absolute h-1 w-1 rounded-full pointer-events-none"
+                  style={{ ...point, background: i % 2 ? 'var(--cyan-primary)' : 'var(--gold-primary)', boxShadow: i % 2 ? '0 0 8px rgba(159,216,255,0.8)' : '0 0 8px rgba(224,164,58,0.8)' }}
+                  animate={reducedMotion ? { opacity: 0.55 } : { y: [0, -7, 2, 0], x: [0, i % 2 ? 4 : -4, 0], opacity: [0.2, 1, 0.45, 0.2], scale: [0.7, 1.4, 0.8] }}
+                  transition={{ duration: 2.8 + (i % 3) * 0.45, delay: i * 0.17, repeat: Infinity, ease: 'easeInOut' }}
+                />
+              ))}
+
               {/* Outer ring — slow clockwise */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.6, rotate: 0 }}
-                animate={{ opacity: 1, scale: 1, rotate: 360 }}
-                transition={{ opacity: { duration: 0.6 }, scale: { duration: 0.8, ease: 'easeOut' }, rotate: { duration: 20, repeat: Infinity, ease: 'linear' } }}
+                animate={{ opacity: 1, scale: 1, rotate: reducedMotion ? 0 : 360 }}
+                transition={{ opacity: { duration: 0.6 }, scale: { duration: 0.8, ease: 'easeOut' }, rotate: { duration: 14, repeat: Infinity, ease: 'linear' } }}
                 className="absolute inset-0 rounded-full"
                 style={{ border: '1px solid rgba(224,164,58,0.2)' }}
               >
@@ -1661,8 +1721,8 @@ export default function Dashboard() {
               {/* Middle ring — faster counter-clockwise */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.4, rotate: 0 }}
-                animate={{ opacity: 1, scale: 1, rotate: -360 }}
-                transition={{ opacity: { duration: 0.6, delay: 0.15 }, scale: { duration: 0.8, delay: 0.15, ease: 'easeOut' }, rotate: { duration: 12, repeat: Infinity, ease: 'linear' } }}
+                animate={{ opacity: 1, scale: 1, rotate: reducedMotion ? 0 : -360 }}
+                transition={{ opacity: { duration: 0.6, delay: 0.15 }, scale: { duration: 0.8, delay: 0.15, ease: 'easeOut' }, rotate: { duration: 9, repeat: Infinity, ease: 'linear' } }}
                 className="absolute rounded-full"
                 style={{ inset: '18px', border: '1px solid rgba(159, 216, 255,0.15)' }}
               >
@@ -1673,7 +1733,7 @@ export default function Dashboard() {
               {/* Inner ring — fastest clockwise */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.2, rotate: 0 }}
-                animate={{ opacity: 1, scale: 1, rotate: 360 }}
+                animate={{ opacity: 1, scale: 1, rotate: reducedMotion ? 0 : 360 }}
                 transition={{ opacity: { duration: 0.6, delay: 0.3 }, scale: { duration: 0.8, delay: 0.3, ease: 'easeOut' }, rotate: { duration: 7, repeat: Infinity, ease: 'linear' } }}
                 className="absolute rounded-full"
                 style={{ inset: '40px', border: '1px solid rgba(224,164,58,0.25)' }}
@@ -1689,8 +1749,8 @@ export default function Dashboard() {
               alt=""
               aria-hidden
               initial={{ opacity: 0, scale: 0.4, rotate: -12 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ delay: 0.3, duration: 0.9, ease: [0.34, 1.56, 0.64, 1] }}
+              animate={{ opacity: 1, scale: reducedMotion ? 1 : [1, 1.035, 1], rotate: reducedMotion ? 0 : [0, 1, -1, 0] }}
+              transition={{ opacity: { delay: 0.3, duration: 0.9 }, scale: { delay: 0.3, duration: 3.8, repeat: Infinity, ease: 'easeInOut' }, rotate: { delay: 0.3, duration: 6, repeat: Infinity, ease: 'easeInOut' } }}
               className="w-28 h-28 md:w-36 md:h-36 mb-2 z-[2] select-none pointer-events-none"
               style={{ filter: 'drop-shadow(0 0 24px rgba(159,216,255,0.25)) drop-shadow(0 0 48px rgba(224,164,58,0.18))' }}
               draggable={false}
@@ -1698,7 +1758,7 @@ export default function Dashboard() {
             {/* Faint pulsing salt glow behind the mark */}
             <motion.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: [0.12, 0.3, 0.12] }}
+                animate={reducedMotion ? { opacity: 0.18 } : { opacity: [0.12, 0.38, 0.12], scale: [0.92, 1.1, 0.92] }}
               transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
               className="absolute top-[8%] w-56 h-56 rounded-full z-[1] pointer-events-none"
               style={{ background: 'radial-gradient(circle, rgba(159,216,255,0.35) 0%, transparent 65%)' }}
@@ -1741,6 +1801,14 @@ export default function Dashboard() {
                   transition={{ duration: 0.55, delay: splashStage === 0 ? 0.5 : 0, ease: 'easeInOut' }}
                   className="absolute inset-y-0 left-0 rounded-full"
                   style={{ background: 'linear-gradient(90deg, var(--gold-primary), var(--cyan-primary), var(--gold-primary))', boxShadow: '0 0 12px rgba(224,164,58,0.4)' }}
+                />
+                <motion.div
+                  aria-hidden="true"
+                  className="absolute inset-y-[-2px] w-9 pointer-events-none"
+                  initial={{ left: '-12%' }}
+                  animate={reducedMotion ? { opacity: 0 } : { left: ['-12%', '100%'], opacity: [0, 1, 0] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                  style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent)', filter: 'drop-shadow(0 0 5px rgba(159,216,255,0.8))' }}
                 />
               </div>
 
